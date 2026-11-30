@@ -1,0 +1,15 @@
+{
+  "name": "Dudu Bubu Battle",
+  "short_name": "DuduBubu",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#1b4d3e",
+  "theme_color": "#2d9cf5",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
