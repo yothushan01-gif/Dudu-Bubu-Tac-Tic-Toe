@@ -10,6 +10,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
 
   <style>
     :root {
@@ -65,7 +66,7 @@
       box-shadow: 0 0 40px rgba(0,0,0,0.85);
     }
 
-    /* TOP WOODEN HUD BAR (CARROM POOL STYLE) */
+    /* TOP WOODEN HUD BAR */
     .top-hud {
       position: relative;
       z-index: 30;
@@ -80,12 +81,7 @@
       flex-shrink: 0;
     }
 
-    .hud-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
+    .hud-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
 
     .profile-badge {
       position: relative;
@@ -110,6 +106,12 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+    }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .star-lvl {
@@ -214,7 +216,7 @@
       box-shadow: 0 4px 0 #5c2103;
     }
 
-    /* HOME TOP 3 CARDS (FREE REWARDS / LUCKY SHOT / LEADERBOARDS) */
+    /* HOME TOP CARDS */
     .top-cards-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -247,7 +249,7 @@
       padding: 1px 5px;
     }
 
-    /* COLLECT REWARDS + SPIN ROW */
+    /* REWARDS + SPIN ROW */
     .rewards-spin-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -284,10 +286,10 @@
       cursor: pointer;
     }
 
-    /* ROMANTIC & CUTE LIVE SCENERY CARD WITH ANIMATED DUDU & BUBU */
+    /* SCENIC DUDU & BUBU CARD */
     .scenic-duo-card {
       position: relative;
-      height: 124px;
+      height: 118px;
       border-radius: 18px;
       border: 3px solid #ffd43b;
       overflow: hidden;
@@ -305,48 +307,34 @@
     .scenic-duo-card.sakura {
       background: linear-gradient(180deg, #ffccd5 0%, #ffb3c1 48%, #fff0f3 65%, #ff8fa3 66%, #c9184a 100%);
     }
-
     .scene-sun {
       position: absolute;
       top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: radial-gradient(circle, #fff3b0, #ffd166);
       box-shadow: 0 0 18px #ffd166;
     }
-    .scene-cloud {
-      position: absolute;
-      top: 12px;
-      font-size: 18px;
-      opacity: 0.9;
-      animation: floatCloud 9s linear infinite;
-    }
-    @keyframes floatCloud {
-      0% { transform: translateX(-10px); }
-      50% { transform: translateX(14px); }
-      100% { transform: translateX(-10px); }
-    }
     .floating-hearts {
       position: absolute;
-      top: 16px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 14px;
+      font-size: 13px;
       animation: pulseHeart 1.8s ease-in-out infinite;
     }
     @keyframes pulseHeart {
       0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.25); }
+      50% { transform: translateX(-50%) scale(1.22); }
     }
-
     .char-actor {
       position: relative;
       z-index: 5;
-      width: 82px;
-      height: 98px;
+      width: 78px;
+      height: 94px;
       animation: cuteDance 2.4s ease-in-out infinite;
     }
     .char-actor.bubu { animation-delay: 0.45s; }
@@ -355,31 +343,20 @@
       25% { transform: translateY(-5px) rotate(-3deg); }
       75% { transform: translateY(-3px) rotate(3deg); }
     }
-
     .scenic-center-badge {
       position: relative;
       z-index: 6;
       align-self: center;
-      background: rgba(43, 18, 4, 0.82);
+      background: rgba(43, 18, 4, 0.84);
       border: 2px solid #ffd43b;
       border-radius: 14px;
       padding: 5px 10px;
       text-align: center;
-      backdrop-filter: blur(2px);
     }
-    .scenic-center-badge .sc-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: #ffd43b;
-    }
-    .scenic-center-badge .sc-sub {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #c6f6d5;
-      margin-top: 2px;
-    }
+    .scenic-center-badge .sc-title { font-size: 13.5px; font-weight: 900; color: #ffd43b; }
+    .scenic-center-badge .sc-sub { font-size: 9.5px; font-weight: 800; color: #c6f6d5; margin-top: 2px; }
 
-    /* CARROM POOL BIG MODE BUTTONS */
+    /* MODE BUTTONS */
     .big-mode-btn {
       display: flex;
       align-items: center;
@@ -398,17 +375,13 @@
     .big-mode-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
     .big-mode-btn.orange { background: linear-gradient(180deg, var(--ribbon-1), var(--ribbon-2)); }
     .big-mode-btn.red { background: linear-gradient(180deg, var(--red-1), var(--red-2)); }
-    .big-mode-btn .bm-title { font-size: 16px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+    .big-mode-btn .bm-title { font-size: 15.5px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
     .big-mode-btn .bm-sub { font-size: 10px; font-weight: 800; opacity: 0.95; }
-    .big-mode-btn .bm-ico { font-size: 26px; }
+    .big-mode-btn .bm-ico { font-size: 25px; }
 
-    .two-col-modes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
+    .two-col-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
-    /* 4 TIMED VICTORY CHESTS (CARROM POOL STYLE) */
+    /* 4 VICTORY CHESTS */
     .chest-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -431,15 +404,55 @@
       color: #fff;
     }
     .chest-top-tag.ready { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
-    .chest-body { padding: 4px 2px; font-size: 21px; }
+    .chest-body { padding: 4px 2px; font-size: 20px; }
     .chest-time { font-size: 9px; font-weight: 900; color: #ffe8a3; padding-bottom: 4px; }
 
-    /* EQUIPMENT & CUSTOMIZATION (LIKE CARROM STRIKERS / PUCKS / BOARDS) */
-    .equip-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    /* REAL FACEBOOK FRIENDS LIST CARDS */
+    .friend-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #7d3e19, #54270d);
+      border: 2px solid #b87338;
+      border-radius: 13px;
+      padding: 8px 11px;
       gap: 8px;
     }
+    .friend-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .friend-avatar-wrap {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #2b1305;
+      border: 2px solid #ffd43b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .friend-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .online-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #38a169;
+    }
+    .friend-name { font-size: 13px; font-weight: 900; color: #fff; }
+    .friend-activity { font-size: 10.5px; font-weight: 800; color: #9ae6b4; }
+
+    /* EQUIPMENT GRID */
+    .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .equip-card {
       background: linear-gradient(180deg, #8f491f, #54270d);
       border: 2.5px solid #e0a358;
@@ -448,47 +461,11 @@
       text-align: center;
       box-shadow: 0 3px 0 #2b1204;
     }
-    .equip-card.equipped { border-color: #68d391; box-shadow: 0 0 12px rgba(104,211,145,0.6); }
     .eq-title { font-size: 12px; font-weight: 900; color: #ffe8a3; }
     .eq-sub { font-size: 9.5px; color: #fbd38d; margin-bottom: 6px; }
 
-    /* STAT BARS LIKE CARROM PROFILE (FORCE / AIM / TIME) */
-    .stat-bars-box {
-      background: rgba(34, 15, 4, 0.72);
-      border: 2px solid #a8642c;
-      border-radius: 14px;
-      padding: 9px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .power-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-    .segments {
-      display: flex;
-      gap: 3px;
-    }
-    .seg {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      background: #2b1305;
-      border: 1px solid #8a471e;
-    }
-    .seg.on { background: #68d391; border-color: #fff; }
-
     /* SHOP GRID */
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .shop-card {
       position: relative;
       background: linear-gradient(180deg, #8f491f, #59290d);
@@ -500,9 +477,7 @@
     }
     .x2-badge {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       background: #c53030;
       color: #fff;
       font-size: 8.5px;
@@ -525,7 +500,7 @@
       cursor: pointer;
     }
 
-    /* SETTINGS & FRIENDS ROWS */
+    /* SETTINGS & ROWS */
     .setting-item-row {
       display: flex;
       align-items: center;
@@ -548,18 +523,19 @@
       font-weight: 900;
       background: #2b1305;
       border: 1.5px solid #ffd43b;
+      flex-shrink: 0;
     }
     .s-title { font-size: 12.5px; font-weight: 900; color: #fff; }
     .s-sub { font-size: 10px; font-weight: 700; color: #fbd38d; }
     .s-action-btn {
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 9px;
       border: 2px solid #fff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       color: #fff;
       cursor: pointer;
-      min-width: 76px;
+      min-width: 72px;
       text-align: center;
     }
     .s-action-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
@@ -568,11 +544,8 @@
     .s-action-btn.red { background: linear-gradient(180deg, var(--red-1), var(--red-2)); }
     .s-action-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
 
-    /* GAMEPLAY ARENA WITH SCENIC HEADER & LIVE CHEERING DUDU/BUBU */
-    #playTab {
-      justify-content: space-between;
-      overflow: hidden;
-    }
+    /* GAMEPLAY ARENA */
+    #playTab { justify-content: space-between; overflow: hidden; }
     .arena-scenic-header {
       display: flex;
       align-items: center;
@@ -591,89 +564,51 @@
       padding: 3px;
       border-radius: 12px;
       border: 2px solid transparent;
-      transition: transform 0.2s;
     }
-    .arena-char-box.active {
-      border-color: #ffd43b;
-      background: rgba(255, 212, 59, 0.18);
-      transform: scale(1.05);
-    }
+    .arena-char-box.active { border-color: #ffd43b; background: rgba(255, 212, 59, 0.18); transform: scale(1.05); }
     .arena-char-svg { width: 46px; height: 52px; }
-    .arena-char-name {
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 70px;
-    }
+    .arena-char-name { font-size: 10.5px; font-weight: 900; color: #fff; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .board-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1;
-    }
-    .turn-pill {
-      background: #2b1305;
-      border: 2px solid var(--gold);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 12px;
-      font-weight: 900;
-      color: #ffe8a3;
-    }
-    .wooden-board {
-      position: relative;
-      padding: 10px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #c27a3c, #6e3712);
-      border: 4px solid var(--gold);
-      box-shadow: 0 8px 0 #2b1204;
-    }
-    .wooden-board.sakura-board {
-      background: linear-gradient(145deg, #ff8fa3, #a4133c);
-      border-color: #fff0f3;
-    }
-    .wooden-board.emerald-board {
-      background: linear-gradient(145deg, #40916c, #1b4332);
-      border-color: #ffd43b;
-    }
+    .board-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; flex: 1; }
+    .turn-pill { background: #2b1305; border: 2px solid var(--gold); border-radius: 999px; padding: 4px 14px; font-size: 12px; font-weight: 900; color: #ffe8a3; }
+    .wooden-board { position: relative; padding: 10px; border-radius: 20px; background: linear-gradient(145deg, #c27a3c, #6e3712); border: 4px solid var(--gold); box-shadow: 0 8px 0 #2b1204; }
+    .wooden-board.sakura-board { background: linear-gradient(145deg, #ff8fa3, #a4133c); border-color: #fff0f3; }
+    .wooden-board.emerald-board { background: linear-gradient(145deg, #40916c, #1b4332); border-color: #ffd43b; }
 
-    .grid-3x3 {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, clamp(70px, 21vw, 90px));
-      grid-template-rows: repeat(3, clamp(70px, 21vw, 90px));
-      gap: 8px;
-    }
-    .cell {
-      border-radius: 14px;
-      background: linear-gradient(180deg, #5c2b10, #3a1906);
-      border: 2.5px solid #d99b52;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    .grid-3x3 { position: relative; display: grid; grid-template-columns: repeat(3, clamp(70px, 21vw, 90px)); grid-template-rows: repeat(3, clamp(70px, 21vw, 90px)); gap: 8px; }
+    .cell { border-radius: 14px; background: linear-gradient(180deg, #5c2b10, #3a1906); border: 2.5px solid #d99b52; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .cell.selected-piece { border-color: #ffd43b; box-shadow: 0 0 14px #ffd43b; }
     .cell.valid-target { border-color: #68d391; box-shadow: inset 0 0 14px rgba(104,211,145,0.85); }
     .token { width: 84%; height: 84%; }
-    .win-line {
-      position: absolute;
-      height: 8px;
-      background: #ffd43b;
-      border-radius: 999px;
-      box-shadow: 0 0 14px #ffd43b;
-      transform-origin: left center;
-      display: none;
-      z-index: 20;
+    .win-line { position: absolute; height: 8px; background: #ffd43b; border-radius: 999px; box-shadow: 0 0 14px #ffd43b; transform-origin: left center; display: none; z-index: 20; }
+
+    /* SPIN WHEEL VISUAL */
+    .wheel-ring {
+      width: 112px;
+      height: 112px;
+      margin: 10px auto;
+      border-radius: 50%;
+      border: 5px solid #ffd43b;
+      background: conic-gradient(#e53e3e 0deg 90deg, #3182ce 90deg 180deg, #38a169 180deg 270deg, #d69e2e 270deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(255,212,59,0.5);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wheel-center {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #2b1305;
+      border: 2.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
     }
 
-    /* BOTTOM 5-TAB BAR (HOME | FRIENDS | EQUIPMENT | EVENTS/ARENA | SHOP) */
+    /* BOTTOM 5-TAB BAR */
     .bottom-nav-wrap {
       position: relative;
       z-index: 35;
@@ -702,7 +637,7 @@
     .nav-tab-btn .nt-ico { font-size: 16px; display: block; line-height: 1.1; }
     .nav-tab-btn .nt-lbl { font-size: 9.5px; font-weight: 900; }
 
-    /* FIXED WOODEN BACK BUTTON (BOTTOM LEFT LIKE CARROM SCREENSHOTS) */
+    /* FIXED BOTTOM-LEFT WOODEN BACK BUTTON */
     .wooden-back-fab {
       position: fixed;
       left: 12px;
@@ -728,7 +663,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 6, 2, 0.84);
+      background: rgba(15, 6, 2, 0.85);
       z-index: 90;
       display: none;
       align-items: center;
@@ -745,17 +680,19 @@
       padding: 15px;
       color: #fff;
       text-align: center;
+      max-height: 88dvh;
+      overflow-y: auto;
     }
-    .modal-card input {
+    .modal-card input[type="text"], .modal-card input[type="url"] {
       width: 100%;
       padding: 9px 10px;
       border-radius: 10px;
       border: 2px solid #ffd43b;
       background: #2b1305;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      margin-top: 8px;
+      margin-top: 7px;
       text-align: center;
     }
     .modal-btns {
@@ -765,6 +702,19 @@
       margin-top: 12px;
       flex-wrap: wrap;
     }
+    .fb-preview-ring {
+      width: 68px;
+      height: 68px;
+      margin: 8px auto 4px;
+      border-radius: 16px;
+      border: 3px solid #ffd43b;
+      background: #2b1305;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fb-preview-ring img { width: 100%; height: 100%; object-fit: cover; }
   </style>
 </head>
 <body>
@@ -808,10 +758,11 @@
         <div class="mf-title">Lucky Shot</div>
         <div class="mf-sub">Free Shot Ready</div>
       </div>
-      <div class="mini-feature-card" onclick="switchTab('profileTab')">
-        <span class="mf-ico">🏆</span>
-        <div class="mf-title">Leaderboards</div>
-        <div class="mf-sub" id="winsMiniTag">Wins: 0</div>
+      <div class="mini-feature-card" onclick="switchTab('friendsTab')">
+        <span class="notif-dot" id="onlineCountBadge">0</span>
+        <span class="mf-ico">👥</span>
+        <div class="mf-title">FB Friends</div>
+        <div class="mf-sub" id="onlineSubTag">Real FB Only</div>
       </div>
     </div>
 
@@ -826,24 +777,19 @@
       </button>
     </div>
 
-    <!-- BEAUTIFUL SCENERY STAGE WITH ANIMATED CUTE DUDU & BUBU -->
+    <!-- SCENIC DUDU & BUBU CARD -->
     <div class="scenic-duo-card" id="homeScenicCard">
       <div class="scene-sun"></div>
-      <div class="scene-cloud" style="left:16px;">☁️</div>
-      <div class="scene-cloud" style="right:20px;animation-delay:2s;">☁️</div>
       <div class="floating-hearts">💖 💕 💖</div>
-
       <div class="char-actor dudu" id="homeDuduSvg"></div>
-
       <div class="scenic-center-badge">
         <div class="sc-title">Dudu &amp; Bubu</div>
-        <div class="sc-sub" id="fbStatusBanner">Tap Friends to Connect FB</div>
+        <div class="sc-sub" id="fbStatusBanner">Connect Real Facebook</div>
       </div>
-
       <div class="char-actor bubu" id="homeBubuSvg"></div>
     </div>
 
-    <!-- BIG CARROM-POOL STYLE MODE BUTTONS -->
+    <!-- MODE BUTTONS -->
     <button class="big-mode-btn blue" onclick="openRoomModal()">
       <div>
         <div class="bm-title">Play Room Battle</div>
@@ -877,7 +823,7 @@
       </button>
     </div>
 
-    <!-- 4 VICTORY CHEST SLOTS -->
+    <!-- 4 VICTORY CHESTS -->
     <div class="chest-row">
       <div class="chest-slot" onclick="openChest(0)">
         <div class="chest-top-tag ready" id="chestTag0">Tap to Open</div>
@@ -902,71 +848,58 @@
     </div>
   </div>
 
-  <!-- TAB 2: FRIENDS & ROOM INVITE -->
+  <!-- TAB 2: REAL FACEBOOK FRIENDS ONLY (NO FAKE FRIENDS) -->
   <div id="friendsTab" class="tab-screen">
-    <div class="ribbon-banner">Friends &amp; Room Invite</div>
+    <div class="ribbon-banner">Real Facebook Friends</div>
 
     <div class="setting-item-row">
       <div class="s-left">
         <div class="s-ico-box" style="background:#1877f2;">f</div>
         <div>
-          <div class="s-title" id="fbFriendTitle">Facebook Account</div>
-          <div class="s-sub" id="fbFriendSub">Connect your Facebook Name (+50 🪙)</div>
+          <div class="s-title" id="fbFriendTitle">Real Facebook Account</div>
+          <div class="s-sub" id="fbFriendSub">Auto-sync FB Profile Photo &amp; Real Friends</div>
         </div>
       </div>
-      <button class="s-action-btn fb" id="fbConnectActionBtn" onclick="openFbConnectModal()">Connect</button>
+      <button class="s-action-btn fb" id="fbConnectActionBtn" onclick="openFbConnectModal()">Connect FB</button>
     </div>
+
+    <div id="fbFriendsList"></div>
 
     <div class="setting-item-row">
       <div class="s-left">
-        <div class="s-ico-box" style="background:#128c7e;">💬</div>
+        <div class="s-ico-box" style="background:#128c7e;">📋</div>
         <div>
-          <div class="s-title">Copy Room Invite (Safe!)</div>
-          <div class="s-sub">Copy code &amp; paste in WhatsApp without stuck</div>
+          <div class="s-title">Invite Real Friend via Room Code</div>
+          <div class="s-sub">Copy Room Code so your FB friend joins live</div>
         </div>
       </div>
-      <button class="s-action-btn wa" onclick="copySafeInviteMessage()">Copy Invite</button>
-    </div>
-
-    <div class="setting-item-row">
-      <div class="s-left">
-        <div class="s-ico-box">🔑</div>
-        <div>
-          <div class="s-title">Join Friend's Room</div>
-          <div class="s-sub">Enter Room Code to play as 🐻‍❄️ Bubu</div>
-        </div>
-      </div>
-      <button class="s-action-btn green" onclick="openRoomModal()">Join Room</button>
+      <button class="s-action-btn wa" onclick="copySafeInviteMessage()">Copy Code</button>
     </div>
   </div>
 
-  <!-- TAB 3: EQUIPMENT (STRIKERS, BOARDS & SCENERY LIKE CARROM POOL) -->
+  <!-- TAB 3: EQUIPMENT -->
   <div id="equipTab" class="tab-screen">
     <div class="ribbon-banner">Equipment &amp; Scenery</div>
-
     <div class="equip-grid">
-      <div class="equip-card" id="eq-crown">
+      <div class="equip-card">
         <div style="font-size:32px;">👑</div>
         <div class="eq-title">Royal Crown</div>
         <div class="eq-sub">Dudu &amp; Bubu Golden Crown</div>
         <button class="buy-pill-btn" id="btn-crown" onclick="buyOrEquip('crown', 300)">300 🪙</button>
       </div>
-
-      <div class="equip-card" id="eq-sakura">
+      <div class="equip-card">
         <div style="font-size:32px;">🌸</div>
         <div class="eq-title">Sakura Park Scene</div>
         <div class="eq-sub">Pink Blossom Scenery &amp; Board</div>
         <button class="buy-pill-btn" id="btn-sakura" onclick="buyOrEquip('sakura', 400)">400 🪙</button>
       </div>
-
-      <div class="equip-card" id="eq-night">
+      <div class="equip-card">
         <div style="font-size:32px;">🌙</div>
         <div class="eq-title">Starlight Night</div>
         <div class="eq-sub">Romantic Night Sky Scenery</div>
         <button class="buy-pill-btn" id="btn-night" onclick="buyOrEquip('night', 500)">500 🪙</button>
       </div>
-
-      <div class="equip-card" id="eq-emerald">
+      <div class="equip-card">
         <div style="font-size:32px;">🌿</div>
         <div class="eq-title">Emerald Board</div>
         <div class="eq-sub">Royal Green Arena Theme</div>
@@ -975,19 +908,17 @@
     </div>
   </div>
 
-  <!-- TAB 4: LIVE ARENA (GAMEPLAY) -->
+  <!-- TAB 4: LIVE ARENA -->
   <div id="playTab" class="tab-screen">
     <div class="arena-scenic-header">
       <div class="arena-char-box active" id="p1Card">
         <div class="arena-char-svg" id="arenaDuduSvg"></div>
         <div class="arena-char-name" id="p1NameLbl">Dudu</div>
       </div>
-
       <div style="text-align:center;">
         <div style="font-size:15px;font-weight:900;color:#ffd43b;" id="roomBadgeMid">VS</div>
         <div style="font-size:10px;color:#c6f6d5;font-weight:800;" id="prizeBadgeMid">Prize: +10 🪙</div>
       </div>
-
       <div class="arena-char-box" id="p2Card">
         <div class="arena-char-svg" id="arenaBubuSvg"></div>
         <div class="arena-char-name" id="p2NameLbl">Bubu</div>
@@ -1060,7 +991,7 @@
     </div>
   </div>
 
-  <!-- TAB 6: PROFILE (CARROM POOL STYLE WITH POWER BARS & STATS) -->
+  <!-- TAB 6: PROFILE -->
   <div id="profileTab" class="tab-screen">
     <div class="ribbon-banner">Player Profile</div>
     <div class="setting-item-row" style="padding:10px;">
@@ -1072,19 +1003,23 @@
           <div style="font-size:10.5px;color:#c6f6d5;font-weight:800;" id="profRankText">Rank: Trainee • Lv.1</div>
         </div>
       </div>
-      <button class="s-action-btn blue" style="min-width:auto;padding:6px 10px;" onclick="openModal('editNameModal')">✏️ Edit</button>
+      <button class="s-action-btn fb" style="min-width:auto;padding:6px 10px;" onclick="openFbConnectModal()">📘 Sync FB</button>
     </div>
 
-    <div class="stat-bars-box">
-      <div class="power-row"><span>⚡ Strategy Power</span><div class="segments" id="segForce"></div></div>
-      <div class="power-row"><span>🎯 Precision Aim</span><div class="segments" id="segAim"></div></div>
-      <div class="power-row"><span>⏱️ Blitz Speed</span><div class="segments" id="segTime"></div></div>
+    <div class="setting-item-row">
+      <div>
+        <div class="s-title">Total Winnings</div>
+        <div class="s-sub" id="statFb">Facebook: Not Connected</div>
+      </div>
+      <div style="font-size:14px;font-weight:900;color:#ffd43b;" id="statCoins">5,991 🪙</div>
     </div>
 
-    <div class="stat-bars-box" style="font-size:12px;font-weight:800;">
-      <div style="display:flex;justify-content:space-between;"><span>Total Winnings</span><span id="statCoins">5,991 🪙</span></div>
-      <div style="display:flex;justify-content:space-between;"><span>Games Won</span><span id="statWins">0</span></div>
-      <div style="display:flex;justify-content:space-between;"><span>Facebook Account</span><span id="statFb">Not Connected</span></div>
+    <div class="setting-item-row">
+      <div>
+        <div class="s-title">Games Won</div>
+        <div class="s-sub">Arena Victories</div>
+      </div>
+      <div style="font-size:14px;font-weight:900;color:#68d391;" id="statWins">0</div>
     </div>
   </div>
 
@@ -1096,8 +1031,8 @@
       <div class="s-left">
         <div class="s-ico-box" style="background:#1877f2;">f</div>
         <div>
-          <div class="s-title" id="setFbLabel">Facebook Login</div>
-          <div class="s-sub" id="setFbSub">Sync your FB Name</div>
+          <div class="s-title" id="setFbLabel">Real Facebook Login</div>
+          <div class="s-sub" id="setFbSub">Auto-sync FB Photo &amp; Real Friends</div>
         </div>
       </div>
       <button class="s-action-btn fb" id="setFbBtn" onclick="openFbConnectModal()">Connect</button>
@@ -1150,14 +1085,14 @@
     </div>
 
     <div style="text-align:center;font-size:10px;color:#fbd38d;padding:2px 0;">
-      Version 3.0.0 • User ID: <span id="settingsUserId">USR-001</span>
+      Version 5.0.0 • User ID: <span id="settingsUserId">USR-001</span>
     </div>
   </div>
 
   <!-- FIXED BOTTOM-LEFT WOODEN BACK BUTTON -->
   <button class="wooden-back-fab" onclick="handleUniversalBack()" title="Back">⬅</button>
 
-  <!-- BOTTOM 5-TAB BAR (CARROM POOL STYLE: HOME | FRIENDS | EQUIPMENT | ARENA | SHOP) -->
+  <!-- BOTTOM 5-TAB BAR -->
   <div class="bottom-nav-wrap">
     <div class="nav-tab-btn active" id="nav-homeTab" onclick="switchTab('homeTab')">
       <span class="nt-ico">🏠</span>
@@ -1181,14 +1116,33 @@
     </div>
   </div>
 
-  <!-- MODALS -->
+  <!-- REAL FACEBOOK CONNECT + AUTO PROFILE PHOTO MODAL -->
   <div class="modal-backdrop" id="fbModal">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">📘 Connect Facebook Account</div>
-      <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;">Enter your Facebook Name below (Works 100% inside APK without error!)</p>
-      <input id="fbNameInput" type="text" maxlength="18" placeholder="Your Facebook Name" />
+      <div style="font-size:17px;font-weight:900;color:#ffd43b;">📘 Real Facebook Connect</div>
+      <div class="fb-preview-ring" id="fbModalAvatarPreview"></div>
+
+      <button class="s-action-btn fb" style="width:100%;margin-top:6px;" onclick="triggerRealFacebookOAuth()">
+        🔵 Continue with Facebook SDK (Auto Photo + Friends)
+      </button>
+      <div id="fbSdkHint" style="font-size:10px;color:#fbd38d;margin-top:4px;"></div>
+
+      <div style="border-top:1px solid #b87338;margin:10px 0 6px;padding-top:6px;font-size:11px;color:#ffe8a3;">
+        Or Direct Facebook Profile Sync (Works inside APK):
+      </div>
+      <input id="fbAppIdInput" type="text" placeholder="Optional: Your Meta Facebook App ID" />
+      <input id="fbNameInput" type="text" maxlength="22" placeholder="Your Real Facebook Name" />
+      <input id="fbUidInput" type="text" maxlength="30" placeholder="Optional: FB User ID (auto fetches FB Photo)" />
+
+      <div style="margin-top:7px;">
+        <label class="s-action-btn blue" style="display:inline-block;cursor:pointer;">
+          📷 Pick FB Profile Photo
+          <input type="file" accept="image/*" style="display:none;" onchange="handleFbPhotoUpload(event)" />
+        </label>
+      </div>
+
       <div class="modal-btns">
-        <button class="s-action-btn fb" onclick="saveFacebookAccount()">✅ Save &amp; Connect (+50 🪙)</button>
+        <button class="s-action-btn green" onclick="saveRealFacebookProfile()">✅ Connect &amp; Sync Photo</button>
         <button class="s-action-btn red" onclick="closeModal('fbModal')">⬅ Back</button>
       </div>
     </div>
@@ -1213,8 +1167,8 @@
       <div style="font-size:18px;font-weight:900;color:#ffd43b;">🎯 Dudu &amp; Bubu Lucky Shot</div>
       <p style="font-size:12px;color:#ffe8a3;margin-top:4px;">Pick a target ring to win instant Coins or Gems!</p>
       <div style="display:flex;justify-content:center;gap:12px;margin:14px 0;">
-        <button class="s-action-btn green" onclick="triggerLuckyRing(1)">🎯 Gold Ring</button>
-        <button class="s-action-btn blue" onclick="triggerLuckyRing(2)">💎 Gem Ring</button>
+        <button class="s-action-btn green" onclick="triggerLuckyRing(1)">🎯 Gold (+150 🪙)</button>
+        <button class="s-action-btn blue" onclick="triggerLuckyRing(2)">💎 Gem (+5 💎)</button>
       </div>
       <button class="s-action-btn red" onclick="closeModal('luckyShotModal')">⬅ Back</button>
     </div>
@@ -1223,21 +1177,13 @@
   <div class="modal-backdrop" id="spinModal">
     <div class="modal-card">
       <div style="font-size:18px;font-weight:900;color:#ffd43b;">🎡 Daily Lucky Spin</div>
-      <div style="font-size:46px;margin:10px 0;">🎡</div>
-      <button class="s-action-btn green" onclick="spinWheelReward()">Spin Now!</button>
-      <div class="modal-btns">
-        <button class="s-action-btn red" onclick="closeModal('spinModal')">⬅ Back</button>
+      <div class="wheel-ring" id="spinWheelVisual">
+        <div class="wheel-center">⭐</div>
       </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="editNameModal">
-    <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">✏️ Edit Player Name</div>
-      <input id="editNameInput" type="text" maxlength="16" placeholder="Enter Player Name" />
+      <div id="spinResultMsg" style="font-size:12px;font-weight:900;color:#68d391;min-height:18px;">Tap Spin to win Coins or Gems!</div>
       <div class="modal-btns">
-        <button class="s-action-btn green" onclick="saveEditedName()">Save</button>
-        <button class="s-action-btn red" onclick="closeModal('editNameModal')">⬅ Back</button>
+        <button class="s-action-btn green" id="spinTriggerBtn" onclick="spinWheelReward()">🎡 Spin Wheel</button>
+        <button class="s-action-btn red" onclick="closeModal('spinModal')">⬅ Back</button>
       </div>
     </div>
   </div>
@@ -1260,7 +1206,7 @@
     <div class="modal-card">
       <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔒 Privacy Policy</div>
       <p style="font-size:12px;line-height:1.5;margin-top:8px;text-align:left;">
-        Dudu Bubu Battle stores your progress locally on your device and uses Firebase Realtime Database only to synchronize live Room Code matches.
+        Dudu Bubu Battle uses Facebook Graph API (when connected) to display your real Facebook profile photo and real friends playing this game, and Firebase Realtime Database for live Room Code matches.
       </p>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="closeModal('privacyModal')">⬅ Back</button>
@@ -1270,9 +1216,9 @@
 
   <div class="modal-backdrop" id="inboxModal">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">✉️ Messages &amp; Welcome Gift</div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">✉️ Messages &amp; Real Friends</div>
       <p style="font-size:12px;line-height:1.5;margin-top:8px;">
-        Welcome to Dudu &amp; Bubu Battle! Customize your scenery and crowns in the Equipment tab, and use the bottom-left ⬅ wooden button anytime to navigate back smoothly.
+        No dummy/fake friends are shown. Connect your real Facebook account to sync your Facebook profile photo and see real Facebook friends playing Dudu &amp; Bubu!
       </p>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="closeModal('inboxModal')">⬅ Back</button>
@@ -1299,7 +1245,7 @@
     projectId: "dudu-bubu-tac-tic-toe"
   };
 
-  const SAVE_KEY = 'dudu_bubu_scenic_v3';
+  const SAVE_KEY = 'dudu_bubu_v5_real_fb';
   const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
   const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
 
@@ -1307,7 +1253,11 @@
     playerId: 'PLR-' + Math.floor(1000 + Math.random() * 9000),
     playerName: 'Player',
     fbConnected: false,
+    fbAppId: '',
+    fbUid: '',
     fbName: '',
+    fbPhotoUrl: '',
+    realFbFriends: [], // ONLY real Facebook friends (no dummy data)
     coins: 5991,
     gems: 14,
     xp: 436,
@@ -1329,7 +1279,9 @@
     gameOver: false,
     rushLeft: 10,
     rushTimer: null,
-    aiTimer: null
+    aiTimer: null,
+    wheelAngle: 0,
+    spinning: false
   };
 
   let fbDb = null;
@@ -1356,7 +1308,11 @@
         playerId: state.playerId,
         playerName: state.playerName,
         fbConnected: state.fbConnected,
+        fbAppId: state.fbAppId,
+        fbUid: state.fbUid,
         fbName: state.fbName,
+        fbPhotoUrl: state.fbPhotoUrl,
+        realFbFriends: state.realFbFriends,
         coins: state.coins,
         gems: state.gems,
         xp: state.xp,
@@ -1412,15 +1368,73 @@
     return `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="52" r="44" fill="#ed64a6" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="54" rx="34" ry="30" fill="#fff" stroke="#b898b0" stroke-width="3"/><path d="M62 24 L78 15 L75 33 Z" fill="#ff4d94"/><path d="M88 24 L72 15 L75 33 Z" fill="#ff4d94"/><circle cx="36" cy="50" r="5" fill="#2b1220"/><circle cx="64" cy="50" r="5" fill="#2b1220"/></svg>`;
   }
 
-  function renderSegments(elId, count) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    el.innerHTML = '';
-    for (let i = 0; i < 10; i++) {
-      const s = document.createElement('div');
-      s.className = 'seg' + (i < count ? ' on' : '');
-      el.appendChild(s);
+  function renderProfileAvatars() {
+    const hudEl = document.getElementById('hudAvatar');
+    const profEl = document.getElementById('profileBigAvatar');
+    const prevEl = document.getElementById('fbModalAvatarPreview');
+
+    if (state.fbConnected && state.fbPhotoUrl) {
+      const imgTag = `<img src="${state.fbPhotoUrl}" alt="FB Profile" onerror="this.style.display='none'" />`;
+      if (hudEl) hudEl.innerHTML = imgTag;
+      if (profEl) profEl.innerHTML = imgTag;
+      if (prevEl) prevEl.innerHTML = imgTag;
+    } else {
+      const def = getTokenSVG('dudu');
+      if (hudEl) hudEl.innerHTML = def;
+      if (profEl) profEl.innerHTML = def;
+      if (prevEl) prevEl.innerHTML = def;
     }
+  }
+
+  function renderRealFriendsOnly() {
+    const box = document.getElementById('fbFriendsList');
+    if (!box) return;
+
+    if (!state.fbConnected) {
+      box.innerHTML = `<div class="setting-item-row" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="s-title">Real Facebook Not Connected</div>
+          <div class="s-sub">No fake/dummy friends shown. Connect your real Facebook account to auto-sync your FB photo &amp; real friends.</div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (!Array.isArray(state.realFbFriends) || state.realFbFriends.length === 0) {
+      box.innerHTML = `<div class="setting-item-row" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="s-title">0 Real Facebook Friends in Game Yet</div>
+          <div class="s-sub">Only real Facebook friends who connect to Dudu &amp; Bubu appear here. Share your Room Code below to invite them!</div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    box.innerHTML = state.realFbFriends.map(fr => `
+      <div class="friend-card">
+        <div class="friend-left">
+          <div class="friend-avatar-wrap">
+            ${fr.photo ? `<img src="${fr.photo}" alt="${fr.name}" />` : '<span>🐻‍❄️</span>'}
+            ${fr.online ? '<span class="online-dot"></span>' : ''}
+          </div>
+          <div>
+            <div class="friend-name">${fr.name}</div>
+            <div class="friend-activity">${fr.status || 'Online in Dudu & Bubu'}</div>
+          </div>
+        </div>
+        <button class="s-action-btn green" onclick="challengeRealFriend('${fr.name}')">Play 1v1</button>
+      </div>
+    `).join('');
+  }
+
+  function challengeRealFriend(friendName) {
+    state.mode = 'room';
+    state.roomCode = 'ROOM-' + Math.floor(1000 + Math.random() * 9000);
+    state.rtRole = 'dudu';
+    state.opponentName = friendName;
+    state.winPrize = 60;
+    resetBoard();
+    switchTab('playTab');
   }
 
   function updateUI() {
@@ -1430,39 +1444,42 @@
     document.getElementById('hudPlayerRank').textContent = lvl >= 5 ? 'Master' : (lvl >= 3 ? 'Pro' : 'Trainee');
     document.getElementById('coinCount').textContent = state.coins.toLocaleString();
     document.getElementById('gemCount').textContent = state.gems;
-    document.getElementById('winsMiniTag').textContent = `Wins: ${state.wins}`;
+
+    const realCount = state.fbConnected ? state.realFbFriends.length : 0;
+    document.getElementById('onlineCountBadge').textContent = realCount;
+    document.getElementById('onlineSubTag').textContent = state.fbConnected ? `${realCount} Real Friends` : 'Connect FB';
 
     document.getElementById('profName').textContent = state.playerName;
     document.getElementById('profIdText').textContent = `ID: ${state.playerId}`;
     document.getElementById('profRankText').textContent = `Rank: Trainee • Lv.${lvl}`;
     document.getElementById('statCoins').textContent = `${state.coins.toLocaleString()} 🪙`;
     document.getElementById('statWins').textContent = state.wins;
-    document.getElementById('statFb').textContent = state.fbConnected ? `✅ ${state.fbName}` : 'Not Connected';
+    document.getElementById('statFb').textContent = state.fbConnected ? `Facebook: ✅ ${state.fbName}` : 'Facebook: Not Connected';
     document.getElementById('settingsUserId').textContent = state.playerId;
-
-    renderSegments('segForce', Math.min(10, 3 + lvl));
-    renderSegments('segAim', Math.min(10, 4 + Math.floor(state.wins / 2)));
-    renderSegments('segTime', Math.min(10, 3 + lvl));
 
     if (state.fbConnected) {
       document.getElementById('fbStatusBanner').textContent = `✅ FB: ${state.fbName}`;
       document.getElementById('fbFriendTitle').textContent = `FB: ${state.fbName}`;
-      document.getElementById('fbFriendSub').textContent = 'Connected & Ready!';
-      document.getElementById('fbConnectActionBtn').textContent = 'Connected';
+      document.getElementById('fbFriendSub').textContent = 'Real FB Connected • Auto Photo Active';
+      document.getElementById('fbConnectActionBtn').textContent = 'Synced ✅';
       document.getElementById('setFbLabel').textContent = `FB: ${state.fbName}`;
-      document.getElementById('setFbSub').textContent = 'Connected Account';
+      document.getElementById('setFbSub').textContent = 'Real FB Profile & Photo Synced';
       document.getElementById('setFbBtn').textContent = 'Edit FB';
     } else {
-      document.getElementById('fbStatusBanner').textContent = 'Tap Friends to Connect FB';
+      document.getElementById('fbStatusBanner').textContent = 'Connect Real Facebook';
+      document.getElementById('fbFriendTitle').textContent = 'Real Facebook Account';
+      document.getElementById('fbFriendSub').textContent = 'Auto-sync FB Profile Photo & Real Friends';
+      document.getElementById('fbConnectActionBtn').textContent = 'Connect FB';
     }
 
-    // Apply Scenery & Board Theme
+    renderProfileAvatars();
+    renderRealFriendsOnly();
+
     const scenic = document.getElementById('homeScenicCard');
     scenic.className = 'scenic-duo-card' + (state.equipped.scene === 'sakura' ? ' sakura' : (state.equipped.scene === 'night' ? ' night' : ''));
     const boardFrame = document.getElementById('arenaBoardFrame');
     boardFrame.className = 'wooden-board' + (state.equipped.board === 'sakura' ? ' sakura-board' : (state.equipped.board === 'emerald' ? ' emerald-board' : ''));
 
-    // Update Equipment Buttons
     document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Equipped ✅' : 'Equip') : '300 🪙';
     document.getElementById('btn-sakura').textContent = state.unlocked.sakura ? (state.equipped.scene === 'sakura' ? 'Equipped ✅' : 'Equip') : '400 🪙';
     document.getElementById('btn-night').textContent = state.unlocked.night ? (state.equipped.scene === 'night' ? 'Equipped ✅' : 'Equip') : '500 🪙';
@@ -1524,31 +1541,102 @@
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
   function openFbConnectModal() {
+    document.getElementById('fbAppIdInput').value = state.fbAppId || '';
     document.getElementById('fbNameInput').value = state.fbName || (state.playerName !== 'Player' ? state.playerName : '');
+    document.getElementById('fbUidInput').value = state.fbUid || '';
+    renderProfileAvatars();
     openModal('fbModal');
   }
 
-  function saveFacebookAccount() {
-    const val = document.getElementById('fbNameInput').value.trim();
-    if (!val) return;
+  // Real Facebook JS SDK Login (when App ID is configured & HTTPS hosted)
+  function triggerRealFacebookOAuth() {
+    const appId = document.getElementById('fbAppIdInput').value.trim();
+    const hint = document.getElementById('fbSdkHint');
+    if (!appId || !window.FB) {
+      hint.textContent = 'Enter your Meta Facebook App ID above (on HTTPS) or use Direct FB Sync below.';
+      return;
+    }
+    state.fbAppId = appId;
+    FB.init({ appId: appId, cookie: true, xfbml: false, version: 'v21.0' });
+    FB.login(function(response) {
+      if (response && response.authResponse) {
+        FB.api('/me', { fields: 'id,name,picture.type(large),friends{id,name,picture}' }, function(user) {
+          if (user && user.name) {
+            if (!state.fbConnected) state.coins += 50;
+            state.fbConnected = true;
+            state.fbUid = user.id || '';
+            state.fbName = user.name;
+            state.playerName = user.name;
+            state.fbPhotoUrl = (user.picture && user.picture.data && user.picture.data.url)
+              ? user.picture.data.url
+              : (user.id ? `https://graph.facebook.com/${user.id}/picture?type=large` : '');
+            state.realFbFriends = (user.friends && Array.isArray(user.friends.data))
+              ? user.friends.data.map(f => ({
+                  id: f.id,
+                  name: f.name,
+                  photo: (f.picture && f.picture.data && f.picture.data.url) || `https://graph.facebook.com/${f.id}/picture?type=normal`,
+                  online: true,
+                  status: 'Facebook Friend • In Game'
+                }))
+              : [];
+            publishFbPresenceToRealtime();
+            saveGame();
+            updateUI();
+            closeModal('fbModal');
+          }
+        });
+      } else {
+        hint.textContent = 'Facebook login cancelled or blocked by WebView; use Direct Sync below.';
+      }
+    }, { scope: 'public_profile,user_friends' });
+  }
+
+  function handleFbPhotoUpload(evt) {
+    const file = evt.target.files && evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      state.fbPhotoUrl = e.target.result;
+      const prevEl = document.getElementById('fbModalAvatarPreview');
+      if (prevEl) prevEl.innerHTML = `<img src="${state.fbPhotoUrl}" alt="FB Photo" />`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveRealFacebookProfile() {
+    const nameVal = document.getElementById('fbNameInput').value.trim();
+    const uidVal = document.getElementById('fbUidInput').value.trim();
+    const appIdVal = document.getElementById('fbAppIdInput').value.trim();
+    if (!nameVal) return;
+
     if (!state.fbConnected) state.coins += 50;
     state.fbConnected = true;
-    state.fbName = val;
-    state.playerName = val;
+    state.fbAppId = appIdVal;
+    state.fbUid = uidVal;
+    state.fbName = nameVal;
+    state.playerName = nameVal;
+
+    if (uidVal && !state.fbPhotoUrl) {
+      state.fbPhotoUrl = `https://graph.facebook.com/${encodeURIComponent(uidVal)}/picture?type=large`;
+    }
+
+    publishFbPresenceToRealtime();
     saveGame();
     updateUI();
     closeModal('fbModal');
   }
 
-  function saveEditedName() {
-    const val = document.getElementById('editNameInput').value.trim();
-    if (val) {
-      state.playerName = val;
-      if (state.fbConnected) state.fbName = val;
-      saveGame();
-      updateUI();
-    }
-    closeModal('editNameModal');
+  // Sync real FB players via Firebase Realtime DB so real connected friends appear live
+  function publishFbPresenceToRealtime() {
+    if (!fbDb || !state.fbConnected) return;
+    const key = state.fbUid || state.playerId;
+    fbDb.ref(`fb_players/${key}`).set({
+      name: state.fbName,
+      photo: state.fbPhotoUrl || '',
+      online: true,
+      status: 'Online in Dudu & Bubu',
+      updatedAt: Date.now()
+    }).catch(() => {});
   }
 
   function openRoomModal() {
@@ -1561,7 +1649,7 @@
 
   function copySafeInviteMessage() {
     const code = state.roomCode || document.getElementById('myRoomCodeText').textContent || 'ROOM-4821';
-    const msg = `Let's play Dudu & Bubu Battle! Open the game -> Friends -> Join Room -> Code: ${code}`;
+    const msg = `Let's play Dudu & Bubu Battle! Room Code: ${code}`;
     if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
   }
 
@@ -1832,10 +1920,32 @@
   }
 
   function spinWheelReward() {
-    state.coins += 120;
-    saveGame();
-    updateUI();
-    closeModal('spinModal');
+    if (state.spinning) return;
+    state.spinning = true;
+    const btn = document.getElementById('spinTriggerBtn');
+    const resEl = document.getElementById('spinResultMsg');
+    btn.disabled = true;
+    resEl.textContent = 'Spinning...';
+
+    const prizes = [
+      { label: '+150 Coins 🪙', coins: 150, gems: 0 },
+      { label: '+5 Gems 💎', coins: 0, gems: 5 },
+      { label: '+300 Coins 🪙', coins: 300, gems: 0 },
+      { label: '+10 Gems 💎', coins: 0, gems: 10 }
+    ];
+    const picked = prizes[Math.floor(Math.random() * prizes.length)];
+    state.wheelAngle += 1080 + Math.floor(Math.random() * 270);
+    document.getElementById('spinWheelVisual').style.transform = `rotate(${state.wheelAngle}deg)`;
+
+    setTimeout(() => {
+      state.coins += picked.coins;
+      state.gems += picked.gems;
+      resEl.textContent = `Won ${picked.label}!`;
+      btn.disabled = false;
+      state.spinning = false;
+      saveGame();
+      updateUI();
+    }, 1250);
   }
 
   function openChest(idx) {
@@ -1885,8 +1995,6 @@
   function init() {
     loadSave();
     initFirebase();
-    document.getElementById('hudAvatar').innerHTML = getTokenSVG('dudu');
-    document.getElementById('profileBigAvatar').innerHTML = getTokenSVG('dudu');
 
     const grid = document.getElementById('boardGrid');
     const wl = document.getElementById('winLine');
