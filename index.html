@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#2d9cf5" />
+  <meta name="theme-color" content="#5c2d12" />
   <title>Dudu Bubu Battle</title>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -13,462 +13,1281 @@
 
   <style>
     :root {
+      --wood-dark: #3b1c0a;
+      --wood-mid: #633114;
+      --wood-light: #8a471e;
       --gold: #ffd43b;
-      --green-1: #6ee743;
-      --green-2: #229c26;
+      --ribbon-1: #ff9f2e;
+      --ribbon-2: #d9620b;
+      --green-1: #7ae545;
+      --green-2: #289e22;
+      --blue-1: #4da3ff;
+      --blue-2: #1659b8;
+      --red-1: #ff6b6b;
+      --red-2: #c92a2a;
       --wa-1: #25d366;
       --wa-2: #128c7e;
-      --blue-1: #54c6ff;
-      --blue-2: #1872d8;
-      --orange-1: #ffbe3b;
-      --orange-2: #dc6d0a;
-      --rush-1: #ff595e;
-      --rush-2: #b5171e;
-      --fb-blue: #1877f2;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1b4d3e; }
-    #app { position: relative; width: 100vw; height: 100dvh; max-width: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .world-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-    .sunbeams { position: absolute; top: -20%; left: 30%; width: 90vmax; height: 90vmax; background: repeating-conic-gradient(from 0deg, rgba(255,255,220,0.16) 0deg 12deg, transparent 12deg 24deg); border-radius: 50%; animation: spinSlow 65s linear infinite; pointer-events: none; }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .cloud { position: absolute; background: rgba(255,255,255,0.88); border-radius: 999px; animation: floatCloud linear infinite; pointer-events: none; }
-    .cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
-    .cloud.c1 { width: 115px; height: 38px; top: 8%; left: -130px; animation-duration: 38s; }
-    .cloud.c1::before { width: 50px; height: 50px; top: -22px; left: 18px; }
-    .cloud.c1::after { width: 38px; height: 38px; top: -15px; left: 56px; }
-    @keyframes floatCloud { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 280px)); } }
-    .wooden-stage-floor { position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%); width: 92%; height: 40px; background: radial-gradient(ellipse at center, #b97538 0%, #7a4218 75%, #4a2409 100%); border-radius: 50%; border: 3px solid #542d0e; box-shadow: 0 8px 18px rgba(0,0,0,0.45); z-index: 1; pointer-events: none; }
-
-    .top-bar { position: relative; z-index: 25; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: max(6px, env(safe-area-inset-top)) 8px 3px; gap: 4px; flex-shrink: 0; }
-    .hud-group { display: flex; align-items: center; gap: 5px; min-width: 0; }
-    .player-pill { display: flex; align-items: center; gap: 5px; background: linear-gradient(180deg, #2b6cb0, #1a365d); border: 2.5px solid var(--gold); border-radius: 14px; padding: 3px 8px 3px 4px; box-shadow: 0 3px 0 #0f2342; color: #fff; cursor: pointer; }
-    .avatar-mini { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(180deg, #ffdf8e, #e59a3c); border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-    .player-meta .p-name { font-weight: 900; font-size: 11.5px; line-height: 1.1; white-space: nowrap; }
-    .player-meta .p-lvl { font-size: 9.5px; font-weight: 800; color: #ffe066; white-space: nowrap; }
-    .currency-pill { display: flex; align-items: center; gap: 3px; background: rgba(16,36,66,0.9); border: 2px solid #63b3ed; border-radius: 999px; padding: 2px 5px 2px 6px; color: #fff; font-weight: 900; font-size: 11.5px; cursor: pointer; }
-    .plus-mini { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; background: linear-gradient(180deg, #68d391, #2f855a); color: #fff; font-weight: 900; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .circle-btn { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(180deg, #4299e1, #2b6cb0); box-shadow: 0 3px 0 #1a365d; color: #fff; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .circle-btn.green { background: linear-gradient(180deg, #68d391, #2f855a); box-shadow: 0 3px 0 #1c4532; }
-    .circle-btn.amber { background: linear-gradient(180deg, #f6ad55, #c05621); box-shadow: 0 3px 0 #7b341e; }
-
-    .screen { position: relative; z-index: 10; flex: 1; display: none; width: 100%; min-height: 0; }
-    .screen.active { display: flex; }
-    #menuScreen { flex-direction: column; justify-content: space-between; padding: 0 10px max(8px, env(safe-area-inset-bottom)); gap: 4px; }
-    .menu-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(240px, 340px) 1fr; align-items: center; gap: 6px; }
-    .side-column { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; }
-    .side-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
-    .badge-card { background: linear-gradient(180deg, #3182ce, #1e4e8c); border: 2px solid var(--gold); border-radius: 12px; padding: 4px 7px; text-align: center; color: #fff; font-size: 10px; font-weight: 800; box-shadow: 0 3px 0 #102a4c; cursor: pointer; min-width: 64px; }
-    .badge-card.shop { background: linear-gradient(180deg, #f6ad55, #c05621); }
-    .badge-card .b-ico { font-size: 16px; display: block; line-height: 1.1; }
-    .menu-center { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; z-index: 5; }
-    .title-plaque { position: relative; background: linear-gradient(180deg, #b86f32, #7a4218); border: 3.5px solid #ffd43b; border-radius: 20px; padding: 7px 14px 5px; text-align: center; box-shadow: 0 5px 0 #4a2409; width: 100%; }
-    .crown-top { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 20px; }
-    .title-main { font-size: clamp(19px, 3.2vw, 28px); font-weight: 900; line-height: 1.05; text-shadow: 0 2.5px 0 #4a2409; }
-    .title-main .t-dudu { color: #ffae34; }
-    .title-main .t-amp { color: #54c6ff; }
-    .title-main .t-bubu { color: #ff9ec7; }
-    .title-main .t-battle { color: #ffe066; }
-    .title-sub { margin-top: 2px; background: #4e270b; color: #ffe8a3; font-size: 9.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px; display: inline-block; }
-    .menu-buttons { display: flex; flex-direction: column; gap: 5px; width: 100%; }
-    .glossy-btn { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 7px 12px; border-radius: 15px; border: 2.5px solid #fff; color: #fff; cursor: pointer; text-align: left; }
-    .glossy-btn:active { transform: translateY(2px) scale(0.98); }
-    .glossy-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); box-shadow: 0 4px 0 #146317; }
-    .glossy-btn.whatsapp { background: linear-gradient(180deg, var(--wa-1), var(--wa-2)); box-shadow: 0 4px 0 #075e54; }
-    .glossy-btn.fb { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); box-shadow: 0 4px 0 #0e4799; }
-    .glossy-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); box-shadow: 0 4px 0 #0d458a; }
-    .glossy-btn.orange { background: linear-gradient(180deg, var(--orange-1), var(--orange-2)); box-shadow: 0 4px 0 #8c4104; }
-    .glossy-btn.rush { background: linear-gradient(180deg, var(--rush-1), var(--rush-2)); box-shadow: 0 4px 0 #6e0b10; }
-    .btn-left { display: flex; align-items: center; gap: 9px; }
-    .btn-icon { font-size: 20px; width: 26px; text-align: center; }
-    .btn-labels .b-title { font-size: 13.5px; font-weight: 900; line-height: 1.1; }
-    .btn-labels .b-sub { font-size: 9.5px; font-weight: 700; opacity: 0.94; }
-    .entry-fee-tag { background: rgba(0, 0, 0, 0.35); border: 1.5px solid #ffe066; border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; color: #ffe066; white-space: nowrap; }
-    .menu-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; width: 100%; z-index: 15; flex-shrink: 0; }
-    .worlds-box { background: linear-gradient(180deg, #9c5c28, #633510); border: 2.5px solid var(--gold); border-radius: 14px; padding: 5px 7px; }
-    .worlds-title { color: #ffe8a3; font-size: 10px; font-weight: 900; text-align: center; margin-bottom: 3px; }
-    .world-cards { display: flex; gap: 5px; }
-    .world-card { position: relative; width: 58px; border-radius: 9px; overflow: hidden; border: 2px solid rgba(255,255,255,0.55); cursor: pointer; }
-    .world-card.active { border-color: #ffe066; transform: translateY(-2px) scale(1.04); }
-    .world-card.locked { opacity: 0.85; }
-    .world-thumb { height: 26px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .world-thumb.forest { background: linear-gradient(180deg, #48bb78, #22543d); }
-    .world-thumb.mountain { background: linear-gradient(180deg, #4da6ff, #e6f4ff); }
-    .world-thumb.water { background: linear-gradient(180deg, #38b2ac, #2b6cb0); }
-    .world-name { background: rgba(20,12,6,0.9); color: #fff; font-size: 8.5px; font-weight: 800; text-align: center; padding: 2px 0; }
-
-    .char-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .char-svg-wrap { width: clamp(86px, 15vw, 175px); height: clamp(102px, 18vw, 205px); animation: realIdleBreath 3.2s ease-in-out infinite; transform-origin: bottom center; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.38)); }
-    .char-box.right .char-svg-wrap { animation-delay: -1.5s; }
-    @keyframes realIdleBreath { 0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg); } 35% { transform: translateY(-4px) scaleX(0.985) scaleY(1.025) rotate(-0.8deg); } 70% { transform: translateY(-1px) scaleX(1.01) scaleY(0.99) rotate(0.8deg); } }
-    .char-box.anim-cheer .char-svg-wrap { animation: realCheerJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) 2; }
-    @keyframes realCheerJump { 0% { transform: translateY(0) scale(1.04, 0.94); } 35% { transform: translateY(-24px) scale(0.96, 1.06) rotate(-4deg); } 65% { transform: translateY(-8px) scale(1.02, 0.98) rotate(4deg); } 100% { transform: translateY(0) scale(1, 1) rotate(0deg); } }
-    .eye-lid { transform-origin: center; animation: naturalBlink 4.6s infinite; }
-    .char-box.right .eye-lid { animation-delay: -2.1s; }
-    @keyframes naturalBlink { 0%, 92%, 100% { transform: scaleY(0); } 95%, 97% { transform: scaleY(1); } }
-    .speech-bubble { position: absolute; top: -15px; background: #fff; color: #2d3748; border: 2.5px solid var(--gold); border-radius: 14px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; white-space: nowrap; opacity: 0; transform: translateY(6px) scale(0.85); transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; z-index: 30; }
-    .speech-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
-    @media (orientation: portrait), (max-width: 680px) {
-      .menu-stage { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 4px; }
-      .side-column { display: contents; }
-      .side-badges { order: 1; width: 100%; justify-content: space-between; gap: 4px; }
-      .badge-card { flex: 1; min-width: 0; padding: 4px 2px; font-size: 9.5px; }
-      .menu-center { order: 2; width: 100%; max-width: 390px; gap: 5px; }
-      .portrait-duo-stage { order: 3; width: 100%; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 6px; }
-      .char-svg-wrap { width: clamp(82px, 23vw, 120px); height: clamp(96px, 27vw, 140px); }
+      --fb-1: #3b82f6;
+      --fb-2: #1877f2;
     }
 
-    #gameScreen { flex-direction: column; justify-content: space-between; padding: 0 6px max(8px, env(safe-area-inset-bottom)); }
-    .vs-header { display: flex; align-items: center; justify-content: center; gap: 8px; z-index: 15; }
-    .fighter-tag { display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 14px; border: 2.5px solid #fff; color: #fff; font-weight: 900; font-size: 11.5px; max-width: 41vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-    .fighter-tag.p1 { background: linear-gradient(180deg, #3182ce, #1e4e8c); }
-    .fighter-tag.p2 { background: linear-gradient(180deg, #ed64a6, #b83280); }
-    .fighter-tag.active-turn { transform: scale(1.06); border-color: #ffe066; box-shadow: 0 0 14px rgba(255,224,102,0.95); }
-    .you-badge { background: #ffd43b; color: #3d210a; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px; }
-    .vs-emblem { background: linear-gradient(180deg, #ffd43b, #dd6b20); border: 2.5px solid #fff; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12.5px; color: #fff; flex-shrink: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-    .rush-timer-pill { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px auto 0; padding: 3px 14px; border-radius: 999px; background: linear-gradient(180deg, #2b1014, #5c1118); border: 2.5px solid #ffd43b; color: #fff; font-weight: 900; font-size: 13px; box-shadow: 0 3px 10px rgba(0,0,0,0.45); z-index: 16; }
-    .rush-timer-pill.visible { display: inline-flex; }
-    .rush-timer-pill.urgent { background: linear-gradient(180deg, #ff3b30, #990000); border-color: #fff; animation: pulseUrgent 0.45s ease-in-out infinite alternate; }
-    @keyframes pulseUrgent { from { transform: scale(1); } to { transform: scale(1.08); } }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #2b1204;
+      color: #fff;
+    }
 
-    .room-status-pill { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px auto 0; padding: 3px 10px; border-radius: 999px; background: rgba(16, 36, 66, 0.92); border: 2px solid #ffd43b; color: #ffe8a3; font-weight: 800; font-size: 11px; z-index: 16; flex-wrap: wrap; }
-    .room-status-pill.visible { display: inline-flex; }
-    .room-status-pill.connected { border-color: #68d391; color: #c6f6d5; background: rgba(20, 65, 42, 0.95); }
-    .exit-room-chip { background: #e53e3e; color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
-    .wa-invite-chip { background: linear-gradient(180deg, #25d366, #128c7e); color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px 2px, transparent 2px 18px),
+        radial-gradient(circle at 50% 25%, #995023 0%, #5c2b10 62%, #361706 100%);
+      box-shadow: 0 0 40px rgba(0,0,0,0.85);
+    }
 
-    .arena-row { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(62px, 1fr) auto minmax(62px, 1fr); align-items: center; justify-items: center; gap: 4px; z-index: 10; }
-    .fighter-column { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .fighter-column .char-svg-wrap { width: clamp(62px, 17vw, 165px); height: clamp(76px, 20vw, 195px); }
-    .piece-dock { display: flex; gap: 3px; background: rgba(34,18,6,0.78); border: 2px solid var(--gold); border-radius: 999px; padding: 3px 6px; }
-    .dock-pip { width: clamp(14px, 3.8vw, 22px); height: clamp(14px, 3.8vw, 22px); border-radius: 50%; }
-    .dock-pip.used { opacity: 0.22; transform: scale(0.75); filter: grayscale(1); }
-    .board-wrapper { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .turn-banner { background: linear-gradient(180deg, #542d0e, #361b06); border: 2px solid var(--gold); border-radius: 999px; padding: 4px 12px; color: #ffe8a3; font-weight: 900; font-size: clamp(11px, 2.8vw, 14px); }
-    .board-frame { position: relative; padding: clamp(7px, 1.8vw, 14px); border-radius: 22px; background: linear-gradient(145deg, #a8642c, #693811); border: 4px solid #48bb78; box-shadow: 0 8px 0 #3b1e07, 0 14px 26px rgba(0,0,0,0.5); }
-    .grid-3x3 { position: relative; display: grid; grid-template-columns: repeat(3, clamp(54px, 16.5vw, 102px)); grid-template-rows: repeat(3, clamp(54px, 16.5vw, 102px)); gap: clamp(5px, 1.3vw, 10px); }
-    .cell { position: relative; border-radius: 14px; background: linear-gradient(180deg, #8b5020, #663610); border: 2.5px solid #472308; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .cell.valid-target { border-color: #68d391; box-shadow: inset 0 0 14px rgba(104,211,145,0.75), 0 0 12px rgba(104,211,145,0.9); }
-    .cell.selected-piece { border-color: #ffe066; box-shadow: 0 0 16px rgba(255,224,102,0.95); }
-    .token { width: 84%; height: 84%; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: tokenSpringDrop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes tokenSpringDrop { 0% { transform: scale(0.25) translateY(-14px); opacity: 0.2; } 65% { transform: scale(1.12) translateY(2px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
-    .win-line { position: absolute; height: 9px; background: linear-gradient(90deg, #fff59d, #ffd43b, #ff922b); border-radius: 999px; box-shadow: 0 0 16px 5px rgba(255,212,59,0.95); transform-origin: left center; pointer-events: none; z-index: 25; display: none; }
-    .reaction-bar { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(34,18,6,0.82); border: 2.5px solid var(--gold); border-radius: 999px; padding: 5px 12px; margin: 0 auto; z-index: 20; }
-    .react-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(180deg, #4299e1, #2b6cb0); font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .floating-emoji { position: fixed; font-size: 36px; pointer-events: none; z-index: 100; animation: floatUpEmoji 1.3s ease-out forwards; }
-    @keyframes floatUpEmoji { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 20% { transform: translateY(-20px) scale(1.2); opacity: 1; } 100% { transform: translateY(-130px) scale(0.9); opacity: 0; } }
+    /* TOP WOODEN HUD BAR (CARROM POOL STYLE) */
+    .top-hud {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(8px, env(safe-area-inset-top)) 10px 6px;
+      background: linear-gradient(180deg, #c27a3c 0%, #87491d 100%);
+      border-bottom: 3px solid #3a1906;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(10,20,38,0.78); z-index: 90; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .profile-badge {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #5c2b10, #3a1906);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 2px 8px 2px 3px;
+      cursor: pointer;
+    }
+
+    .avatar-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #ffe082, #e08e24);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .star-lvl {
+      position: absolute;
+      bottom: -5px;
+      left: 24px;
+      background: radial-gradient(circle, #ffe066, #d97706);
+      border: 1.5px solid #fff;
+      color: #3b1c0a;
+      font-size: 9px;
+      font-weight: 900;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-text { display: flex; flex-direction: column; min-width: 0; }
+    .profile-text .pname {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 78px;
+    }
+    .profile-text .prank { font-size: 9.5px; font-weight: 800; color: #ffd43b; }
+
+    .top-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid #ffe082;
+      background: linear-gradient(180deg, #7c3f1a, #4a210a);
+      color: #fff;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #260f03;
+      flex-shrink: 0;
+    }
+    .top-icon-btn:active { transform: translateY(2px); }
+
+    .hud-right { display: flex; align-items: center; gap: 6px; }
+    .res-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #2b1305;
+      border: 2px solid #b87338;
+      border-radius: 999px;
+      padding: 2px 3px 2px 7px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+    }
+    .res-plus {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--green-1), var(--green-2));
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* TAB SCREENS */
+    .tab-screen {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 8px 10px 14px;
+      gap: 8px;
+    }
+    .tab-screen.active { display: flex; }
+
+    .ribbon-banner {
+      margin: 2px auto 4px;
+      width: 94%;
+      background: linear-gradient(180deg, var(--ribbon-1), var(--ribbon-2));
+      border: 2.5px solid #ffd43b;
+      border-radius: 10px;
+      padding: 5px 12px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 0 #7a2e04;
+      box-shadow: 0 4px 0 #5c2103;
+    }
+
+    /* HOME TOP 3 CARDS (FREE REWARDS / LUCKY SHOT / LEADERBOARDS) */
+    .top-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mini-feature-card {
+      position: relative;
+      background: linear-gradient(180deg, #8f491f, #59290d);
+      border: 2px solid #d99b52;
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #2b1204;
+    }
+    .mini-feature-card:active { transform: translateY(2px); }
+    .mini-feature-card .mf-ico { font-size: 19px; display: block; }
+    .mini-feature-card .mf-title { font-size: 10.5px; font-weight: 900; color: #ffe8a3; line-height: 1.15; }
+    .mini-feature-card .mf-sub { font-size: 8.5px; font-weight: 700; color: #fbd38d; }
+    .notif-dot {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: #e53e3e;
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 1px 5px;
+    }
+
+    /* COLLECT REWARDS + SPIN ROW */
+    .rewards-spin-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .collect-gold-bar {
+      background: linear-gradient(90deg, #f6ad55, #ffd43b, #f6ad55);
+      border: 2.5px solid #fff;
+      border-radius: 13px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #4a210a;
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 4px 0 #8c4104;
+      cursor: pointer;
+    }
+    .spin-pill-btn {
+      background: linear-gradient(180deg, #ed64a6, #b83280);
+      border: 2.5px solid #ffd43b;
+      border-radius: 13px;
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #521b41;
+      cursor: pointer;
+    }
+
+    /* ROMANTIC & CUTE LIVE SCENERY CARD WITH ANIMATED DUDU & BUBU */
+    .scenic-duo-card {
+      position: relative;
+      height: 124px;
+      border-radius: 18px;
+      border: 3px solid #ffd43b;
+      overflow: hidden;
+      box-shadow: 0 5px 0 #2b1204;
+      background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 42%, #ffecd2 65%, #7ae582 66%, #2b9348 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+    .scenic-duo-card.night {
+      background: linear-gradient(180deg, #1a1b4b 0%, #3b28cc 48%, #7b2cbf 65%, #2d6a4f 66%, #1b4332 100%);
+    }
+    .scenic-duo-card.sakura {
+      background: linear-gradient(180deg, #ffccd5 0%, #ffb3c1 48%, #fff0f3 65%, #ff8fa3 66%, #c9184a 100%);
+    }
+
+    .scene-sun {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0, #ffd166);
+      box-shadow: 0 0 18px #ffd166;
+    }
+    .scene-cloud {
+      position: absolute;
+      top: 12px;
+      font-size: 18px;
+      opacity: 0.9;
+      animation: floatCloud 9s linear infinite;
+    }
+    @keyframes floatCloud {
+      0% { transform: translateX(-10px); }
+      50% { transform: translateX(14px); }
+      100% { transform: translateX(-10px); }
+    }
+    .floating-hearts {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      animation: pulseHeart 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.25); }
+    }
+
+    .char-actor {
+      position: relative;
+      z-index: 5;
+      width: 82px;
+      height: 98px;
+      animation: cuteDance 2.4s ease-in-out infinite;
+    }
+    .char-actor.bubu { animation-delay: 0.45s; }
+    @keyframes cuteDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-5px) rotate(-3deg); }
+      75% { transform: translateY(-3px) rotate(3deg); }
+    }
+
+    .scenic-center-badge {
+      position: relative;
+      z-index: 6;
+      align-self: center;
+      background: rgba(43, 18, 4, 0.82);
+      border: 2px solid #ffd43b;
+      border-radius: 14px;
+      padding: 5px 10px;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+    .scenic-center-badge .sc-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffd43b;
+    }
+    .scenic-center-badge .sc-sub {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #c6f6d5;
+      margin-top: 2px;
+    }
+
+    /* CARROM POOL BIG MODE BUTTONS */
+    .big-mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 15px;
+      border: 3px solid #ffd43b;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 0 #2b1204;
+    }
+    .big-mode-btn:active { transform: translateY(2px); }
+    .big-mode-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
+    .big-mode-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
+    .big-mode-btn.orange { background: linear-gradient(180deg, var(--ribbon-1), var(--ribbon-2)); }
+    .big-mode-btn.red { background: linear-gradient(180deg, var(--red-1), var(--red-2)); }
+    .big-mode-btn .bm-title { font-size: 16px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+    .big-mode-btn .bm-sub { font-size: 10px; font-weight: 800; opacity: 0.95; }
+    .big-mode-btn .bm-ico { font-size: 26px; }
+
+    .two-col-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    /* 4 TIMED VICTORY CHESTS (CARROM POOL STYLE) */
+    .chest-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: auto;
+    }
+    .chest-slot {
+      background: linear-gradient(180deg, #5c2b10, #381807);
+      border: 2px solid #b87338;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+    }
+    .chest-top-tag {
+      background: linear-gradient(180deg, #3182ce, #1e4e8c);
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 3px 2px;
+      color: #fff;
+    }
+    .chest-top-tag.ready { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
+    .chest-body { padding: 4px 2px; font-size: 21px; }
+    .chest-time { font-size: 9px; font-weight: 900; color: #ffe8a3; padding-bottom: 4px; }
+
+    /* EQUIPMENT & CUSTOMIZATION (LIKE CARROM STRIKERS / PUCKS / BOARDS) */
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .equip-card {
+      background: linear-gradient(180deg, #8f491f, #54270d);
+      border: 2.5px solid #e0a358;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 3px 0 #2b1204;
+    }
+    .equip-card.equipped { border-color: #68d391; box-shadow: 0 0 12px rgba(104,211,145,0.6); }
+    .eq-title { font-size: 12px; font-weight: 900; color: #ffe8a3; }
+    .eq-sub { font-size: 9.5px; color: #fbd38d; margin-bottom: 6px; }
+
+    /* STAT BARS LIKE CARROM PROFILE (FORCE / AIM / TIME) */
+    .stat-bars-box {
+      background: rgba(34, 15, 4, 0.72);
+      border: 2px solid #a8642c;
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .power-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .segments {
+      display: flex;
+      gap: 3px;
+    }
+    .seg {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: #2b1305;
+      border: 1px solid #8a471e;
+    }
+    .seg.on { background: #68d391; border-color: #fff; }
+
+    /* SHOP GRID */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .shop-card {
+      position: relative;
+      background: linear-gradient(180deg, #8f491f, #59290d);
+      border: 2px solid #e0a358;
+      border-radius: 12px;
+      padding: 16px 4px 6px;
+      text-align: center;
+      box-shadow: 0 3px 0 #2b1204;
+    }
+    .x2-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #c53030;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 2px 0;
+      border-radius: 10px 10px 0 0;
+    }
+    .shop-card .sc-name { font-size: 10px; font-weight: 900; color: #ffe8a3; margin-top: 2px; }
+    .shop-card .sc-ico { font-size: 25px; margin: 4px 0; }
+    .shop-card .sc-amt { font-size: 11.5px; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .buy-pill-btn {
+      width: 92%;
+      padding: 5px 2px;
+      border-radius: 8px;
+      border: 1.5px solid #fff;
+      background: linear-gradient(180deg, var(--green-1), var(--green-2));
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* SETTINGS & FRIENDS ROWS */
+    .setting-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #7d3e19, #54270d);
+      border: 2px solid #b87338;
+      border-radius: 12px;
+      padding: 8px 11px;
+      gap: 8px;
+    }
+    .setting-item-row .s-left { display: flex; align-items: center; gap: 9px; }
+    .s-ico-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      background: #2b1305;
+      border: 1.5px solid #ffd43b;
+    }
+    .s-title { font-size: 12.5px; font-weight: 900; color: #fff; }
+    .s-sub { font-size: 10px; font-weight: 700; color: #fbd38d; }
+    .s-action-btn {
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 2px solid #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      min-width: 76px;
+      text-align: center;
+    }
+    .s-action-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
+    .s-action-btn.fb { background: linear-gradient(180deg, var(--fb-1), var(--fb-2)); }
+    .s-action-btn.wa { background: linear-gradient(180deg, var(--wa-1), var(--wa-2)); }
+    .s-action-btn.red { background: linear-gradient(180deg, var(--red-1), var(--red-2)); }
+    .s-action-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
+
+    /* GAMEPLAY ARENA WITH SCENIC HEADER & LIVE CHEERING DUDU/BUBU */
+    #playTab {
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .arena-scenic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(255,154,158,0.28), rgba(43,18,4,0.85));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 4px 8px;
+      gap: 6px;
+    }
+    .arena-char-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 74px;
+      padding: 3px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+    .arena-char-box.active {
+      border-color: #ffd43b;
+      background: rgba(255, 212, 59, 0.18);
+      transform: scale(1.05);
+    }
+    .arena-char-svg { width: 46px; height: 52px; }
+    .arena-char-name {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70px;
+    }
+
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1;
+    }
+    .turn-pill {
+      background: #2b1305;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffe8a3;
+    }
+    .wooden-board {
+      position: relative;
+      padding: 10px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #c27a3c, #6e3712);
+      border: 4px solid var(--gold);
+      box-shadow: 0 8px 0 #2b1204;
+    }
+    .wooden-board.sakura-board {
+      background: linear-gradient(145deg, #ff8fa3, #a4133c);
+      border-color: #fff0f3;
+    }
+    .wooden-board.emerald-board {
+      background: linear-gradient(145deg, #40916c, #1b4332);
+      border-color: #ffd43b;
+    }
+
+    .grid-3x3 {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, clamp(70px, 21vw, 90px));
+      grid-template-rows: repeat(3, clamp(70px, 21vw, 90px));
+      gap: 8px;
+    }
+    .cell {
+      border-radius: 14px;
+      background: linear-gradient(180deg, #5c2b10, #3a1906);
+      border: 2.5px solid #d99b52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .cell.selected-piece { border-color: #ffd43b; box-shadow: 0 0 14px #ffd43b; }
+    .cell.valid-target { border-color: #68d391; box-shadow: inset 0 0 14px rgba(104,211,145,0.85); }
+    .token { width: 84%; height: 84%; }
+    .win-line {
+      position: absolute;
+      height: 8px;
+      background: #ffd43b;
+      border-radius: 999px;
+      box-shadow: 0 0 14px #ffd43b;
+      transform-origin: left center;
+      display: none;
+      z-index: 20;
+    }
+
+    /* BOTTOM 5-TAB BAR (HOME | FRIENDS | EQUIPMENT | EVENTS/ARENA | SHOP) */
+    .bottom-nav-wrap {
+      position: relative;
+      z-index: 35;
+      background: linear-gradient(180deg, #9c5a28, #5c2d10);
+      border-top: 3px solid #ffd43b;
+      padding: 4px 6px max(6px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .nav-tab-btn {
+      background: rgba(34, 15, 4, 0.55);
+      border: 1.5px solid #b87338;
+      border-radius: 10px;
+      padding: 4px 2px;
+      text-align: center;
+      color: #ffe8a3;
+      cursor: pointer;
+    }
+    .nav-tab-btn.active {
+      background: linear-gradient(180deg, #ffd43b, #dd6b20);
+      border-color: #fff;
+      color: #3b1c0a;
+    }
+    .nav-tab-btn .nt-ico { font-size: 16px; display: block; line-height: 1.1; }
+    .nav-tab-btn .nt-lbl { font-size: 9.5px; font-weight: 900; }
+
+    /* FIXED WOODEN BACK BUTTON (BOTTOM LEFT LIKE CARROM SCREENSHOTS) */
+    .wooden-back-fab {
+      position: fixed;
+      left: 12px;
+      bottom: 64px;
+      z-index: 60;
+      width: 44px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #c97d3c, #7a3e14);
+      border: 2.5px solid #ffd43b;
+      box-shadow: 0 4px 0 #2b1204;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .wooden-back-fab:active { transform: translateY(2px); }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 6, 2, 0.84);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 425px; background: linear-gradient(180deg, #fffaf0, #feebc8); border: 4px solid var(--gold); border-radius: 22px; padding: 15px; color: #3d210a; text-align: center; max-height: 90vh; overflow-y: auto; }
-    .modal-title { font-size: 19px; font-weight: 900; color: #7b341e; margin-bottom: 10px; }
-    .setting-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.88); border: 2px solid #fbd38d; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; font-weight: 800; font-size: 13px; gap: 8px; }
-    .room-box { background: #fff; border: 2px solid #fbd38d; border-radius: 12px; padding: 10px; margin-bottom: 8px; text-align: left; }
-    .room-box input, .room-box select { width: 100%; padding: 8px 10px; border-radius: 9px; border: 2px solid #cbd5e0; font-size: 13px; font-weight: 800; margin-top: 5px; background: #fff; color: #2d3748; }
-    .bet-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .mini-chip { padding: 5px 9px; border-radius: 9px; border: 2px solid #cbd5e0; background: #edf2f7; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .mini-chip.active { background: linear-gradient(180deg, #68d391, #2f855a); border-color: #22543d; color: #fff; }
-    .mini-chip.wa { background: linear-gradient(180deg, #25d366, #128c7e); border-color: #075e54; color: #fff; }
-    .mini-chip.fb { background: linear-gradient(180deg, #4b9bff, #1877f2); border-color: #0e4799; color: #fff; }
-    .friend-list-box { max-height: 150px; overflow-y: auto; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .friend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #f7fafc; font-size: 12px; font-weight: 800; }
-    .modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-    .action-btn { padding: 9px 14px; border-radius: 13px; border: 2.5px solid #fff; font-weight: 900; font-size: 12.5px; color: #fff; cursor: pointer; }
-    .action-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
-    .action-btn.whatsapp { background: linear-gradient(180deg, var(--wa-1), var(--wa-2)); }
-    .action-btn.fb { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); }
-    .action-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
-    .action-btn.orange { background: linear-gradient(180deg, var(--orange-1), var(--orange-2)); }
-    .action-btn.red { background: linear-gradient(180deg, #fc8181, #c53030); }
-    .confetti-piece { position: fixed; width: 10px; height: 14px; top: -20px; z-index: 120; pointer-events: none; animation: fallConfetti 2.6s linear forwards; }
-    @keyframes fallConfetti { to { transform: translateY(105vh) rotate(720deg); } }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #8f491f, #4d220a);
+      border: 3.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 15px;
+      color: #fff;
+      text-align: center;
+    }
+    .modal-card input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid #ffd43b;
+      background: #2b1305;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
 <div id="app">
-  <svg id="scenicBg" class="world-bg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice"></svg>
-  <div class="sunbeams"></div>
-  <div class="cloud c1"></div>
-  <div class="wooden-stage-floor"></div>
-
-  <div class="top-bar">
-    <div class="hud-group">
-      <button id="backBtn" class="circle-btn green" style="display:none;" onclick="handleSmartBack()">⬅</button>
-      <div class="player-pill" onclick="openPlayDetails()">
-        <div class="avatar-mini" id="topAvatar"></div>
-        <div class="player-meta">
-          <div class="p-name" id="topPlayerName">Player</div>
-          <div class="p-lvl" id="topPlayerLevel">⭐ Lv.1</div>
+  <!-- TOP HUD BAR -->
+  <div class="top-hud">
+    <div class="hud-left">
+      <div class="profile-badge" onclick="switchTab('profileTab')">
+        <div class="avatar-box" id="hudAvatar"></div>
+        <div class="star-lvl" id="hudLvlBadge">1</div>
+        <div class="profile-text">
+          <div class="pname" id="hudPlayerName">Player</div>
+          <div class="prank" id="hudPlayerRank">Trainee</div>
         </div>
       </div>
+      <button class="top-icon-btn" onclick="switchTab('settingsTab')" title="Settings">⚙️</button>
+      <button class="top-icon-btn" onclick="openModal('inboxModal')" title="Inbox">✉️</button>
     </div>
-    <div class="hud-group">
-      <div class="currency-pill" onclick="openModal('shopModal')"><span>🪙</span><span id="coinCount">200</span><span class="plus-mini">+</span></div>
-      <div class="currency-pill" onclick="openModal('shopModal')"><span>💎</span><span id="gemCount">10</span><span class="plus-mini">+</span></div>
-      <button class="circle-btn amber" onclick="openPlayDetails()" title="Player Info">👤</button>
-      <button class="circle-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
-    </div>
-  </div>
-
-  <div id="menuScreen" class="screen active">
-    <div class="menu-stage">
-      <div class="side-column">
-        <div class="side-badges">
-          <div class="badge-card" onclick="openPlayDetails()"><span class="b-ico">👤</span>Account</div>
-          <div class="badge-card shop" onclick="openModal('shopModal')"><span class="b-ico">🛒</span>Shop</div>
-          <div class="badge-card" onclick="openModal('rewardsModal')"><span class="b-ico">🎁</span>Daily Gift</div>
-          <div class="badge-card" onclick="openModal('rulesModal')"><span class="b-ico">📖</span>Rules</div>
-        </div>
+    <div class="hud-right">
+      <div class="res-pill" onclick="switchTab('shopTab')">
+        <span>💎</span><span id="gemCount">14</span><span class="res-plus">+</span>
       </div>
-      <div class="menu-center">
-        <div class="title-plaque">
-          <div class="crown-top">👑</div>
-          <div class="title-main"><span class="t-dudu">Dudu</span> <span class="t-amp">&amp;</span> <span class="t-bubu">Bubu</span> <span class="t-battle">Battle</span></div>
-          <div class="title-sub" id="loggedAccountTag">⭐ FB Friends Battle • Coin Bet • WhatsApp • Room Play ⭐</div>
-        </div>
-        <div class="menu-buttons">
-          <button class="glossy-btn fb" onclick="openFacebookFriendsModal()">
-            <div class="btn-left"><span class="btn-icon">📘</span><div class="btn-labels"><div class="b-title" id="fbBtnTitle">Facebook Friends Battle</div><div class="b-sub" id="fbBtnSub">Connect Real FB &amp; Challenge FB Friend</div></div></div>
-            <span class="entry-fee-tag" id="fbBtnBadge">FB LIVE</span>
-          </button>
-
-          <button class="glossy-btn whatsapp" onclick="openRoomModal(true)">
-            <div class="btn-left"><span class="btn-icon">💬</span><div class="btn-labels"><div class="b-title">WhatsApp &amp; Coin Bet</div><div class="b-sub">Select Bet Coin • Send Link • Easy Back</div></div></div>
-            <span class="entry-fee-tag" id="menuBetBadge">BET 20 🪙</span>
-          </button>
-
-          <button class="glossy-btn orange" onclick="openRoomModal(false)">
-            <div class="btn-left"><span class="btn-icon">🔑</span><div class="btn-labels"><div class="b-title">Room Code &amp; Bet</div><div class="b-sub">Host = Dudu • Friend = Bubu • Custom Bet</div></div></div>
-            <span class="entry-fee-tag">ROOM</span>
-          </button>
-
-          <button class="glossy-btn rush" onclick="openBetSetupForMode('rush10')">
-            <div class="btn-left"><span class="btn-icon">⏱️</span><div class="btn-labels"><div class="b-title">10s Move Blitz</div><div class="b-sub">Pick Bet Coin • Move in 10s/turn!</div></div></div>
-            <span class="entry-fee-tag">⏱️ 10s/turn</span>
-          </button>
-
-          <button class="glossy-btn green" onclick="openBetSetupForMode('offline')">
-            <div class="btn-left"><span class="btn-icon">🎮</span><div class="btn-labels"><div class="b-title">Play Offline</div><div class="b-sub">2 Players (Same Phone) • Pick Bet Coin</div></div></div>
-            <span class="entry-fee-tag">2P</span>
-          </button>
-
-          <button class="glossy-btn blue" onclick="openBetSetupForMode('ai')">
-            <div class="btn-left"><span class="btn-icon">🤖</span><div class="btn-labels"><div class="b-title">Play vs Computer</div><div class="b-sub">Smart AI • Pick Bet Coin &amp; Win 2x!</div></div></div>
-            <span class="entry-fee-tag">AI</span>
-          </button>
-        </div>
-      </div>
-      <div class="portrait-duo-stage">
-        <div class="char-box left" id="menuDudu" onclick="pokeCharacter('dudu')"><div class="speech-bubble show" id="menuDuduBubble">Let's Win! 🐻</div><div class="char-svg-wrap" id="menuDuduSvg"></div></div>
-        <div class="char-box right" id="menuBubu" onclick="pokeCharacter('bubu')"><div class="speech-bubble show" id="menuBubuBubble">Ready! 🎀</div><div class="char-svg-wrap" id="menuBubuSvg"></div></div>
-      </div>
-    </div>
-    <div class="menu-bottom">
-      <div class="worlds-box">
-        <div class="worlds-title">Game Worlds</div>
-        <div class="world-cards">
-          <div class="world-card active" id="worldCard-forest" onclick="selectOrUnlockWorld('forest', 0)"><div class="world-thumb forest">🌲</div><div class="world-name" id="worldLabel-forest">Forest</div></div>
-          <div class="world-card locked" id="worldCard-mountain" onclick="selectOrUnlockWorld('mountain', 200)"><div class="world-thumb mountain">🏔️</div><div class="world-name" id="worldLabel-mountain">🔒 200 🪙</div></div>
-          <div class="world-card locked" id="worldCard-water" onclick="selectOrUnlockWorld('water', 400)"><div class="world-thumb water">🏝️</div><div class="world-name" id="worldLabel-water">🔒 400 🪙</div></div>
-        </div>
+      <div class="res-pill" onclick="switchTab('shopTab')">
+        <span>🪙</span><span id="coinCount">5991</span><span class="res-plus">+</span>
       </div>
     </div>
   </div>
 
-  <div id="gameScreen" class="screen">
-    <div class="vs-header">
-      <div class="fighter-tag p1 active-turn" id="tagP1" onclick="openPlayDetails()">
-        <span>🐻</span><span id="p1Label">Dudu</span><span class="you-badge" id="p1YouTag" style="display:none;">YOU</span>
+  <!-- TAB 1: HOME LOBBY -->
+  <div id="homeTab" class="tab-screen active">
+    <div class="top-cards-row">
+      <div class="mini-feature-card" onclick="claimFreeReward()">
+        <span class="notif-dot" id="freeGiftDot">1</span>
+        <span class="mf-ico">🪙💎</span>
+        <div class="mf-title">Free Rewards</div>
+        <div class="mf-sub">Collect Now!</div>
       </div>
-      <div class="vs-emblem">VS</div>
-      <div class="fighter-tag p2" id="tagP2" onclick="openPlayDetails()">
-        <span>🐻‍❄️</span><span id="p2Label">Bubu</span><span class="you-badge" id="p2YouTag" style="display:none;">YOU</span>
+      <div class="mini-feature-card" onclick="openModal('luckyShotModal')">
+        <span class="notif-dot">!</span>
+        <span class="mf-ico">🎯</span>
+        <div class="mf-title">Lucky Shot</div>
+        <div class="mf-sub">Free Shot Ready</div>
+      </div>
+      <div class="mini-feature-card" onclick="switchTab('profileTab')">
+        <span class="mf-ico">🏆</span>
+        <div class="mf-title">Leaderboards</div>
+        <div class="mf-sub" id="winsMiniTag">Wins: 0</div>
       </div>
     </div>
-    <div class="rush-timer-pill" id="rushTimerPill">
-      <span>⏱️</span>
-      <span id="rushTimerText">10s to Move</span>
+
+    <div class="rewards-spin-row">
+      <div class="collect-gold-bar" onclick="claimFreeReward()">
+        <span>🛡️ Collect Daily Rewards</span>
+        <span>+100 🪙 ➔</span>
+      </div>
+      <button class="spin-pill-btn" onclick="openModal('spinModal')">
+        <span style="font-size:16px;">🎡</span>
+        <span>SPIN</span>
+      </button>
     </div>
-    <div class="room-status-pill" id="roomStatusPill">
-      <span id="roomStatusText">Room Sync: Waiting...</span>
-      <button class="wa-invite-chip" onclick="sendRoomInviteViaWhatsApp()">💬 WhatsApp</button>
-      <button class="exit-room-chip" onclick="handleSmartBack()">⬅ Back</button>
+
+    <!-- BEAUTIFUL SCENERY STAGE WITH ANIMATED CUTE DUDU & BUBU -->
+    <div class="scenic-duo-card" id="homeScenicCard">
+      <div class="scene-sun"></div>
+      <div class="scene-cloud" style="left:16px;">☁️</div>
+      <div class="scene-cloud" style="right:20px;animation-delay:2s;">☁️</div>
+      <div class="floating-hearts">💖 💕 💖</div>
+
+      <div class="char-actor dudu" id="homeDuduSvg"></div>
+
+      <div class="scenic-center-badge">
+        <div class="sc-title">Dudu &amp; Bubu</div>
+        <div class="sc-sub" id="fbStatusBanner">Tap Friends to Connect FB</div>
+      </div>
+
+      <div class="char-actor bubu" id="homeBubuSvg"></div>
     </div>
-    <div class="arena-row">
-      <div class="fighter-column"><div class="char-box left" id="gameDudu" onclick="pokeCharacter('dudu')"><div class="speech-bubble" id="gameDuduBubble">My Turn!</div><div class="char-svg-wrap" id="gameDuduSvg"></div></div><div class="piece-dock" id="duduDock"></div></div>
-      <div class="board-wrapper"><div class="turn-banner" id="turnBanner">Place Dudu (1/3)</div><div class="board-frame" id="boardFrame"><div class="grid-3x3" id="boardGrid"><div class="win-line" id="winLine"></div></div></div></div>
-      <div class="fighter-column"><div class="char-box right" id="gameBubu" onclick="pokeCharacter('bubu')"><div class="speech-bubble" id="gameBubuBubble">Yay!</div><div class="char-svg-wrap" id="gameBubuSvg"></div></div><div class="piece-dock" id="bubuDock"></div></div>
+
+    <!-- BIG CARROM-POOL STYLE MODE BUTTONS -->
+    <button class="big-mode-btn blue" onclick="openRoomModal()">
+      <div>
+        <div class="bm-title">Play Room Battle</div>
+        <div class="bm-sub">Create Room (Dudu) or Join Code (Bubu)</div>
+      </div>
+      <span class="bm-ico">🔑</span>
+    </button>
+
+    <button class="big-mode-btn green" onclick="startMatch('offline', 10)">
+      <div>
+        <div class="bm-title">Play Offline 1v1</div>
+        <div class="bm-sub">2 Players Same Phone • Straight 1-Box Shift</div>
+      </div>
+      <span class="bm-ico">🎮</span>
+    </button>
+
+    <div class="two-col-modes">
+      <button class="big-mode-btn orange" onclick="startMatch('rush10', 50)" style="padding:8px 10px;">
+        <div>
+          <div class="bm-title" style="font-size:14px;">10s Blitz</div>
+          <div class="bm-sub">10s / Move!</div>
+        </div>
+        <span class="bm-ico" style="font-size:21px;">⏱️</span>
+      </button>
+      <button class="big-mode-btn red" onclick="startMatch('ai', 40)" style="padding:8px 10px;">
+        <div>
+          <div class="bm-title" style="font-size:14px;">vs Computer</div>
+          <div class="bm-sub">Smart AI</div>
+        </div>
+        <span class="bm-ico" style="font-size:21px;">🤖</span>
+      </button>
     </div>
-    <div class="reaction-bar">
-      <button class="react-btn" onclick="sendReaction('😊', 'happy', 'Hehe! 😊')">😊</button>
-      <button class="react-btn" onclick="sendReaction('😡', 'angry', 'Grrr! 😡')">😡</button>
-      <button class="react-btn" onclick="sendReaction('😂', 'happy', 'Haha! 😂')">😂</button>
-      <button class="react-btn" onclick="sendReaction('👍', 'happy', 'Nice! 👍')">👍</button>
-      <button class="react-btn" onclick="sendReaction('❤️', 'happy', 'Love! ❤️')">❤️</button>
-      <button class="react-btn" onclick="sendReaction('😭', 'sad', 'Oh no! 😭')">😭</button>
+
+    <!-- 4 VICTORY CHEST SLOTS -->
+    <div class="chest-row">
+      <div class="chest-slot" onclick="openChest(0)">
+        <div class="chest-top-tag ready" id="chestTag0">Tap to Open</div>
+        <div class="chest-body">🧰</div>
+        <div class="chest-time" id="chestTime0">READY!</div>
+      </div>
+      <div class="chest-slot" onclick="openChest(1)">
+        <div class="chest-top-tag" id="chestTag1">Tap to Unlock</div>
+        <div class="chest-body">🧰</div>
+        <div class="chest-time" id="chestTime1">01h 30m</div>
+      </div>
+      <div class="chest-slot" onclick="openChest(2)">
+        <div class="chest-top-tag" id="chestTag2">Tap to Unlock</div>
+        <div class="chest-body">🧰</div>
+        <div class="chest-time" id="chestTime2">05m 00s</div>
+      </div>
+      <div class="chest-slot" onclick="openChest(3)">
+        <div class="chest-top-tag" id="chestTag3">Tap to Unlock</div>
+        <div class="chest-body">🧰</div>
+        <div class="chest-time" id="chestTime3">01h 30m</div>
+      </div>
     </div>
   </div>
 
-  <!-- Real Facebook Account + FB Friends Match Modal -->
+  <!-- TAB 2: FRIENDS & ROOM INVITE -->
+  <div id="friendsTab" class="tab-screen">
+    <div class="ribbon-banner">Friends &amp; Room Invite</div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box" style="background:#1877f2;">f</div>
+        <div>
+          <div class="s-title" id="fbFriendTitle">Facebook Account</div>
+          <div class="s-sub" id="fbFriendSub">Connect your Facebook Name (+50 🪙)</div>
+        </div>
+      </div>
+      <button class="s-action-btn fb" id="fbConnectActionBtn" onclick="openFbConnectModal()">Connect</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box" style="background:#128c7e;">💬</div>
+        <div>
+          <div class="s-title">Copy Room Invite (Safe!)</div>
+          <div class="s-sub">Copy code &amp; paste in WhatsApp without stuck</div>
+        </div>
+      </div>
+      <button class="s-action-btn wa" onclick="copySafeInviteMessage()">Copy Invite</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box">🔑</div>
+        <div>
+          <div class="s-title">Join Friend's Room</div>
+          <div class="s-sub">Enter Room Code to play as 🐻‍❄️ Bubu</div>
+        </div>
+      </div>
+      <button class="s-action-btn green" onclick="openRoomModal()">Join Room</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: EQUIPMENT (STRIKERS, BOARDS & SCENERY LIKE CARROM POOL) -->
+  <div id="equipTab" class="tab-screen">
+    <div class="ribbon-banner">Equipment &amp; Scenery</div>
+
+    <div class="equip-grid">
+      <div class="equip-card" id="eq-crown">
+        <div style="font-size:32px;">👑</div>
+        <div class="eq-title">Royal Crown</div>
+        <div class="eq-sub">Dudu &amp; Bubu Golden Crown</div>
+        <button class="buy-pill-btn" id="btn-crown" onclick="buyOrEquip('crown', 300)">300 🪙</button>
+      </div>
+
+      <div class="equip-card" id="eq-sakura">
+        <div style="font-size:32px;">🌸</div>
+        <div class="eq-title">Sakura Park Scene</div>
+        <div class="eq-sub">Pink Blossom Scenery &amp; Board</div>
+        <button class="buy-pill-btn" id="btn-sakura" onclick="buyOrEquip('sakura', 400)">400 🪙</button>
+      </div>
+
+      <div class="equip-card" id="eq-night">
+        <div style="font-size:32px;">🌙</div>
+        <div class="eq-title">Starlight Night</div>
+        <div class="eq-sub">Romantic Night Sky Scenery</div>
+        <button class="buy-pill-btn" id="btn-night" onclick="buyOrEquip('night', 500)">500 🪙</button>
+      </div>
+
+      <div class="equip-card" id="eq-emerald">
+        <div style="font-size:32px;">🌿</div>
+        <div class="eq-title">Emerald Board</div>
+        <div class="eq-sub">Royal Green Arena Theme</div>
+        <button class="buy-pill-btn" id="btn-emerald" onclick="buyOrEquip('emerald', 350)">350 🪙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: LIVE ARENA (GAMEPLAY) -->
+  <div id="playTab" class="tab-screen">
+    <div class="arena-scenic-header">
+      <div class="arena-char-box active" id="p1Card">
+        <div class="arena-char-svg" id="arenaDuduSvg"></div>
+        <div class="arena-char-name" id="p1NameLbl">Dudu</div>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="font-size:15px;font-weight:900;color:#ffd43b;" id="roomBadgeMid">VS</div>
+        <div style="font-size:10px;color:#c6f6d5;font-weight:800;" id="prizeBadgeMid">Prize: +10 🪙</div>
+      </div>
+
+      <div class="arena-char-box" id="p2Card">
+        <div class="arena-char-svg" id="arenaBubuSvg"></div>
+        <div class="arena-char-name" id="p2NameLbl">Bubu</div>
+      </div>
+    </div>
+
+    <div class="board-stage">
+      <div class="turn-pill" id="turnBanner">Dudu • Place (1/3)</div>
+      <div class="wooden-board" id="arenaBoardFrame">
+        <div class="grid-3x3" id="boardGrid">
+          <div class="win-line" id="winLine"></div>
+        </div>
+      </div>
+      <div id="rushClockPill" style="display:none;background:#c53030;border:2px solid #ffd43b;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;">
+        ⏱️ <span id="rushSecText">10</span>s Left!
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: SHOP -->
+  <div id="shopTab" class="tab-screen">
+    <div class="ribbon-banner">Gems &amp; Coins Shop</div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="x2-badge">FREE BONUS</div>
+        <div class="sc-name">Handful of Gems</div>
+        <div class="sc-ico">💎</div>
+        <div class="sc-amt">+15 Gems</div>
+        <button class="buy-pill-btn" onclick="addFreeShopReward('gems', 15)">Collect</button>
+      </div>
+      <div class="shop-card">
+        <div class="x2-badge">x2 VALUE</div>
+        <div class="sc-name">Bag of Gems</div>
+        <div class="sc-ico">💠</div>
+        <div class="sc-amt">50 Gems</div>
+        <button class="buy-pill-btn" onclick="exchangeCoinsForGems()">500 🪙</button>
+      </div>
+      <div class="shop-card">
+        <div class="x2-badge">EQUIPMENT</div>
+        <div class="sc-name">Skins &amp; Scenes</div>
+        <div class="sc-ico">🌸</div>
+        <div class="sc-amt">Customize</div>
+        <button class="buy-pill-btn" onclick="switchTab('equipTab')">Open</button>
+      </div>
+    </div>
+
+    <div class="ribbon-banner">Coins</div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="x2-badge">x2 1st Free</div>
+        <div class="sc-name">Handful of Coins</div>
+        <div class="sc-ico">🪙</div>
+        <div class="sc-amt">+250 Coins</div>
+        <button class="buy-pill-btn" onclick="addFreeShopReward('coins', 250)">FREE +250</button>
+      </div>
+      <div class="shop-card">
+        <div class="x2-badge">POPULAR</div>
+        <div class="sc-name">Bunch of Coins</div>
+        <div class="sc-ico">💰</div>
+        <div class="sc-amt">+500 Coins</div>
+        <button class="buy-pill-btn" onclick="exchangeGemsForCoins()">5 💎</button>
+      </div>
+      <div class="shop-card">
+        <div class="x2-badge">MEGA</div>
+        <div class="sc-name">Vault of Coins</div>
+        <div class="sc-ico">🏆</div>
+        <div class="sc-amt">+1,500 Coins</div>
+        <button class="buy-pill-btn" onclick="addFreeShopReward('coins', 1500)">Claim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: PROFILE (CARROM POOL STYLE WITH POWER BARS & STATS) -->
+  <div id="profileTab" class="tab-screen">
+    <div class="ribbon-banner">Player Profile</div>
+    <div class="setting-item-row" style="padding:10px;">
+      <div class="s-left">
+        <div class="avatar-box" style="width:54px;height:54px;" id="profileBigAvatar"></div>
+        <div>
+          <div style="font-size:16px;font-weight:900;" id="profName">Player</div>
+          <div style="font-size:10.5px;color:#ffd43b;font-weight:800;" id="profIdText">ID: PLR-1001</div>
+          <div style="font-size:10.5px;color:#c6f6d5;font-weight:800;" id="profRankText">Rank: Trainee • Lv.1</div>
+        </div>
+      </div>
+      <button class="s-action-btn blue" style="min-width:auto;padding:6px 10px;" onclick="openModal('editNameModal')">✏️ Edit</button>
+    </div>
+
+    <div class="stat-bars-box">
+      <div class="power-row"><span>⚡ Strategy Power</span><div class="segments" id="segForce"></div></div>
+      <div class="power-row"><span>🎯 Precision Aim</span><div class="segments" id="segAim"></div></div>
+      <div class="power-row"><span>⏱️ Blitz Speed</span><div class="segments" id="segTime"></div></div>
+    </div>
+
+    <div class="stat-bars-box" style="font-size:12px;font-weight:800;">
+      <div style="display:flex;justify-content:space-between;"><span>Total Winnings</span><span id="statCoins">5,991 🪙</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Games Won</span><span id="statWins">0</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Facebook Account</span><span id="statFb">Not Connected</span></div>
+    </div>
+  </div>
+
+  <!-- TAB 7: SETTINGS -->
+  <div id="settingsTab" class="tab-screen">
+    <div class="ribbon-banner">Account &amp; Social</div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box" style="background:#1877f2;">f</div>
+        <div>
+          <div class="s-title" id="setFbLabel">Facebook Login</div>
+          <div class="s-sub" id="setFbSub">Sync your FB Name</div>
+        </div>
+      </div>
+      <button class="s-action-btn fb" id="setFbBtn" onclick="openFbConnectModal()">Connect</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box">📖</div>
+        <div>
+          <div class="s-title">Tutorial / Rules</div>
+          <div class="s-sub">3 Dudu &amp; 3 Bubu • 1-Box Shift</div>
+        </div>
+      </div>
+      <button class="s-action-btn green" onclick="openModal('rulesModal')">Play</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box">🔊</div>
+        <div>
+          <div class="s-title">Sound Effects</div>
+          <div class="s-sub">Game taps &amp; win sounds</div>
+        </div>
+      </div>
+      <button class="s-action-btn green" id="soundBtn" onclick="toggleSound()">ON</button>
+    </div>
+
+    <div class="ribbon-banner">Info &amp; Support</div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box">🔒</div>
+        <div>
+          <div class="s-title">Privacy Policy</div>
+          <div class="s-sub">Data &amp; safety details</div>
+        </div>
+      </div>
+      <button class="s-action-btn green" onclick="openModal('privacyModal')">View</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box">🗑️</div>
+        <div>
+          <div class="s-title">Delete Account Data</div>
+          <div class="s-sub">Clear local save</div>
+        </div>
+      </div>
+      <button class="s-action-btn red" onclick="resetAllData()">Delete</button>
+    </div>
+
+    <div style="text-align:center;font-size:10px;color:#fbd38d;padding:2px 0;">
+      Version 3.0.0 • User ID: <span id="settingsUserId">USR-001</span>
+    </div>
+  </div>
+
+  <!-- FIXED BOTTOM-LEFT WOODEN BACK BUTTON -->
+  <button class="wooden-back-fab" onclick="handleUniversalBack()" title="Back">⬅</button>
+
+  <!-- BOTTOM 5-TAB BAR (CARROM POOL STYLE: HOME | FRIENDS | EQUIPMENT | ARENA | SHOP) -->
+  <div class="bottom-nav-wrap">
+    <div class="nav-tab-btn active" id="nav-homeTab" onclick="switchTab('homeTab')">
+      <span class="nt-ico">🏠</span>
+      <span class="nt-lbl">Home</span>
+    </div>
+    <div class="nav-tab-btn" id="nav-friendsTab" onclick="switchTab('friendsTab')">
+      <span class="nt-ico">👥</span>
+      <span class="nt-lbl">Friends</span>
+    </div>
+    <div class="nav-tab-btn" id="nav-equipTab" onclick="switchTab('equipTab')">
+      <span class="nt-ico">🎨</span>
+      <span class="nt-lbl">Equipment</span>
+    </div>
+    <div class="nav-tab-btn" id="nav-playTab" onclick="switchTab('playTab')">
+      <span class="nt-ico">🎯</span>
+      <span class="nt-lbl">Arena</span>
+    </div>
+    <div class="nav-tab-btn" id="nav-shopTab" onclick="switchTab('shopTab')">
+      <span class="nt-ico">🛒</span>
+      <span class="nt-lbl">Shop</span>
+    </div>
+  </div>
+
+  <!-- MODALS -->
   <div class="modal-backdrop" id="fbModal">
     <div class="modal-card">
-      <div class="modal-title">📘 Facebook Friends Battle</div>
-      <div class="room-box">
-        <div style="font-size:12px;font-weight:900;">Step 1: Your Facebook Profile &amp; Real FB Login</div>
-        <input id="fbNameInput" type="text" maxlength="20" placeholder="Your Facebook Name (e.g. Yothushan)" style="text-transform:none;" />
-        <input id="fbProfileUrlInput" type="text" maxlength="120" placeholder="Your FB Profile URL or ID (optional)" style="text-transform:none;margin-top:6px;" />
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button class="mini-chip fb" onclick="saveFacebookConnection(false)">✅ Save FB Account</button>
-          <button class="mini-chip active" onclick="openRealFacebookLoginPage()">🌐 Open Real Facebook</button>
-        </div>
-        <div id="fbModalStatusText" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:6px;">
-          Status: Not Connected
-        </div>
-      </div>
-
-      <div class="room-box">
-        <div style="font-size:12px;font-weight:900;">Step 2: Play with a Facebook Friend</div>
-        <div class="friend-list-box" id="fbFriendsList"></div>
-        <div style="margin-top:8px;font-size:11.5px;font-weight:800;">Or Invite / Join by FB Friend Name or Room:</div>
-        <input id="fbFriendSearchInput" type="text" maxlength="30" placeholder="Type FB Friend Name or Room Code" style="text-transform:none;margin-top:4px;" />
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button class="mini-chip fb" onclick="challengeTypedFbFriend(true)">⚔️ Host Match with Friend</button>
-          <button class="mini-chip active" onclick="challengeTypedFbFriend(false)">🔗 Join Friend Room</button>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">📘 Connect Facebook Account</div>
+      <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;">Enter your Facebook Name below (Works 100% inside APK without error!)</p>
+      <input id="fbNameInput" type="text" maxlength="18" placeholder="Your Facebook Name" />
+      <div class="modal-btns">
+        <button class="s-action-btn fb" onclick="saveFacebookAccount()">✅ Save &amp; Connect (+50 🪙)</button>
+        <button class="s-action-btn red" onclick="closeModal('fbModal')">⬅ Back</button>
       </div>
     </div>
   </div>
 
-  <!-- Bet Coin Selector Modal for Offline / AI / 10s Blitz -->
-  <div class="modal-backdrop" id="betModal">
-    <div class="modal-card">
-      <div class="modal-title" id="betModalTitle">🪙 Select Bet Coins</div>
-      <div class="room-box">
-        <div style="font-size:12px;font-weight:900;">How many coins do you want to bet?</div>
-        <div class="bet-chip-row" id="betPresetChips">
-          <button class="mini-chip" onclick="selectPresetBet(0)">0 🪙 (Free)</button>
-          <button class="mini-chip active" onclick="selectPresetBet(20)">20 🪙</button>
-          <button class="mini-chip" onclick="selectPresetBet(50)">50 🪙</button>
-          <button class="mini-chip" onclick="selectPresetBet(100)">100 🪙</button>
-        </div>
-        <input id="customBetInput" type="number" min="0" max="99999" value="20" oninput="onCustomBetChange(this.value)" placeholder="Or type custom coin bet (e.g. 35)" style="text-transform:none;" />
-        <div id="betPrizePreview" style="font-size:11.5px;font-weight:800;color:#2f855a;margin-top:6px;">
-          Bet: 20 🪙 • Win Reward: +40 🪙
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="action-btn green" onclick="confirmBetAndStartMatch()">▶ Start Battle</button>
-        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Room Code & WhatsApp Share Modal with Bet Selection -->
   <div class="modal-backdrop" id="roomModal">
     <div class="modal-card">
-      <div class="modal-title">🔑 Room Code &amp; Coin Bet</div>
-      <div class="room-box">
-        <div style="font-size:12px;font-weight:900;">Your Room Code (Creator = 🐻 Dudu, Joiner = 🐻‍❄️ Bubu):</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
-          <span style="font-size:20px;font-weight:900;letter-spacing:1.5px;color:#c05621;" id="rtRoomCodeDisplay">ROOM-7421</span>
-          <button class="mini-chip active" onclick="copyRoomCodeOnly()">📋 Copy Code</button>
-        </div>
-
-        <div style="font-size:12px;font-weight:900;margin-top:10px;">Select Room Bet Coin:</div>
-        <div class="bet-chip-row">
-          <button class="mini-chip" onclick="selectRoomBet(0)">0 🪙</button>
-          <button class="mini-chip active" onclick="selectRoomBet(20)">20 🪙</button>
-          <button class="mini-chip" onclick="selectRoomBet(50)">50 🪙</button>
-          <button class="mini-chip" onclick="selectRoomBet(100)">100 🪙</button>
-        </div>
-        <input id="roomBetInput" type="number" min="0" max="99999" value="20" oninput="onRoomBetChange(this.value)" placeholder="Custom room bet coins" style="text-transform:none;margin-top:6px;" />
-
-        <input id="rtJoinCodeInput" type="text" maxlength="14" placeholder="Or type Friend's Room Code to Join as Bubu" oninput="updateRoomJoinModeLabel()" style="margin-top:8px;text-transform:uppercase;" />
-        <div id="roomActionHint" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:5px;">Create Room → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)</div>
-      </div>
-      <div class="modal-actions">
-        <button class="action-btn whatsapp" onclick="sendRoomInviteViaWhatsApp()">💬 Send via WhatsApp</button>
-        <button class="action-btn green" id="roomStartBtn" onclick="startRoomCodeMatch()">▶ Enter Room</button>
-        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔑 Room Battle</div>
+      <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;">Your Room Code (Creator = 🐻 Dudu):</p>
+      <div style="font-size:22px;font-weight:900;color:#68d391;margin:6px 0;" id="myRoomCodeText">ROOM-4821</div>
+      <button class="s-action-btn wa" onclick="copySafeInviteMessage()">📋 Copy Code &amp; Invite Text</button>
+      <input id="joinCodeInput" type="text" maxlength="14" placeholder="Or enter Friend's Room Code (Bubu)" />
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="enterRoomMatch()">▶ Start Room Match</button>
+        <button class="s-action-btn red" onclick="closeModal('roomModal')">⬅ Back</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="playDetailsModal">
+  <div class="modal-backdrop" id="luckyShotModal">
     <div class="modal-card">
-      <div class="modal-title">👤 Account &amp; Play Details</div>
-      <div style="text-align:left;font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:6px;background:#fff;padding:10px;border-radius:14px;">
-        <div>👤 Player: <span id="detailPlayerName">Player</span></div>
-        <div>📘 Facebook: <span id="detailFbStatus">Not Connected</span></div>
-        <div>🎮 Mode: <span id="detailMode">Menu</span></div>
-        <div>⚡ Room: <span id="detailRoom">-</span></div>
-        <div>🪙 Current Bet: <span id="detailBet">20 🪙</span></div>
-        <div>⭐ Level: <span id="detailLevel">Lv.1</span> • 🏆 Wins: <span id="detailWins">0</span></div>
-        <div>🪙 Coins: <span id="detailCoins">200</span> • 💎 Gems: <span id="detailGems">10</span></div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🎯 Dudu &amp; Bubu Lucky Shot</div>
+      <p style="font-size:12px;color:#ffe8a3;margin-top:4px;">Pick a target ring to win instant Coins or Gems!</p>
+      <div style="display:flex;justify-content:center;gap:12px;margin:14px 0;">
+        <button class="s-action-btn green" onclick="triggerLuckyRing(1)">🎯 Gold Ring</button>
+        <button class="s-action-btn blue" onclick="triggerLuckyRing(2)">💎 Gem Ring</button>
       </div>
-      <div class="modal-actions">
-        <button class="action-btn fb" onclick="closeModal('playDetailsModal');openFacebookFriendsModal()">📘 FB Friends</button>
-        <button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button>
+      <button class="s-action-btn red" onclick="closeModal('luckyShotModal')">⬅ Back</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="spinModal">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🎡 Daily Lucky Spin</div>
+      <div style="font-size:46px;margin:10px 0;">🎡</div>
+      <button class="s-action-btn green" onclick="spinWheelReward()">Spin Now!</button>
+      <div class="modal-btns">
+        <button class="s-action-btn red" onclick="closeModal('spinModal')">⬅ Back</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="shopModal">
+  <div class="modal-backdrop" id="editNameModal">
     <div class="modal-card">
-      <div class="modal-title">🛒 Coin Shop</div>
-      <div class="setting-row"><div style="text-align:left;"><b>🎬 Optional Reward Ad</b><div style="font-size:11px;color:#744210;">Tap only when you want coins</div></div><button class="action-btn green" onclick="watchRewardedAdForCoins()">+100 🪙</button></div>
-      <div class="setting-row"><div style="text-align:left;"><b>💎 Gem Exchange</b><div style="font-size:11px;color:#744210;">5 Gems → 250 Coins</div></div><button class="action-btn blue" onclick="exchangeGemsForCoins()">5 💎 → 250 🪙</button></div>
-      <div class="setting-row"><div style="text-align:left;"><b>👑 Golden Crown Skin</b><div style="font-size:11px;color:#744210;">Royal Dudu &amp; Bubu Crown</div></div><button class="action-btn orange" id="crownSkinBtn" onclick="buyOrEquipCrownSkin()">300 🪙</button></div>
-      <div class="modal-actions"><button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="rewardsModal">
-    <div class="modal-card">
-      <div class="modal-title">🎁 Daily Treasure</div>
-      <div style="font-size:34px;margin-bottom:10px;">🪙 +75 &nbsp;&nbsp; 💎 +3</div>
-      <div class="modal-actions"><button class="action-btn green" id="claimDailyBtn" onclick="claimDailyReward()">Claim!</button><button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-card">
-      <div class="modal-title">⚙️ Settings</div>
-      <div class="setting-row"><span>Player Name</span><input id="nameInput" type="text" maxlength="16" value="Player" style="width:130px;padding:5px 8px;border-radius:8px;border:2px solid #cbd5e0;font-weight:800;" onchange="updatePlayerName(this.value)" /></div>
-      <div class="setting-row"><span>Sound</span><button id="soundToggleBtn" class="mini-chip active" onclick="toggleSound()">🔊 ON</button></div>
-      <div class="setting-row"><span>Vibration</span><button id="vibToggleBtn" class="mini-chip active" onclick="toggleVibration()">📳 ON</button></div>
-      <div class="setting-row"><span>AI Level</span><div><button class="mini-chip" id="diff-easy" onclick="setDifficulty('easy')">Easy</button> <button class="mini-chip active" id="diff-medium" onclick="setDifficulty('medium')">Med</button> <button class="mini-chip" id="diff-hard" onclick="setDifficulty('hard')">Hard</button></div></div>
-      <div class="modal-actions"><button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button></div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">✏️ Edit Player Name</div>
+      <input id="editNameInput" type="text" maxlength="16" placeholder="Enter Player Name" />
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="saveEditedName()">Save</button>
+        <button class="s-action-btn red" onclick="closeModal('editNameModal')">⬅ Back</button>
+      </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="rulesModal">
     <div class="modal-card">
-      <div class="modal-title">📖 How to Play</div>
-      <div style="text-align:left;font-size:13px;line-height:1.5;font-weight:700;display:flex;flex-direction:column;gap:8px;">
-        <div>1️⃣ <b>3 Dudu &amp; 3 Bubu Only:</b> Each player has 3 pieces (no X or O).</div>
-        <div>2️⃣ <b>Straight 1-Box Shift (↑ ↓ ← →):</b> Tap your piece to select, then tap any adjacent empty box (Up, Down, Left, or Right).</div>
-        <div>3️⃣ <b>Straight Line Win (— or |):</b> Align 3 pieces horizontally or vertically to win!</div>
-        <div>4️⃣ <b>FB Friend &amp; Coin Bet:</b> Connect FB, pick a friend or room code, choose your bet coin, and use <b>⬅ Back</b> anytime.</div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">📖 How to Play</div>
+      <div style="text-align:left;font-size:12.5px;line-height:1.5;margin-top:8px;">
+        <div>1️⃣ Each player has <b>3 pieces</b> (🐻 Dudu &amp; 🐻‍❄️ Bubu).</div>
+        <div>2️⃣ After placing 3 pieces, tap your piece and shift <b>1 box Straight (↑ ↓ ← →)</b>.</div>
+        <div>3️⃣ Make a <b>straight horizontal or vertical line of 3</b> to win!</div>
       </div>
-      <div class="modal-actions"><button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button></div>
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="closeModal('rulesModal')">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔒 Privacy Policy</div>
+      <p style="font-size:12px;line-height:1.5;margin-top:8px;text-align:left;">
+        Dudu Bubu Battle stores your progress locally on your device and uses Firebase Realtime Database only to synchronize live Room Code matches.
+      </p>
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="closeModal('privacyModal')">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="inboxModal">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">✉️ Messages &amp; Welcome Gift</div>
+      <p style="font-size:12px;line-height:1.5;margin-top:8px;">
+        Welcome to Dudu &amp; Bubu Battle! Customize your scenery and crowns in the Equipment tab, and use the bottom-left ⬅ wooden button anytime to navigate back smoothly.
+      </p>
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="closeModal('inboxModal')">⬅ Back</button>
+      </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="winModal">
     <div class="modal-card">
-      <div style="font-size:48px;" id="winTrophyIcon">🏆</div>
-      <div class="modal-title" id="winTitle">Dudu Wins!</div>
-      <p style="font-size:13px;font-weight:800;margin-bottom:12px;" id="winSubtitle">Prize Won: +40 🪙</p>
-      <div class="modal-actions">
-        <button class="action-btn orange" id="doublePrizeBtn" onclick="doubleLastWinPrize()">🎬 2x Coins</button>
-        <button class="action-btn green" onclick="rematch()">🔄 Play Again</button>
-        <button class="action-btn blue" onclick="goBack()">⬅ Back to Menu</button>
+      <div style="font-size:44px;">🏆</div>
+      <div style="font-size:20px;font-weight:900;color:#ffd43b;" id="winTitle">Dudu Wins!</div>
+      <div style="font-size:13px;margin-top:4px;" id="winSub">Prize: +40 🪙</div>
+      <div class="modal-btns">
+        <button class="s-action-btn green" onclick="rematchGame()">🔄 Play Again</button>
+        <button class="s-action-btn blue" onclick="closeModal('winModal');switchTab('homeTab')">🏠 Home</button>
       </div>
     </div>
   </div>
@@ -476,992 +1295,330 @@
 
 <script>
   const APP_BACKEND_CONFIG = {
-    apiKey: "",
-    authDomain: "dudu-bubu-tac-tic-toe.firebaseapp.com",
     databaseURL: "https://dudu-bubu-tac-tic-toe-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "dudu-bubu-tac-tic-toe",
-    storageBucket: "dudu-bubu-tac-tic-toe.firebasestorage.app",
-    messagingSenderId: "230125365928",
-    appId: "1:230125365928:web:19a525b52d3a3974b0309d"
+    projectId: "dudu-bubu-tac-tic-toe"
   };
 
-  const SAVE_KEY = 'dudu_bubu_battle_v4_save';
-  const AD_POLICY = { matchesPerAd: 3, minCooldownMs: 180000, completedMatchesCount: 0, lastAutoAdTimestamp: 0 };
+  const SAVE_KEY = 'dudu_bubu_scenic_v3';
+  const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
+  const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
 
-  const defaultSave = {
-    playerId: 'plr_' + Math.random().toString(36).slice(2, 10),
+  const state = {
+    playerId: 'PLR-' + Math.floor(1000 + Math.random() * 9000),
     playerName: 'Player',
     fbConnected: false,
     fbName: '',
-    fbProfileUrl: '',
-    selectedBet: 20,
-    coins: 200,
-    gems: 10,
-    xp: 0,
+    coins: 5991,
+    gems: 14,
+    xp: 436,
     wins: 0,
-    totalCoinsEarned: 200,
-    unlockedWorlds: ['forest'],
-    selectedWorld: 'forest',
-    crownUnlocked: false,
-    crownEquipped: false,
-    noAds: false,
-    lastDailyClaimDate: ''
-  };
-
-  const state = {
-    ...defaultSave,
-    pendingBetMode: 'ai',
-    mode: 'menu',
+    unlocked: { crown: false, sakura: false, night: false, emerald: false },
+    equipped: { crown: false, scene: 'day', board: 'wood' },
+    soundOn: true,
+    activeTab: 'homeTab',
+    tabHistory: ['homeTab'],
+    mode: 'offline',
+    winPrize: 10,
     roomCode: '',
     rtRole: 'dudu',
-    opponentLabel: 'Waiting...',
-    roomConnected: false,
-    entryFee: 20,
-    winPrize: 40,
-    lastWonAmount: 0,
-    doubledLastWin: false,
-    difficulty: 'medium',
-    soundOn: true,
-    vibOn: true,
+    opponentName: 'Bubu',
     board: Array(9).fill(null),
     turn: 'dudu',
     placed: { dudu: 0, bubu: 0 },
     selectedIndex: null,
     gameOver: false,
-    rushTimeLeft: 10,
-    rushInterval: null,
-    aiTimer: null,
-    pollTimer: null,
-    onlineFbPlayers: []
+    rushLeft: 10,
+    rushTimer: null,
+    aiTimer: null
   };
 
-  const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
-  const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
-  const bcChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dudu_bubu_battle_v4_channel') : null;
   let fbDb = null;
 
-  let audioCtx = null;
-  function getAudioCtx() {
-    if (!state.soundOn) return null;
-    try {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function playTone(freq, duration = 0.12, type = 'sine', delay = 0, gainPeak = 0.2) {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const startAt = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, startAt);
-      gain.gain.setValueAtTime(0.0001, startAt);
-      gain.gain.exponentialRampToValueAtTime(gainPeak, startAt + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(startAt);
-      osc.stop(startAt + duration + 0.02);
-    } catch (e) {}
-  }
-
-  function playGameSound(kind) {
-    if (!state.soundOn) return;
-    if (state.vibOn && navigator.vibrate) {
-      try { navigator.vibrate(kind === 'win' ? [60, 40, 100] : 18); } catch (e) {}
-    }
-    if (kind === 'tap') playTone(520, 0.08, 'triangle', 0, 0.18);
-    else if (kind === 'place') { playTone(440, 0.09, 'sine', 0, 0.20); playTone(660, 0.11, 'sine', 0.06, 0.18); }
-    else if (kind === 'shift') { playTone(360, 0.08, 'triangle', 0, 0.18); playTone(540, 0.10, 'triangle', 0.05, 0.18); }
-    else if (kind === 'tick') playTone(880, 0.05, 'square', 0, 0.09);
-    else if (kind === 'lose') { playTone(330, 0.16, 'sawtooth', 0, 0.16); playTone(220, 0.25, 'sawtooth', 0.14, 0.16); }
-    else if (kind === 'win') { playTone(523.25, 0.14, 'triangle', 0, 0.24); playTone(659.25, 0.14, 'triangle', 0.12, 0.24); playTone(783.99, 0.16, 'triangle', 0.24, 0.26); playTone(1046.5, 0.30, 'sine', 0.38, 0.28); }
-    else if (kind === 'coin') { playTone(987.77, 0.08, 'sine', 0, 0.18); playTone(1318.51, 0.16, 'sine', 0.07, 0.20); }
-    else if (kind === 'react') playTone(740, 0.09, 'sine', 0, 0.16);
-  }
-
-  ['pointerdown', 'touchstart', 'click'].forEach(ev => {
-    window.addEventListener(ev, () => { getAudioCtx(); }, { passive: true });
-  });
-
-  function initFirebaseBackend() {
+  function initFirebase() {
     try {
       if (window.firebase && APP_BACKEND_CONFIG.databaseURL) {
-        if (!firebase.apps.length) {
-          firebase.initializeApp({
-            databaseURL: APP_BACKEND_CONFIG.databaseURL,
-            projectId: APP_BACKEND_CONFIG.projectId
-          });
-        }
+        if (!firebase.apps.length) firebase.initializeApp(APP_BACKEND_CONFIG);
         fbDb = firebase.database();
       }
     } catch (e) {}
   }
 
-  function loadSaveData() {
+  function loadSave() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) Object.assign(state, defaultSave, JSON.parse(raw));
+      if (raw) Object.assign(state, JSON.parse(raw));
     } catch (e) {}
-    if (state.coins < 150) {
-      state.coins = 200;
-    }
   }
 
-  function saveGameData() {
+  function saveGame() {
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
-        playerId: state.playerId, playerName: state.playerName,
-        fbConnected: state.fbConnected, fbName: state.fbName, fbProfileUrl: state.fbProfileUrl,
-        selectedBet: state.selectedBet,
-        coins: state.coins, gems: state.gems, xp: state.xp,
-        wins: state.wins, totalCoinsEarned: state.totalCoinsEarned, unlockedWorlds: state.unlockedWorlds,
-        selectedWorld: state.selectedWorld, crownUnlocked: state.crownUnlocked,
-        crownEquipped: state.crownEquipped, noAds: state.noAds, lastDailyClaimDate: state.lastDailyClaimDate
+        playerId: state.playerId,
+        playerName: state.playerName,
+        fbConnected: state.fbConnected,
+        fbName: state.fbName,
+        coins: state.coins,
+        gems: state.gems,
+        xp: state.xp,
+        wins: state.wins,
+        unlocked: state.unlocked,
+        equipped: state.equipped,
+        soundOn: state.soundOn
       }));
     } catch (e) {}
   }
 
-  function registerFbPresenceInFirebase() {
-    if (!fbDb || !state.fbConnected) return;
-    try {
-      fbDb.ref(`fb_players/${state.playerId}`).set({
-        playerId: state.playerId,
-        fbName: state.fbName || state.playerName,
-        fbProfileUrl: state.fbProfileUrl || '',
-        onlineAt: Date.now()
-      }).catch(() => {});
-    } catch (e) {}
+  function getDuduSVG() {
+    const crown = state.equipped.crown ? '<polygon points="66,40 78,20 90,36 102,20 114,40" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
+    return `<svg viewBox="0 0 180 215" width="100%" height="100%">
+      <circle cx="48" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/>
+      <circle cx="132" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/>
+      <rect x="52" y="126" width="76" height="62" rx="28" fill="#e53e3e" stroke="#7f1d1d" stroke-width="4"/>
+      <ellipse cx="90" cy="88" rx="54" ry="46" fill="#b86f38" stroke="#5c2d0c" stroke-width="4"/>
+      <ellipse cx="90" cy="105" rx="22" ry="16" fill="#f7dec2"/>
+      <ellipse cx="90" cy="99" rx="7" ry="5" fill="#3b1d08"/>
+      <circle cx="67" cy="88" r="8.5" fill="#231206"/><circle cx="70" cy="85" r="2.8" fill="#fff"/>
+      <circle cx="113" cy="88" r="8.5" fill="#231206"/><circle cx="116" cy="85" r="2.8" fill="#fff"/>
+      <ellipse cx="55" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.75"/>
+      <ellipse cx="125" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.75"/>
+      <path d="M80 108 Q90 120 100 108" stroke="#3b1d08" stroke-width="3.5" fill="none"/>
+      ${crown}
+    </svg>`;
   }
 
-  function refreshFbFriendsList() {
-    const box = document.getElementById('fbFriendsList');
-    if (!box) return;
-    const now = Date.now();
-    const activeRemote = (state.onlineFbPlayers || []).filter(p => p && p.playerId !== state.playerId && (now - (p.onlineAt || 0) < 3600000));
-    if (activeRemote.length === 0) {
-      box.innerHTML = `<div style="font-size:11.5px;color:#4a5568;padding:4px;">No FB friends online right now. Type a friend's name or room code below to start or join!</div>`;
-      return;
+  function getBubuSVG() {
+    const crown = state.equipped.crown ? '<polygon points="66,40 78,20 90,36 102,20 114,40" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
+    return `<svg viewBox="0 0 180 215" width="100%" height="100%">
+      <circle cx="48" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
+      <circle cx="132" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
+      <rect x="54" y="126" width="72" height="60" rx="26" fill="#ff85b8" stroke="#97266d" stroke-width="4"/>
+      <ellipse cx="90" cy="88" rx="54" ry="46" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
+      <path d="M114 48 L138 34 L134 62 Z" fill="#ff5c9c"/>
+      <path d="M156 48 L132 34 L136 62 Z" fill="#ff5c9c"/>
+      <ellipse cx="90" cy="99" rx="6.5" ry="4.5" fill="#4a2538"/>
+      <circle cx="67" cy="88" r="8.5" fill="#2d1422"/><circle cx="70" cy="85" r="2.8" fill="#fff"/>
+      <circle cx="113" cy="88" r="8.5" fill="#2d1422"/><circle cx="116" cy="85" r="2.8" fill="#fff"/>
+      <ellipse cx="55" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
+      <ellipse cx="125" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
+      <path d="M80 108 Q90 120 100 108" stroke="#4a2538" stroke-width="3.5" fill="none"/>
+      ${crown}
+    </svg>`;
+  }
+
+  function getTokenSVG(who) {
+    if (who === 'dudu') {
+      return `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="52" r="44" fill="#d62828" stroke="#ffd43b" stroke-width="5"/><ellipse cx="50" cy="54" rx="34" ry="30" fill="#b86f38" stroke="#4a250c" stroke-width="3"/><circle cx="36" cy="50" r="5" fill="#1a0d04"/><circle cx="64" cy="50" r="5" fill="#1a0d04"/></svg>`;
     }
-    box.innerHTML = activeRemote.map(p => {
-      const safeName = String(p.fbName || 'FB Friend').replace(/'/g, '');
-      return `<div class="friend-row">
-        <span>📘 ${safeName}</span>
-        <button class="mini-chip fb" onclick="startMatchWithFbFriend('${safeName}', true)">⚔️ Play (${state.selectedBet} 🪙)</button>
-      </div>`;
-    }).join('');
-  }
-
-  function listenOnlineFbFriends() {
-    if (!fbDb) return;
-    try {
-      fbDb.ref('fb_players').on('value', snap => {
-        const val = snap.val() || {};
-        state.onlineFbPlayers = Object.values(val);
-        refreshFbFriendsList();
-      });
-    } catch (e) {}
-  }
-
-  function openFacebookFriendsModal() {
-    playGameSound('tap');
-    const nameInp = document.getElementById('fbNameInput');
-    const urlInp = document.getElementById('fbProfileUrlInput');
-    const statusEl = document.getElementById('fbModalStatusText');
-    if (nameInp) nameInp.value = state.fbName || (state.playerName !== 'Player' ? state.playerName : '');
-    if (urlInp) urlInp.value = state.fbProfileUrl || '';
-    if (statusEl) {
-      statusEl.textContent = state.fbConnected
-        ? `✅ Connected: ${state.fbName || state.playerName}`
-        : 'Not Connected Yet';
-    }
-    refreshFbFriendsList();
-    openModal('fbModal');
-  }
-
-  function saveFacebookConnection(openFbAfter) {
-    playGameSound('tap');
-    const nameVal = (document.getElementById('fbNameInput')?.value || '').trim();
-    const urlVal = (document.getElementById('fbProfileUrlInput')?.value || '').trim();
-    const cleanName = (nameVal || state.fbName || 'FB Player').slice(0, 16);
-    const firstBonus = !state.fbConnected ? 50 : 0;
-    state.fbConnected = true;
-    state.fbName = cleanName;
-    state.fbProfileUrl = urlVal;
-    state.playerName = cleanName;
-    if (firstBonus > 0) {
-      state.coins += firstBonus;
-      state.totalCoinsEarned += firstBonus;
-    }
-    playGameSound('coin');
-    document.getElementById('nameInput').value = state.playerName;
-    document.getElementById('fbModalStatusText').textContent = `✅ Connected: ${state.fbName}`;
-    saveGameData();
-    registerFbPresenceInFirebase();
-    updateHUD();
-    if (openFbAfter) {
-      openRealFacebookLoginPage();
-    }
-  }
-
-  function openRealFacebookLoginPage() {
-    playGameSound('tap');
-    window.open('https://m.facebook.com/', '_blank', 'noopener,noreferrer');
-  }
-
-  function makeRoomCodeFromFriend(friendText) {
-    const cleaned = String(friendText || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    if (cleaned.startsWith('ROOM') && cleaned.length >= 5) return cleaned;
-    if (cleaned.length >= 2) return `FB-${cleaned}`;
-    return 'FB-' + Math.floor(1000 + Math.random() * 9000);
-  }
-
-  function startMatchWithFbFriend(friendName, isHost) {
-    playGameSound('tap');
-    const code = makeRoomCodeFromFriend(friendName);
-    const bet = Math.max(0, Number(state.selectedBet) || 0);
-    const prize = computeRewardForBet('realtime', bet);
-    closeModal('fbModal');
-    enterRealtimeRoom(
-      code,
-      isHost ? 'dudu' : 'bubu',
-      friendName || (isHost ? 'FB Friend (Bubu)' : 'FB Friend (Dudu)'),
-      bet,
-      prize,
-      !isHost
-    );
-  }
-
-  function challengeTypedFbFriend(isHost) {
-    const typed = (document.getElementById('fbFriendSearchInput')?.value || '').trim();
-    const friendLabel = typed || 'FB Friend';
-    startMatchWithFbFriend(friendLabel, isHost);
-  }
-
-  function computeRewardForBet(mode, betAmount) {
-    const b = Math.max(0, Number(betAmount) || 0);
-    if (b > 0) return b * 2;
-    if (mode === 'offline') return 10;
-    if (mode === 'rush10') return 50;
-    if (mode === 'realtime') return 60;
-    return 40;
-  }
-
-  function openBetSetupForMode(mode) {
-    playGameSound('tap');
-    state.pendingBetMode = mode;
-    const modeNames = {
-      offline: '🎮 Offline 2P — Select Bet Coin',
-      ai: '🤖 vs Computer — Select Bet Coin',
-      rush10: '⏱️ 10s Move Blitz — Select Bet Coin'
-    };
-    document.getElementById('betModalTitle').textContent = modeNames[mode] || '🪙 Select Bet Coin';
-    const currentBet = Math.max(0, Number(state.selectedBet) || 0);
-    document.getElementById('customBetInput').value = currentBet;
-    updateBetPreviewUI(mode, currentBet);
-    openModal('betModal');
-  }
-
-  function selectPresetBet(amount) {
-    playGameSound('tap');
-    state.selectedBet = Math.max(0, Number(amount) || 0);
-    document.getElementById('customBetInput').value = state.selectedBet;
-    updateBetPreviewUI(state.pendingBetMode, state.selectedBet);
-  }
-
-  function onCustomBetChange(val) {
-    const parsed = Math.max(0, parseInt(val, 10) || 0);
-    state.selectedBet = parsed;
-    updateBetPreviewUI(state.pendingBetMode, parsed);
-  }
-
-  function updateBetPreviewUI(mode, betAmount) {
-    const b = Math.max(0, Number(betAmount) || 0);
-    const prize = computeRewardForBet(mode, b);
-    const prev = document.getElementById('betPrizePreview');
-    if (prev) {
-      prev.textContent = `Bet: ${b} 🪙 • Win Reward: +${prize} 🪙`;
-    }
-    document.querySelectorAll('#betPresetChips .mini-chip').forEach(chip => {
-      const chipVal = parseInt(chip.textContent, 10) || 0;
-      chip.classList.toggle('active', chipVal === b);
-    });
-  }
-
-  function confirmBetAndStartMatch() {
-    playGameSound('tap');
-    const inputVal = parseInt(document.getElementById('customBetInput').value, 10);
-    const bet = Math.max(0, isNaN(inputVal) ? state.selectedBet : inputVal);
-    state.selectedBet = bet;
-    saveGameData();
-    const prize = computeRewardForBet(state.pendingBetMode, bet);
-    closeModal('betModal');
-    tryStartMatch(state.pendingBetMode, bet, prize);
-  }
-
-  function selectRoomBet(amount) {
-    playGameSound('tap');
-    const b = Math.max(0, Number(amount) || 0);
-    state.selectedBet = b;
-    document.getElementById('roomBetInput').value = b;
-    saveGameData();
-    updateHUD();
-  }
-
-  function onRoomBetChange(val) {
-    const b = Math.max(0, parseInt(val, 10) || 0);
-    state.selectedBet = b;
-    saveGameData();
-    updateHUD();
-  }
-
-  function extractRoomFromUrlOrHash() {
-    try {
-      const fullHref = window.location.href || '';
-      const qMatch = fullHref.match(/[?&]room=([A-Za-z0-9_-]{2,20})/i);
-      if (qMatch && qMatch[1]) return decodeURIComponent(qMatch[1]).trim().toUpperCase();
-      const hMatch = fullHref.match(/#room=([A-Za-z0-9_-]{2,20})/i);
-      if (hMatch && hMatch[1]) return decodeURIComponent(hMatch[1]).trim().toUpperCase();
-    } catch (e) {}
-    return '';
-  }
-
-  function clearRoomQueryFromUrl() {
-    try {
-      if (window.history && window.history.replaceState) {
-        const cleanUrl = window.location.href.split('?')[0].split('#')[0];
-        window.history.replaceState({}, document.title, cleanUrl);
-      }
-    } catch (e) {}
-  }
-
-  function checkAutoJoinFromUrl() {
-    const roomParam = extractRoomFromUrlOrHash();
-    if (roomParam) {
-      const prize = computeRewardForBet('realtime', state.selectedBet);
-      enterRealtimeRoom(roomParam, 'bubu', 'Host (Dudu)', state.selectedBet, prize, true);
-    }
-  }
-
-  window.addEventListener('hashchange', checkAutoJoinFromUrl);
-
-  function buildCleanRoomLink(code) {
-    const baseHref = (window.location.href || '').split('?')[0].split('#')[0];
-    return `${baseHref}?room=${encodeURIComponent(code)}`;
-  }
-
-  function copyRoomCodeOnly() {
-    playGameSound('tap');
-    const code = (state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
-    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-    alert(`Room Code Copied: ${code}\nShare this code with your friend!`);
-  }
-
-  function sendRoomInviteViaWhatsApp() {
-    playGameSound('tap');
-    const code = (state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
-    const betInput = parseInt(document.getElementById('roomBetInput')?.value, 10);
-    const bet = Math.max(0, isNaN(betInput) ? state.selectedBet : betInput);
-    state.selectedBet = bet;
-    saveGameData();
-    const link = buildCleanRoomLink(code);
-    const msg = `🐻 *Dudu & Bubu Battle!*\nRoom Code: *${code}*\nBet Coin: *${bet} 🪙*\nJoin as Bubu: ${link}`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  }
-
-  function openRoomModal(focusWhatsApp = false) {
-    playGameSound('tap');
-    const generated = 'ROOM-' + Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('rtRoomCodeDisplay').textContent = generated;
-    document.getElementById('rtJoinCodeInput').value = '';
-    document.getElementById('roomBetInput').value = Math.max(0, Number(state.selectedBet) || 0);
-    updateRoomJoinModeLabel();
-    openModal('roomModal');
-  }
-
-  function updateRoomJoinModeLabel() {
-    const typed = document.getElementById('rtJoinCodeInput').value.trim();
-    const betVal = Math.max(0, parseInt(document.getElementById('roomBetInput')?.value, 10) || 0);
-    const hint = document.getElementById('roomActionHint');
-    const btn = document.getElementById('roomStartBtn');
-    if (typed) {
-      hint.textContent = `Join "${typed.toUpperCase()}" (${betVal} 🪙) → You play as 🐻‍❄️ Bubu (P2)`;
-      btn.textContent = `▶ Join Bubu (${betVal} 🪙)`;
-    } else {
-      hint.textContent = `Create Room (${betVal} 🪙) → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)`;
-      btn.textContent = `▶ Create Dudu (${betVal} 🪙)`;
-    }
-  }
-
-  function startRoomCodeMatch() {
-    playGameSound('tap');
-    const typed = document.getElementById('rtJoinCodeInput').value.trim().toUpperCase();
-    const generated = document.getElementById('rtRoomCodeDisplay').textContent.toUpperCase();
-    const betVal = Math.max(0, parseInt(document.getElementById('roomBetInput')?.value, 10) || 0);
-    state.selectedBet = betVal;
-    saveGameData();
-    const code = typed || generated;
-    const isJoining = Boolean(typed);
-    const role = isJoining ? 'bubu' : 'dudu';
-    const prize = computeRewardForBet('realtime', betVal);
-    closeModal('roomModal');
-    enterRealtimeRoom(code, role, isJoining ? 'Host (Dudu)' : 'Waiting Friend (Bubu)...', betVal, prize, isJoining);
-  }
-
-  function refreshFighterLabels() {
-    const p1El = document.getElementById('p1Label');
-    const p2El = document.getElementById('p2Label');
-    const p1You = document.getElementById('p1YouTag');
-    const p2You = document.getElementById('p2YouTag');
-
-    if (state.mode === 'realtime') {
-      p1El.textContent = state.rtRole === 'dudu' ? state.playerName : state.opponentLabel;
-      p2El.textContent = state.rtRole === 'bubu' ? state.playerName : state.opponentLabel;
-      if (p1You) p1You.style.display = state.rtRole === 'dudu' ? 'inline-block' : 'none';
-      if (p2You) p2You.style.display = state.rtRole === 'bubu' ? 'inline-block' : 'none';
-    } else {
-      p1El.textContent = state.playerName;
-      p2El.textContent = state.opponentLabel;
-      if (p1You) p1You.style.display = 'inline-block';
-      if (p2You) p2You.style.display = 'none';
-    }
-  }
-
-  function updateRoomStatusPill() {
-    const pill = document.getElementById('roomStatusPill');
-    const txt = document.getElementById('roomStatusText');
-    if (!pill || !txt) return;
-    if (state.mode !== 'realtime') {
-      pill.classList.remove('visible');
-      pill.classList.remove('connected');
-      return;
-    }
-    const myCharLabel = state.rtRole === 'dudu' ? '🐻 Dudu' : '🐻‍❄️ Bubu';
-    pill.classList.add('visible');
-    if (state.roomConnected) {
-      pill.classList.add('connected');
-      txt.textContent = `✅ ${state.roomCode} (${state.entryFee}🪙) • ${myCharLabel} vs ${state.opponentLabel}`;
-    } else {
-      pill.classList.remove('connected');
-      txt.textContent = `⏳ ${state.roomCode} (${state.entryFee}🪙) • ${myCharLabel} • Waiting...`;
-    }
-  }
-
-  function enterRealtimeRoom(code, preferredRole, opponentName, entryFee, winPrize, isJoining) {
-    const fee = Math.max(0, Number(entryFee) || 0);
-    if (fee > 0 && state.coins < fee) {
-      state.coins = Math.max(state.coins, fee + 100);
-    }
-    state.coins = Math.max(0, state.coins - fee);
-    state.entryFee = fee;
-    state.winPrize = winPrize;
-    state.mode = 'realtime';
-    state.roomCode = code;
-    state.rtRole = preferredRole;
-    state.opponentLabel = opponentName;
-    state.roomConnected = false;
-    saveGameData();
-    updateHUD();
-
-    document.getElementById('menuScreen').classList.remove('active');
-    document.getElementById('gameScreen').classList.add('active');
-    document.getElementById('backBtn').style.display = 'flex';
-    refreshFighterLabels();
-    resetBoardState();
-    updateRoomStatusPill();
-    startRealtimePolling();
-
-    const registerPresenceAndStart = (assignedRole) => {
-      state.rtRole = assignedRole;
-      refreshFighterLabels();
-      updateRoomStatusPill();
-      renderBoard();
-
-      const presencePayload = {
-        playerId: state.playerId,
-        playerName: state.playerName,
-        fbName: state.fbName || state.playerName,
-        role: assignedRole,
-        joinedAt: Date.now()
-      };
-      if (fbDb) {
-        fbDb.ref(`rooms/${code}/players/${assignedRole}`).set(presencePayload).catch(() => {});
-      }
-
-      publishRealtimeSnapshot({
-        type: isJoining ? 'PLAYER_JOINED' : 'ROOM_CREATED',
-        roomCode: code,
-        role: assignedRole,
-        playerName: state.playerName,
-        board: state.board,
-        turn: state.turn,
-        placed: state.placed
-      });
-    };
-
-    if (fbDb) {
-      fbDb.ref(`rooms/${code}`).once('value').then(snap => {
-        const roomData = snap.val() || {};
-        const players = roomData.players || {};
-        let assignedRole = preferredRole;
-
-        if (isJoining) {
-          if (players.dudu && players.dudu.playerId && players.dudu.playerId !== state.playerId) {
-            assignedRole = 'bubu';
-            state.opponentLabel = players.dudu.playerName || 'Host (Dudu)';
-            state.roomConnected = true;
-          } else {
-            assignedRole = 'bubu';
-          }
-        } else {
-          if (players.dudu && players.dudu.playerId && players.dudu.playerId !== state.playerId) {
-            assignedRole = 'bubu';
-            state.opponentLabel = players.dudu.playerName || 'Host (Dudu)';
-            state.roomConnected = true;
-          } else {
-            assignedRole = 'dudu';
-          }
-        }
-
-        if (roomData.game && Array.isArray(roomData.game.board) && roomData.game.board.length === 9) {
-          const hasAnyPiece = roomData.game.board.some(cell => cell !== null);
-          if (hasAnyPiece) {
-            state.board = roomData.game.board;
-            state.turn = roomData.game.turn || 'dudu';
-            state.placed = roomData.game.placed || { dudu: 0, bubu: 0 };
-          }
-        }
-
-        registerPresenceAndStart(assignedRole);
-      }).catch(() => registerPresenceAndStart(preferredRole));
-    } else {
-      registerPresenceAndStart(preferredRole);
-    }
-  }
-
-  function publishRealtimeSnapshot(payload) {
-    if (!state.roomCode) return;
-    const msg = {
-      ...payload,
-      roomCode: state.roomCode,
-      senderId: state.playerId,
-      senderName: state.playerName,
-      senderRole: state.rtRole,
-      ts: Date.now()
-    };
-    if (bcChannel) { try { bcChannel.postMessage(msg); } catch (e) {} }
-    try { localStorage.setItem(`rt_room_${state.roomCode}`, JSON.stringify(msg)); } catch (e) {}
-    if (fbDb) {
-      fbDb.ref(`rooms/${state.roomCode}/game`).set(msg).catch(() => {});
-      fbDb.ref(`rooms/${state.roomCode}/events`).push(msg).catch(() => {});
-    }
-  }
-
-  function applyRemoteSnapshot(msg) {
-    if (!msg || msg.roomCode !== state.roomCode || msg.senderId === state.playerId) return;
-
-    if (msg.senderName && msg.senderId !== state.playerId) {
-      state.opponentLabel = msg.senderName;
-      state.roomConnected = true;
-      refreshFighterLabels();
-      updateRoomStatusPill();
-    }
-
-    if (msg.type === 'PLAYER_JOINED' && state.rtRole === 'dudu') {
-      publishRealtimeSnapshot({
-        type: 'STATE_SYNC',
-        board: state.board,
-        turn: state.turn,
-        placed: state.placed
-      });
-    }
-
-    if (msg.type === 'REMATCH') {
-      resetBoardState();
-      return;
-    }
-
-    if (Array.isArray(msg.board) && msg.board.length === 9) {
-      const prevBoardKey = JSON.stringify(state.board);
-      const nextBoardKey = JSON.stringify(msg.board);
-      state.board = msg.board;
-      state.turn = msg.turn || 'dudu';
-      state.placed = msg.placed || { dudu: 0, bubu: 0 };
-      state.selectedIndex = null;
-      if (prevBoardKey !== nextBoardKey) {
-        playGameSound('place');
-      }
-      renderBoard();
-      const winDudu = STRAIGHT_WIN_LINES.find(l => l.every(i => state.board[i] === 'dudu'));
-      const winBubu = STRAIGHT_WIN_LINES.find(l => l.every(i => state.board[i] === 'bubu'));
-      if (winDudu) finishMatchVisual('dudu', winDudu);
-      else if (winBubu) finishMatchVisual('bubu', winBubu);
-    }
-  }
-
-  function startRealtimePolling() {
-    if (state.pollTimer) clearInterval(state.pollTimer);
-    if (bcChannel) bcChannel.onmessage = (ev) => applyRemoteSnapshot(ev.data);
-    window.addEventListener('storage', (ev) => {
-      if (ev.key === `rt_room_${state.roomCode}` && ev.newValue) {
-        try { applyRemoteSnapshot(JSON.parse(ev.newValue)); } catch (e) {}
-      }
-    });
-
-    if (fbDb) {
-      const otherRole = state.rtRole === 'dudu' ? 'bubu' : 'dudu';
-      fbDb.ref(`rooms/${state.roomCode}/players/${otherRole}`).on('value', snap => {
-        const p = snap.val();
-        if (p && p.playerId && p.playerId !== state.playerId) {
-          state.opponentLabel = p.playerName || 'Opponent';
-          state.roomConnected = true;
-          refreshFighterLabels();
-          updateRoomStatusPill();
-        }
-      });
-
-      fbDb.ref(`rooms/${state.roomCode}/game`).on('value', snap => {
-        if (snap.val()) applyRemoteSnapshot(snap.val());
-      });
-
-      const listenStartTs = Date.now() - 2000;
-      fbDb.ref(`rooms/${state.roomCode}/events`).limitToLast(20).on('child_added', snap => {
-        const evVal = snap.val();
-        if (evVal && (!evVal.ts || evVal.ts >= listenStartTs)) {
-          applyRemoteSnapshot(evVal);
-        }
-      });
-    }
-
-    state.pollTimer = setInterval(() => {
-      if (state.mode !== 'realtime' || !state.roomCode) return;
-      try {
-        const raw = localStorage.getItem(`rt_room_${state.roomCode}`);
-        if (raw) applyRemoteSnapshot(JSON.parse(raw));
-      } catch (e) {}
-    }, 500);
-  }
-
-  function stopRealtimePolling() {
-    if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
-    if (fbDb && state.roomCode) {
-      try {
-        fbDb.ref(`rooms/${state.roomCode}/players/dudu`).off();
-        fbDb.ref(`rooms/${state.roomCode}/players/bubu`).off();
-        fbDb.ref(`rooms/${state.roomCode}/game`).off();
-        fbDb.ref(`rooms/${state.roomCode}/events`).off();
-      } catch (e) {}
-    }
-    updateRoomStatusPill();
-  }
-
-  function stopRushTimer() {
-    if (state.rushInterval) {
-      clearInterval(state.rushInterval);
-      state.rushInterval = null;
-    }
-    const pill = document.getElementById('rushTimerPill');
-    if (pill) {
-      pill.classList.remove('visible');
-      pill.classList.remove('urgent');
-    }
-  }
-
-  function updateRushTimerUI() {
-    const pill = document.getElementById('rushTimerPill');
-    const txt = document.getElementById('rushTimerText');
-    if (!pill || !txt) return;
-    if (state.mode !== 'rush10') {
-      pill.classList.remove('visible');
-      pill.classList.remove('urgent');
-      return;
-    }
-    const turnWho = state.turn === 'dudu' ? 'Dudu' : 'Bubu';
-    pill.classList.add('visible');
-    txt.textContent = `${turnWho}: ${state.rushTimeLeft}s to Move`;
-    pill.classList.toggle('urgent', state.rushTimeLeft <= 4);
-  }
-
-  function startTurnMoveTimer() {
-    stopRushTimer();
-    if (state.mode !== 'rush10' || state.gameOver) return;
-    state.rushTimeLeft = 10;
-    updateRushTimerUI();
-
-    state.rushInterval = setInterval(() => {
-      if (state.gameOver || state.mode !== 'rush10') {
-        stopRushTimer();
-        return;
-      }
-      state.rushTimeLeft -= 1;
-      updateRushTimerUI();
-      if (state.rushTimeLeft > 0 && state.rushTimeLeft <= 4) {
-        playGameSound('tick');
-      }
-      if (state.rushTimeLeft <= 0) {
-        stopRushTimer();
-        const timedOutPlayer = state.turn;
-        const winnerPlayer = timedOutPlayer === 'dudu' ? 'bubu' : 'dudu';
-        handleTurnTimeoutLoss(timedOutPlayer, winnerPlayer);
-      }
-    }, 1000);
-  }
-
-  function handleTurnTimeoutLoss(timedOutPlayer, winnerPlayer) {
-    if (state.gameOver) return;
-    state.gameOver = true;
-    clearTimeout(state.aiTimer);
-    AD_POLICY.completedMatchesCount += 1;
-
-    const didLocalWin = winnerPlayer === 'dudu';
-    state.doubledLastWin = false;
-    document.getElementById('winTrophyIcon').textContent = didLocalWin ? '🏆' : '⏱️';
-
-    if (didLocalWin) {
-      playGameSound('win');
-      launchConfetti();
-      const reward = state.winPrize;
-      state.coins += reward;
-      state.totalCoinsEarned += reward;
-      state.xp += 35;
-      state.wins += 1;
-      state.lastWonAmount = reward;
-      document.getElementById('winTitle').textContent = 'Opponent Took >10s! You Win! 🎉';
-      document.getElementById('winSubtitle').textContent = `Prize Won: +${reward} 🪙`;
-      document.getElementById('doublePrizeBtn').style.display = 'inline-block';
-    } else {
-      playGameSound('lose');
-      state.lastWonAmount = 0;
-      document.getElementById('winTitle').textContent = 'Over 10s! Opponent Wins!';
-      document.getElementById('winSubtitle').textContent = `Too slow on your move!`;
-      document.getElementById('doublePrizeBtn').style.display = 'none';
-    }
-    saveGameData();
-    updateHUD();
-    setTimeout(() => openModal('winModal'), 450);
-  }
-
-  function triggerRewardedAd(cb) { if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') { window._onAdMobReward = cb; window.AndroidAdMob.showRewardedAd(); } else cb(); }
-  function maybeShowSmartInterstitialAd() { if (state.noAds) return; const now = Date.now(); if (AD_POLICY.completedMatchesCount >= AD_POLICY.matchesPerAd && (now - AD_POLICY.lastAutoAdTimestamp) >= AD_POLICY.minCooldownMs) { AD_POLICY.completedMatchesCount = 0; AD_POLICY.lastAutoAdTimestamp = now; if (window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitialAd === 'function') window.AndroidAdMob.showInterstitialAd(); } }
-
-  function getDuduCharacterSVG(mood='normal') {
-    const mouth = mood==='happy' ? '<path d="M79 107 Q90 124 101 107 Z" fill="#e53e3e" stroke="#3b1d08" stroke-width="3"/>' : '<path d="M82 108 Q90 117 98 108" stroke="#3b1d08" stroke-width="3.5" fill="none"/>';
-    const crown = state.crownEquipped ? '<polygon points="68,42 78,24 90,38 102,24 112,42" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
-    return `<svg viewBox="0 0 180 215" width="100%" height="100%"><circle cx="48" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/><circle cx="132" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/><rect x="52" y="126" width="76" height="60" rx="28" fill="#e53e3e" stroke="#7f1d1d" stroke-width="4"/><ellipse cx="90" cy="88" rx="54" ry="46" fill="#b86f38" stroke="#5c2d0c" stroke-width="4"/><ellipse cx="90" cy="105" rx="22" ry="16" fill="#f7dec2"/><ellipse cx="90" cy="99" rx="7" ry="5" fill="#3b1d08"/><circle cx="67" cy="88" r="8.5" fill="#231206"/><ellipse class="eye-lid" cx="67" cy="88" rx="9" ry="8.5" fill="#b86f38"/><circle cx="113" cy="88" r="8.5" fill="#231206"/><ellipse class="eye-lid" cx="113" cy="88" rx="9" ry="8.5" fill="#b86f38"/>${crown}${mouth}</svg>`;
-  }
-  function getBubuCharacterSVG(mood='normal') {
-    const mouth = mood==='happy' ? '<path d="M79 107 Q90 124 101 107 Z" fill="#ff5c8a" stroke="#4a2538" stroke-width="3"/>' : '<path d="M82 108 Q90 117 98 108" stroke="#4a2538" stroke-width="3.5" fill="none"/>';
-    const crown = state.crownEquipped ? '<polygon points="68,42 78,24 90,38 102,24 112,42" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
-    return `<svg viewBox="0 0 180 215" width="100%" height="100%"><circle cx="48" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/><circle cx="132" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/><rect x="54" y="126" width="72" height="58" rx="26" fill="#ff85b8" stroke="#97266d" stroke-width="4"/><ellipse cx="90" cy="88" rx="54" ry="46" fill="#fff" stroke="#bfa4b8" stroke-width="4"/><path d="M114 48 L138 34 L134 62 Z" fill="#ff5c9c"/><path d="M156 48 L132 34 L136 62 Z" fill="#ff5c9c"/><ellipse cx="90" cy="99" rx="6.5" ry="4.5" fill="#4a2538"/><circle cx="67" cy="88" r="8.5" fill="#2d1422"/><ellipse class="eye-lid" cx="67" cy="88" rx="9" ry="8.5" fill="#f7edf4"/><circle cx="113" cy="88" r="8.5" fill="#2d1422"/><ellipse class="eye-lid" cx="113" cy="88" rx="9" ry="8.5" fill="#f7edf4"/>${crown}${mouth}</svg>`;
-  }
-  function getTokenSVG(owner) {
-    if (owner==='dudu') return `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="52" r="44" fill="#d62828" stroke="#ffd43b" stroke-width="5"/><ellipse cx="50" cy="54" rx="34" ry="30" fill="#b86f38" stroke="#4a250c" stroke-width="3"/><circle cx="36" cy="50" r="5" fill="#1a0d04"/><circle cx="64" cy="50" r="5" fill="#1a0d04"/><ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#3b1d08"/></svg>`;
     return `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="52" r="44" fill="#ed64a6" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="54" rx="34" ry="30" fill="#fff" stroke="#b898b0" stroke-width="3"/><path d="M62 24 L78 15 L75 33 Z" fill="#ff4d94"/><path d="M88 24 L72 15 L75 33 Z" fill="#ff4d94"/><circle cx="36" cy="50" r="5" fill="#2b1220"/><circle cx="64" cy="50" r="5" fill="#2b1220"/></svg>`;
   }
-  function renderWorldBackground(w) {
-    const svg = document.getElementById('scenicBg');
-    if (w==='mountain') svg.innerHTML = `<rect width="1200" height="720" fill="#63b3ed"/><polygon points="80,520 340,150 600,520" fill="#4a6fa5"/><polygon points="520,520 820,120 1120,520" fill="#3b5984"/><path d="M0 530 Q600 490 1200 530 L1200 720 L0 720 Z" fill="#48bb78"/>`;
-    else if (w==='water') svg.innerHTML = `<rect width="1200" height="720" fill="#76e4f7"/><rect x="0" y="400" width="1200" height="170" fill="#00b5d8"/><path d="M0 535 Q600 500 1200 535 L1200 720 L0 720 Z" fill="#f6e05e"/>`;
-    else svg.innerHTML = `<rect width="1200" height="720" fill="#8ce0ff"/><polygon points="100,480 340,175 580,480" fill="#5a8dee"/><rect x="1030" y="265" width="75" height="245" rx="16" fill="#63b3ed"/><path d="M0 470 Q600 420 1200 470 L1200 720 L0 720 Z" fill="#48bb78"/><path d="M0 535 Q600 490 1200 535 L1200 720 L0 720 Z" fill="#38a169"/>`;
+
+  function renderSegments(elId, count) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement('div');
+      s.className = 'seg' + (i < count ? ' on' : '');
+      el.appendChild(s);
+    }
   }
 
-  function init() {
-    loadSaveData();
-    initFirebaseBackend();
-    registerFbPresenceInFirebase();
-    listenOnlineFbFriends();
-    document.getElementById('nameInput').value = state.playerName;
-    document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊 ON' : '🔇 OFF';
-    document.getElementById('soundToggleBtn').classList.toggle('active', state.soundOn);
-    document.getElementById('topAvatar').innerHTML = getTokenSVG('dudu');
-    refreshCharacters(); renderWorldBackground(state.selectedWorld);
-    const grid = document.getElementById('boardGrid'); const winLine = document.getElementById('winLine');
-    grid.innerHTML = ''; grid.appendChild(winLine);
-    for (let i=0; i<9; i++) { const c = document.createElement('div'); c.className='cell'; c.onclick=()=>handleCellTap(i); grid.appendChild(c); }
-    updateHUD();
-    checkAutoJoinFromUrl();
-  }
-
-  function refreshCharacters() {
-    document.getElementById('menuDuduSvg').innerHTML = getDuduCharacterSVG('happy');
-    document.getElementById('menuBubuSvg').innerHTML = getBubuCharacterSVG('happy');
-    document.getElementById('gameDuduSvg').innerHTML = getDuduCharacterSVG('normal');
-    document.getElementById('gameBubuSvg').innerHTML = getBubuCharacterSVG('normal');
-  }
-
-  function updateHUD() {
-    document.getElementById('coinCount').textContent = state.coins;
+  function updateUI() {
+    const lvl = Math.floor(state.xp / 200) + 1;
+    document.getElementById('hudPlayerName').textContent = state.playerName;
+    document.getElementById('hudLvlBadge').textContent = lvl;
+    document.getElementById('hudPlayerRank').textContent = lvl >= 5 ? 'Master' : (lvl >= 3 ? 'Pro' : 'Trainee');
+    document.getElementById('coinCount').textContent = state.coins.toLocaleString();
     document.getElementById('gemCount').textContent = state.gems;
-    document.getElementById('topPlayerName').textContent = state.playerName;
-    document.getElementById('topPlayerLevel').textContent = `⭐ Lv.${Math.floor(state.xp/100)+1}`;
+    document.getElementById('winsMiniTag').textContent = `Wins: ${state.wins}`;
 
-    const menuBetBadge = document.getElementById('menuBetBadge');
-    if (menuBetBadge) menuBetBadge.textContent = `BET ${state.selectedBet} 🪙`;
+    document.getElementById('profName').textContent = state.playerName;
+    document.getElementById('profIdText').textContent = `ID: ${state.playerId}`;
+    document.getElementById('profRankText').textContent = `Rank: Trainee • Lv.${lvl}`;
+    document.getElementById('statCoins').textContent = `${state.coins.toLocaleString()} 🪙`;
+    document.getElementById('statWins').textContent = state.wins;
+    document.getElementById('statFb').textContent = state.fbConnected ? `✅ ${state.fbName}` : 'Not Connected';
+    document.getElementById('settingsUserId').textContent = state.playerId;
 
-    const fbTitle = document.getElementById('fbBtnTitle');
-    const fbSub = document.getElementById('fbBtnSub');
-    const fbBadge = document.getElementById('fbBtnBadge');
-    if (fbTitle && fbSub && fbBadge) {
-      if (state.fbConnected) {
-        fbTitle.textContent = `FB: ${state.fbName || state.playerName}`;
-        fbSub.textContent = 'Play with FB Friends • Open FB';
-        fbBadge.textContent = '✅ FB';
-      } else {
-        fbTitle.textContent = 'Facebook Friends Battle';
-        fbSub.textContent = 'Connect Real FB & Challenge FB Friend (+50 🪙)';
-        fbBadge.textContent = 'FB LIVE';
-      }
+    renderSegments('segForce', Math.min(10, 3 + lvl));
+    renderSegments('segAim', Math.min(10, 4 + Math.floor(state.wins / 2)));
+    renderSegments('segTime', Math.min(10, 3 + lvl));
+
+    if (state.fbConnected) {
+      document.getElementById('fbStatusBanner').textContent = `✅ FB: ${state.fbName}`;
+      document.getElementById('fbFriendTitle').textContent = `FB: ${state.fbName}`;
+      document.getElementById('fbFriendSub').textContent = 'Connected & Ready!';
+      document.getElementById('fbConnectActionBtn').textContent = 'Connected';
+      document.getElementById('setFbLabel').textContent = `FB: ${state.fbName}`;
+      document.getElementById('setFbSub').textContent = 'Connected Account';
+      document.getElementById('setFbBtn').textContent = 'Edit FB';
+    } else {
+      document.getElementById('fbStatusBanner').textContent = 'Tap Friends to Connect FB';
     }
 
-    document.getElementById('loggedAccountTag').textContent =
-      state.fbConnected
-        ? `✅ FB: ${state.playerName} • Bet: ${state.selectedBet} 🪙 • FB Friends & Room Play`
-        : `⭐ Bet: ${state.selectedBet} 🪙 • FB Friends Battle • WhatsApp & Room Play ⭐`;
+    // Apply Scenery & Board Theme
+    const scenic = document.getElementById('homeScenicCard');
+    scenic.className = 'scenic-duo-card' + (state.equipped.scene === 'sakura' ? ' sakura' : (state.equipped.scene === 'night' ? ' night' : ''));
+    const boardFrame = document.getElementById('arenaBoardFrame');
+    boardFrame.className = 'wooden-board' + (state.equipped.board === 'sakura' ? ' sakura-board' : (state.equipped.board === 'emerald' ? ' emerald-board' : ''));
 
-    const worldCosts = { forest: 0, mountain: 200, water: 400 };
-    ['forest', 'mountain', 'water'].forEach(w => {
-      const card = document.getElementById(`worldCard-${w}`); const lbl = document.getElementById(`worldLabel-${w}`);
-      const isUnlocked = state.unlockedWorlds.includes(w);
-      card.classList.toggle('active', state.selectedWorld === w); card.classList.toggle('locked', !isUnlocked);
-      lbl.textContent = isUnlocked ? (w.charAt(0).toUpperCase() + w.slice(1)) : `🔒 ${worldCosts[w]} 🪙`;
-    });
-    document.getElementById('crownSkinBtn').textContent = state.crownUnlocked ? (state.crownEquipped ? 'Equipped ✅' : 'Equip') : '300 🪙';
+    // Update Equipment Buttons
+    document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Equipped ✅' : 'Equip') : '300 🪙';
+    document.getElementById('btn-sakura').textContent = state.unlocked.sakura ? (state.equipped.scene === 'sakura' ? 'Equipped ✅' : 'Equip') : '400 🪙';
+    document.getElementById('btn-night').textContent = state.unlocked.night ? (state.equipped.scene === 'night' ? 'Equipped ✅' : 'Equip') : '500 🪙';
+    document.getElementById('btn-emerald').textContent = state.unlocked.emerald ? (state.equipped.board === 'emerald' ? 'Equipped ✅' : 'Equip') : '350 🪙';
+
+    document.getElementById('soundBtn').textContent = state.soundOn ? 'ON' : 'OFF';
+    document.getElementById('homeDuduSvg').innerHTML = getDuduSVG();
+    document.getElementById('homeBubuSvg').innerHTML = getBubuSVG();
+    document.getElementById('arenaDuduSvg').innerHTML = getDuduSVG();
+    document.getElementById('arenaBubuSvg').innerHTML = getBubuSVG();
   }
 
-  function openPlayDetails() {
-    playGameSound('tap');
-    document.getElementById('detailPlayerName').textContent = state.playerName;
-    document.getElementById('detailFbStatus').textContent = state.fbConnected ? `Connected (${state.fbName || state.playerName})` : 'Not Connected';
-    document.getElementById('detailMode').textContent = state.mode === 'menu' ? 'Main Menu' : `${state.mode.toUpperCase()} vs ${state.opponentLabel}`;
-    document.getElementById('detailRoom').textContent = state.roomCode || '-';
-    document.getElementById('detailBet').textContent = `${state.mode === 'menu' ? state.selectedBet : state.entryFee} 🪙`;
-    document.getElementById('detailLevel').textContent = `Lv.${Math.floor(state.xp/100)+1}`;
-    document.getElementById('detailWins').textContent = state.wins;
-    document.getElementById('detailCoins').textContent = state.coins;
-    document.getElementById('detailGems').textContent = state.gems;
-    openModal('playDetailsModal');
-  }
-
-  function pokeCharacter(who) {
-    playGameSound('react');
-    const isMenu = document.getElementById('menuScreen').classList.contains('active');
-    const box = document.getElementById(isMenu ? (who==='dudu'?'menuDudu':'menuBubu') : (who==='dudu'?'gameDudu':'gameBubu'));
-    if (box) { box.classList.remove('anim-cheer'); void box.offsetWidth; box.classList.add('anim-cheer'); }
-  }
-  function selectOrUnlockWorld(w, cost) {
-    playGameSound('tap');
-    if (state.unlockedWorlds.includes(w)) { state.selectedWorld = w; renderWorldBackground(w); saveGameData(); updateHUD(); return; }
-    if (state.coins >= cost) { playGameSound('coin'); state.coins -= cost; state.unlockedWorlds.push(w); state.selectedWorld = w; renderWorldBackground(w); saveGameData(); updateHUD(); }
-    else openModal('shopModal');
-  }
-  function watchRewardedAdForCoins() { triggerRewardedAd(() => { playGameSound('coin'); state.coins += 100; state.totalCoinsEarned += 100; saveGameData(); updateHUD(); }); }
-  function exchangeGemsForCoins() { if (state.gems >= 5) { playGameSound('coin'); state.gems -= 5; state.coins += 250; state.totalCoinsEarned += 250; saveGameData(); updateHUD(); } }
-  function buyOrEquipCrownSkin() { playGameSound('coin'); if (!state.crownUnlocked) { if (state.coins >= 300) { state.coins -= 300; state.crownUnlocked = true; state.crownEquipped = true; refreshCharacters(); saveGameData(); updateHUD(); } } else { state.crownEquipped = !state.crownEquipped; refreshCharacters(); saveGameData(); updateHUD(); } }
-  function claimDailyReward() { const today = new Date().toISOString().slice(0, 10); if (state.lastDailyClaimDate !== today) { playGameSound('coin'); state.lastDailyClaimDate = today; state.coins += 75; state.gems += 3; state.totalCoinsEarned += 75; saveGameData(); updateHUD(); } closeModal('rewardsModal'); }
-
-  function tryStartMatch(mode, entryFee, winPrize) {
-    playGameSound('tap');
-    const fee = Math.max(0, Number(entryFee) || 0);
-    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, fee + 100); }
-    state.coins = Math.max(0, state.coins - fee);
-    state.entryFee = fee;
-    state.winPrize = winPrize;
-    state.mode = mode;
-    state.roomCode = '';
-    state.roomConnected = false;
-    if (mode === 'rush10') state.opponentLabel = 'Bubu (10s/Turn)';
-    else if (mode === 'ai') state.opponentLabel = `AI (${state.difficulty.toUpperCase()})`;
-    else state.opponentLabel = 'Bubu (P2)';
-    saveGameData(); updateHUD();
-    document.getElementById('menuScreen').classList.remove('active'); document.getElementById('gameScreen').classList.add('active'); document.getElementById('backBtn').style.display = 'flex';
-    refreshFighterLabels();
-    updateRoomStatusPill();
-    resetBoardState();
-  }
-
-  function doubleLastWinPrize() { if (state.doubledLastWin || state.lastWonAmount <= 0) return; triggerRewardedAd(() => { playGameSound('coin'); state.doubledLastWin = true; state.coins += state.lastWonAmount; state.totalCoinsEarned += state.lastWonAmount; saveGameData(); updateHUD(); document.getElementById('winSubtitle').textContent = `2x Bonus! Total +${state.lastWonAmount * 2} 🪙`; document.getElementById('doublePrizeBtn').style.display = 'none'; }); }
-  function toggleSound() { state.soundOn=!state.soundOn; const btn = document.getElementById('soundToggleBtn'); btn.textContent=state.soundOn?'🔊 ON':'🔇 OFF'; btn.classList.toggle('active', state.soundOn); if (state.soundOn) { getAudioCtx(); playGameSound('tap'); } }
-  function toggleVibration() { state.vibOn=!state.vibOn; document.getElementById('vibToggleBtn').textContent=state.vibOn?'📳 ON':'📴 OFF'; }
-  function setDifficulty(d) { playGameSound('tap'); state.difficulty=d; ['easy','medium','hard'].forEach(x=>document.getElementById(`diff-${x}`).classList.toggle('active', x===d)); }
-  function updatePlayerName(v) {
-    state.playerName = v.trim() || 'Player';
-    saveGameData();
-    registerFbPresenceInFirebase();
-    if (state.mode === 'realtime') {
-      refreshFighterLabels();
-      updateRoomStatusPill();
-      publishRealtimeSnapshot({
-        type: 'PLAYER_PROFILE',
-        board: state.board,
-        turn: state.turn,
-        placed: state.placed
-      });
+  function buyOrEquip(item, cost) {
+    if (!state.unlocked[item]) {
+      if (state.coins < cost) return;
+      state.coins -= cost;
+      state.unlocked[item] = true;
     }
-    updateHUD();
+    if (item === 'crown') state.equipped.crown = !state.equipped.crown;
+    if (item === 'sakura') { state.equipped.scene = 'sakura'; state.equipped.board = 'sakura'; }
+    if (item === 'night') { state.equipped.scene = 'night'; }
+    if (item === 'emerald') { state.equipped.board = 'emerald'; }
+    saveGame();
+    updateUI();
   }
-  function openModal(id) { playGameSound('tap'); updateHUD(); document.getElementById(id).classList.add('open'); }
-  function closeModal(id) { playGameSound('tap'); document.getElementById(id).classList.remove('open'); }
 
-  function handleSmartBack() {
-    playGameSound('tap');
+  function switchTab(tabId, pushHist = true) {
+    if (pushHist && state.activeTab !== tabId) {
+      state.tabHistory.push(tabId);
+      if (state.tabHistory.length > 15) state.tabHistory.shift();
+    }
+    state.activeTab = tabId;
+    document.querySelectorAll('.tab-screen').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+    const navBtn = document.getElementById('nav-' + tabId);
+    if (navBtn) navBtn.classList.add('active');
+    updateUI();
+  }
+
+  function handleUniversalBack() {
     const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
     if (openModals.length > 0) {
       openModals[openModals.length - 1].classList.remove('open');
       return;
     }
-    if (document.getElementById('gameScreen').classList.contains('active') || state.mode !== 'menu') {
-      goBack();
+    if (state.tabHistory.length > 1) {
+      state.tabHistory.pop();
+      const prev = state.tabHistory[state.tabHistory.length - 1];
+      switchTab(prev, false);
+      return;
     }
+    switchTab('homeTab', false);
   }
 
-  function goBack() {
-    playGameSound('tap');
-    clearTimeout(state.aiTimer);
-    stopRushTimer();
-    stopRealtimePolling();
-    clearRoomQueryFromUrl();
-    ['winModal', 'fbModal', 'betModal', 'roomModal', 'playDetailsModal', 'shopModal', 'rewardsModal', 'settingsModal', 'rulesModal'].forEach(id => {
-      const m = document.getElementById(id);
-      if (m) m.classList.remove('open');
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function openFbConnectModal() {
+    document.getElementById('fbNameInput').value = state.fbName || (state.playerName !== 'Player' ? state.playerName : '');
+    openModal('fbModal');
+  }
+
+  function saveFacebookAccount() {
+    const val = document.getElementById('fbNameInput').value.trim();
+    if (!val) return;
+    if (!state.fbConnected) state.coins += 50;
+    state.fbConnected = true;
+    state.fbName = val;
+    state.playerName = val;
+    saveGame();
+    updateUI();
+    closeModal('fbModal');
+  }
+
+  function saveEditedName() {
+    const val = document.getElementById('editNameInput').value.trim();
+    if (val) {
+      state.playerName = val;
+      if (state.fbConnected) state.fbName = val;
+      saveGame();
+      updateUI();
+    }
+    closeModal('editNameModal');
+  }
+
+  function openRoomModal() {
+    const code = 'ROOM-' + Math.floor(1000 + Math.random() * 9000);
+    state.roomCode = code;
+    document.getElementById('myRoomCodeText').textContent = code;
+    document.getElementById('joinCodeInput').value = '';
+    openModal('roomModal');
+  }
+
+  function copySafeInviteMessage() {
+    const code = state.roomCode || document.getElementById('myRoomCodeText').textContent || 'ROOM-4821';
+    const msg = `Let's play Dudu & Bubu Battle! Open the game -> Friends -> Join Room -> Code: ${code}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+  }
+
+  function enterRoomMatch() {
+    const typed = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+    const code = typed || state.roomCode || document.getElementById('myRoomCodeText').textContent;
+    const isJoining = Boolean(typed);
+    state.mode = 'room';
+    state.roomCode = code;
+    state.rtRole = isJoining ? 'bubu' : 'dudu';
+    state.opponentName = isJoining ? 'Host (Dudu)' : 'Friend (Bubu)';
+    state.winPrize = 60;
+    closeModal('roomModal');
+    resetBoard();
+    switchTab('playTab');
+    syncRoomRealtime();
+  }
+
+  function syncRoomRealtime() {
+    if (!fbDb || !state.roomCode) return;
+    const ref = fbDb.ref(`rooms/${state.roomCode}`);
+    ref.update({
+      board: state.board,
+      turn: state.turn,
+      placed: state.placed,
+      [state.rtRole + 'Name']: state.playerName,
+      updatedAt: Date.now()
+    }).catch(() => {});
+    ref.off();
+    ref.on('value', snap => {
+      const d = snap.val();
+      if (!d) return;
+      if (state.rtRole === 'dudu' && d.bubuName) state.opponentName = d.bubuName;
+      if (state.rtRole === 'bubu' && d.duduName) state.opponentName = d.duduName;
+      if (Array.isArray(d.board) && d.board.length === 9) {
+        state.board = d.board;
+        state.turn = d.turn || 'dudu';
+        state.placed = d.placed || { dudu: 0, bubu: 0 };
+        renderBoard();
+        checkWinner();
+      }
     });
-    state.mode = 'menu';
+  }
+
+  function startMatch(mode, prize) {
+    state.mode = mode;
+    state.winPrize = prize;
     state.roomCode = '';
-    state.roomConnected = false;
-    updateRoomStatusPill();
-    document.getElementById('gameScreen').classList.remove('active');
-    document.getElementById('menuScreen').classList.add('active');
-    document.getElementById('backBtn').style.display = 'none';
-    maybeShowSmartInterstitialAd();
+    state.rtRole = 'dudu';
+    state.opponentName = mode === 'ai' ? 'Computer AI' : (mode === 'rush10' ? 'Bubu (10s)' : 'Bubu (P2)');
+    resetBoard();
+    switchTab('playTab');
   }
 
-  function rematch() {
-    playGameSound('tap');
-    closeModal('winModal');
-    const fee = Math.max(0, Number(state.entryFee) || 0);
-    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, fee + 100); }
-    state.coins = Math.max(0, state.coins - fee);
-    saveGameData();
-    updateHUD();
-    resetBoardState();
-    if (state.mode === 'realtime') publishRealtimeSnapshot({ type: 'REMATCH', board: state.board, turn: state.turn, placed: state.placed });
-    maybeShowSmartInterstitialAd();
-  }
-
-  function resetBoardState() {
+  function resetBoard() {
     clearTimeout(state.aiTimer);
-    stopRushTimer();
+    clearInterval(state.rushTimer);
     state.board = Array(9).fill(null);
     state.turn = 'dudu';
     state.placed = { dudu: 0, bubu: 0 };
@@ -1469,118 +1626,283 @@
     state.gameOver = false;
     document.getElementById('winLine').style.display = 'none';
     renderBoard();
-    if (state.mode === 'rush10') startTurnMoveTimer();
+    if (state.mode === 'rush10') startRushClock();
   }
 
-  function getValidShiftTargets(fromIdx) { return ORTHOGONAL_NEIGHBORS[fromIdx].filter(idx => state.board[idx] === null); }
+  function startRushClock() {
+    clearInterval(state.rushTimer);
+    const pill = document.getElementById('rushClockPill');
+    pill.style.display = 'inline-block';
+    state.rushLeft = 10;
+    document.getElementById('rushSecText').textContent = state.rushLeft;
+    state.rushTimer = setInterval(() => {
+      if (state.gameOver || state.mode !== 'rush10') {
+        clearInterval(state.rushTimer);
+        pill.style.display = 'none';
+        return;
+      }
+      state.rushLeft--;
+      document.getElementById('rushSecText').textContent = state.rushLeft;
+      if (state.rushLeft <= 0) {
+        clearInterval(state.rushTimer);
+        const winner = state.turn === 'dudu' ? 'bubu' : 'dudu';
+        endMatch(winner, null, 'Time Over (>10s)!');
+      }
+    }, 1000);
+  }
 
-  function handleCellTap(index) {
+  function handleCellTap(i) {
     if (state.gameOver) return;
     if (state.mode === 'ai' && state.turn === 'bubu') return;
-    if (state.mode === 'realtime' && state.turn !== state.rtRole) {
-      playGameSound('tap');
-      showSpeech(state.rtRole === 'dudu' ? 'gameDudu' : 'gameBubu', 'Wait for friend turn!');
-      return;
-    }
-    const p = state.turn, v = state.board[index];
+    if (state.mode === 'room' && state.turn !== state.rtRole) return;
+
+    const p = state.turn;
+    const v = state.board[i];
+
     if (state.placed[p] < 3) {
       if (v !== null) return;
-      state.board[index] = p; state.placed[p]++;
-      playGameSound('place');
-      afterMove(p); return;
+      state.board[i] = p;
+      state.placed[p]++;
+      finishTurn(p);
+      return;
     }
+
     if (v === p) {
-      if (!getValidShiftTargets(index).length) return;
-      state.selectedIndex = index;
-      playGameSound('tap');
-      renderBoard(); return;
+      const targets = ORTHOGONAL_NEIGHBORS[i].filter(idx => state.board[idx] === null);
+      if (!targets.length) return;
+      state.selectedIndex = i;
+      renderBoard();
+      return;
     }
-    if (v === null && state.selectedIndex !== null && getValidShiftTargets(state.selectedIndex).includes(index)) {
-      state.board[state.selectedIndex] = null; state.board[index] = p; state.selectedIndex = null;
-      playGameSound('shift');
-      afterMove(p); return;
+
+    if (v === null && state.selectedIndex !== null) {
+      const targets = ORTHOGONAL_NEIGHBORS[state.selectedIndex].filter(idx => state.board[idx] === null);
+      if (targets.includes(i)) {
+        state.board[state.selectedIndex] = null;
+        state.board[i] = p;
+        state.selectedIndex = null;
+        finishTurn(p);
+      }
     }
   }
 
-  function afterMove(p) {
+  function finishTurn(p) {
     renderBoard();
-    if (state.mode === 'realtime') {
-      publishRealtimeSnapshot({ type: 'MOVE', board: state.board, turn: p === 'dudu' ? 'bubu' : 'dudu', placed: state.placed });
+    if (state.mode === 'room' && fbDb && state.roomCode) {
+      fbDb.ref(`rooms/${state.roomCode}`).update({
+        board: state.board,
+        turn: p === 'dudu' ? 'bubu' : 'dudu',
+        placed: state.placed,
+        updatedAt: Date.now()
+      }).catch(() => {});
     }
-    const win = STRAIGHT_WIN_LINES.find(l => l.every(i => state.board[i] === p));
-    if (win) { finishMatchVisual(p, win); return; }
+    if (checkWinner()) return;
 
     state.turn = p === 'dudu' ? 'bubu' : 'dudu';
     renderBoard();
-    if (state.mode === 'rush10' && !state.gameOver) {
-      startTurnMoveTimer();
-    }
-    if (!state.gameOver && state.turn === 'bubu' && state.mode === 'ai') {
-      state.aiTimer = setTimeout(performAIMove, 580);
+    if (state.mode === 'rush10') startRushClock();
+    if (state.mode === 'ai' && state.turn === 'bubu') {
+      state.aiTimer = setTimeout(doAIMove, 520);
     }
   }
 
-  function finishMatchVisual(p, win) {
-    if (state.gameOver) return;
-    state.gameOver = true;
-    stopRushTimer();
-    AD_POLICY.completedMatchesCount += 1;
-    const cells = document.querySelectorAll('#boardGrid .cell'); const gr = document.getElementById('boardGrid').getBoundingClientRect();
-    const r1 = cells[win[0]].getBoundingClientRect(), r2 = cells[win[2]].getBoundingClientRect();
-    const x1 = r1.left+r1.width/2-gr.left, y1 = r1.top+r1.height/2-gr.top, x2 = r2.left+r2.width/2-gr.left, y2 = r2.top+r2.height/2-gr.top;
-    const line = document.getElementById('winLine'); line.style.width = `${Math.hypot(x2-x1, y2-y1)}px`; line.style.left = `${x1}px`; line.style.top = `${y1-4.5}px`; line.style.transform = `rotate(${Math.atan2(y2-y1, x2-x1)*180/Math.PI}deg)`; line.style.display = 'block';
-    state.doubledLastWin = false;
-    document.getElementById('winTrophyIcon').textContent = '🏆';
-    const didLocalPlayerWin = (state.mode === 'realtime') ? (p === state.rtRole) : (p === 'dudu');
-    if (didLocalPlayerWin) {
-      playGameSound('win');
-      launchConfetti();
-      const reward = state.winPrize;
-      state.coins += reward; state.totalCoinsEarned += reward; state.xp += 35; state.wins += 1; state.lastWonAmount = reward;
-      document.getElementById('winTitle').textContent = state.mode === 'rush10' ? `10s Blitz Win! 🎉` : (p === 'dudu' ? 'Dudu Wins! 🎉' : 'Bubu Wins! 🎉');
-      document.getElementById('winSubtitle').textContent = `Prize Won: +${reward} 🪙`;
-      document.getElementById('doublePrizeBtn').style.display = 'inline-block';
-    } else {
-      state.lastWonAmount = 0;
-      document.getElementById('winTitle').textContent = state.mode === 'offline' ? 'Bubu Wins! 🎉' : `${state.opponentLabel} Won!`;
-      document.getElementById('winSubtitle').textContent = `Bet: ${state.entryFee} 🪙 • Try Rematch!`;
-      document.getElementById('doublePrizeBtn').style.display = 'none';
-    }
-    saveGameData(); updateHUD();
-    setTimeout(() => openModal('winModal'), 850);
-  }
-
-  function performAIMove() {
+  function doAIMove() {
     if (state.gameOver || state.turn !== 'bubu') return;
     if (state.placed.bubu < 3) {
-      const empties = state.board.map((v,i)=>v===null?i:-1).filter(i=>i!==-1);
-      let pick = empties[Math.floor(Math.random()*empties.length)];
-      for (const i of empties) { const c=[...state.board]; c[i]='bubu'; if (STRAIGHT_WIN_LINES.some(l=>l.every(k=>c[k]==='bubu'))) { pick=i; break; } }
-      state.board[pick] = 'bubu'; state.placed.bubu++; playGameSound('place'); afterMove('bubu');
+      const emp = state.board.map((v, idx) => v === null ? idx : -1).filter(idx => idx !== -1);
+      const pick = emp[Math.floor(Math.random() * emp.length)];
+      state.board[pick] = 'bubu';
+      state.placed.bubu++;
+      finishTurn('bubu');
     } else {
-      const moves = []; state.board.forEach((v,f)=>{ if(v==='bubu') getValidShiftTargets(f).forEach(t=>moves.push({f,t})); });
-      if (!moves.length) { state.turn='dudu'; renderBoard(); return; }
-      let m = moves[Math.floor(Math.random()*moves.length)];
-      for (const cand of moves) { const c=[...state.board]; c[cand.f]=null; c[cand.t]='bubu'; if (STRAIGHT_WIN_LINES.some(l=>l.every(k=>c[k]==='bubu'))) { m=cand; break; } }
-      state.board[m.f]=null; state.board[m.t]='bubu'; playGameSound('shift'); afterMove('bubu');
+      const moves = [];
+      state.board.forEach((v, f) => {
+        if (v === 'bubu') {
+          ORTHOGONAL_NEIGHBORS[f].forEach(t => {
+            if (state.board[t] === null) moves.push({ f, t });
+          });
+        }
+      });
+      if (!moves.length) { state.turn = 'dudu'; renderBoard(); return; }
+      const m = moves[Math.floor(Math.random() * moves.length)];
+      state.board[m.f] = null;
+      state.board[m.t] = 'bubu';
+      finishTurn('bubu');
     }
+  }
+
+  function checkWinner() {
+    const winD = STRAIGHT_WIN_LINES.find(l => l.every(i => state.board[i] === 'dudu'));
+    const winB = STRAIGHT_WIN_LINES.find(l => l.every(i => state.board[i] === 'bubu'));
+    if (winD) { endMatch('dudu', winD, 'Dudu Wins!'); return true; }
+    if (winB) { endMatch('bubu', winB, 'Bubu Wins!'); return true; }
+    return false;
+  }
+
+  function endMatch(winner, line, title) {
+    if (state.gameOver) return;
+    state.gameOver = true;
+    clearInterval(state.rushTimer);
+    document.getElementById('rushClockPill').style.display = 'none';
+
+    if (line) {
+      const cells = document.querySelectorAll('#boardGrid .cell');
+      const gr = document.getElementById('boardGrid').getBoundingClientRect();
+      const r1 = cells[line[0]].getBoundingClientRect();
+      const r2 = cells[line[2]].getBoundingClientRect();
+      const x1 = r1.left + r1.width / 2 - gr.left;
+      const y1 = r1.top + r1.height / 2 - gr.top;
+      const x2 = r2.left + r2.width / 2 - gr.left;
+      const y2 = r2.top + r2.height / 2 - gr.top;
+      const wl = document.getElementById('winLine');
+      wl.style.width = `${Math.hypot(x2 - x1, y2 - y1)}px`;
+      wl.style.left = `${x1}px`;
+      wl.style.top = `${y1 - 4}px`;
+      wl.style.transform = `rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI}deg)`;
+      wl.style.display = 'block';
+    }
+
+    const localWon = (state.mode === 'room') ? (winner === state.rtRole) : (winner === 'dudu');
+    if (localWon) {
+      state.coins += state.winPrize;
+      state.xp += 45;
+      state.wins += 1;
+      document.getElementById('winTitle').textContent = `${title} 🎉`;
+      document.getElementById('winSub').textContent = `Prize Won: +${state.winPrize} 🪙`;
+    } else {
+      document.getElementById('winTitle').textContent = title;
+      document.getElementById('winSub').textContent = 'Try Again!';
+    }
+    saveGame();
+    updateUI();
+    setTimeout(() => openModal('winModal'), 650);
+  }
+
+  function rematchGame() {
+    closeModal('winModal');
+    resetBoard();
   }
 
   function renderBoard() {
     const cells = document.querySelectorAll('#boardGrid .cell');
-    const targets = (state.selectedIndex !== null && state.placed[state.turn] >= 3) ? getValidShiftTargets(state.selectedIndex) : [];
-    cells.forEach((c, i) => { c.innerHTML = ''; c.classList.remove('valid-target','selected-piece'); if (state.board[i]) { const t = document.createElement('div'); t.className='token'; t.innerHTML=getTokenSVG(state.board[i]); c.appendChild(t); } if (state.selectedIndex === i) c.classList.add('selected-piece'); if (targets.includes(i)) c.classList.add('valid-target'); });
-    ['dudu','bubu'].forEach(o => { const d = document.getElementById(`${o}Dock`); d.innerHTML=''; for(let i=0;i<3;i++){ const p=document.createElement('div'); p.className='dock-pip'+(i>=(3-state.placed[o])?' used':''); p.innerHTML=getTokenSVG(o); d.appendChild(p); } });
-    document.getElementById('tagP1').classList.toggle('active-turn', state.turn==='dudu'); document.getElementById('tagP2').classList.toggle('active-turn', state.turn==='bubu');
-    const who = state.turn==='dudu'?'Dudu':'Bubu';
-    const rtTag = state.mode === 'realtime' ? ` [${state.roomCode}]` : (state.mode === 'rush10' ? ' [10s/MOVE]' : '');
-    document.getElementById('turnBanner').textContent = (state.placed[state.turn]<3 ? `${who} • Place (${state.placed[state.turn]+1}/3)` : `${who} • Shift 1 Box (↑↓←→)`) + rtTag;
-    if (state.mode === 'rush10') updateRushTimerUI();
+    const targets = (state.selectedIndex !== null && state.placed[state.turn] >= 3)
+      ? ORTHOGONAL_NEIGHBORS[state.selectedIndex].filter(idx => state.board[idx] === null)
+      : [];
+
+    cells.forEach((c, i) => {
+      c.innerHTML = '';
+      c.classList.remove('selected-piece', 'valid-target');
+      if (state.board[i]) {
+        const t = document.createElement('div');
+        t.className = 'token';
+        t.innerHTML = getTokenSVG(state.board[i]);
+        c.appendChild(t);
+      }
+      if (state.selectedIndex === i) c.classList.add('selected-piece');
+      if (targets.includes(i)) c.classList.add('valid-target');
+    });
+
+    document.getElementById('p1Card').classList.toggle('active', state.turn === 'dudu');
+    document.getElementById('p2Card').classList.toggle('active', state.turn === 'bubu');
+    document.getElementById('p1NameLbl').textContent = state.rtRole === 'dudu' ? state.playerName : state.opponentName;
+    document.getElementById('p2NameLbl').textContent = state.rtRole === 'bubu' ? state.playerName : state.opponentName;
+    document.getElementById('roomBadgeMid').textContent = state.roomCode ? state.roomCode : 'VS';
+    document.getElementById('prizeBadgeMid').textContent = `Prize: +${state.winPrize} 🪙`;
+
+    const who = state.turn === 'dudu' ? 'Dudu' : 'Bubu';
+    document.getElementById('turnBanner').textContent = state.placed[state.turn] < 3
+      ? `${who} • Place (${state.placed[state.turn] + 1}/3)`
+      : `${who} • Shift 1 Box (↑↓←→)`;
   }
 
-  function showSpeech(prefix, text) { const el=document.getElementById(`${prefix}Bubble`); if(!el) return; el.textContent=text; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'), 2000); }
-  function sendReaction(emoji, mood, phrase) { playGameSound('react'); const el=document.createElement('div'); el.className='floating-emoji'; el.textContent=emoji; el.style.left='22%'; el.style.bottom='16%'; document.body.appendChild(el); setTimeout(()=>el.remove(), 1300); }
-  function launchConfetti() { const colors = ['#ffd43b','#ff6b6b','#51cf66','#339af0','#f06595']; for(let i=0;i<36;i++){ const c=document.createElement('div'); c.className='confetti-piece'; c.style.left=`${Math.random()*100}vw`; c.style.background=colors[i%colors.length]; c.style.animationDuration=`${1.8+Math.random()*1.2}s`; document.body.appendChild(c); setTimeout(()=>c.remove(),3100); } }
+  function claimFreeReward() {
+    state.coins += 100;
+    state.gems += 2;
+    document.getElementById('freeGiftDot').style.display = 'none';
+    saveGame();
+    updateUI();
+  }
+
+  function triggerLuckyRing(ring) {
+    if (ring === 1) state.coins += 150;
+    else state.gems += 5;
+    saveGame();
+    updateUI();
+    closeModal('luckyShotModal');
+  }
+
+  function spinWheelReward() {
+    state.coins += 120;
+    saveGame();
+    updateUI();
+    closeModal('spinModal');
+  }
+
+  function openChest(idx) {
+    state.coins += 75;
+    document.getElementById(`chestTag${idx}`).textContent = 'Opened';
+    document.getElementById(`chestTime${idx}`).textContent = '+75 🪙';
+    saveGame();
+    updateUI();
+  }
+
+  function addFreeShopReward(type, amt) {
+    if (type === 'coins') state.coins += amt;
+    else state.gems += amt;
+    saveGame();
+    updateUI();
+  }
+
+  function exchangeCoinsForGems() {
+    if (state.coins >= 500) {
+      state.coins -= 500;
+      state.gems += 50;
+      saveGame();
+      updateUI();
+    }
+  }
+
+  function exchangeGemsForCoins() {
+    if (state.gems >= 5) {
+      state.gems -= 5;
+      state.coins += 500;
+      saveGame();
+      updateUI();
+    }
+  }
+
+  function toggleSound() {
+    state.soundOn = !state.soundOn;
+    saveGame();
+    updateUI();
+  }
+
+  function resetAllData() {
+    localStorage.removeItem(SAVE_KEY);
+    location.reload();
+  }
+
+  function init() {
+    loadSave();
+    initFirebase();
+    document.getElementById('hudAvatar').innerHTML = getTokenSVG('dudu');
+    document.getElementById('profileBigAvatar').innerHTML = getTokenSVG('dudu');
+
+    const grid = document.getElementById('boardGrid');
+    const wl = document.getElementById('winLine');
+    grid.innerHTML = '';
+    grid.appendChild(wl);
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('div');
+      c.className = 'cell';
+      c.onclick = () => handleCellTap(i);
+      grid.appendChild(c);
+    }
+
+    updateUI();
+    renderBoard();
+  }
+
   window.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
