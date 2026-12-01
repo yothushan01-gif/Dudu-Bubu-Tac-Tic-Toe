@@ -136,6 +136,7 @@
     .room-status-pill.visible { display: inline-flex; }
     .room-status-pill.connected { border-color: #68d391; color: #c6f6d5; background: rgba(20, 65, 42, 0.95); }
     .exit-room-chip { background: #e53e3e; color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .wa-invite-chip { background: linear-gradient(180deg, #25d366, #128c7e); color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
 
     .arena-row { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(62px, 1fr) auto minmax(62px, 1fr); align-items: center; justify-items: center; gap: 4px; z-index: 10; }
     .fighter-column { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -160,14 +161,18 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(10,20,38,0.78); z-index: 90; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 410px; background: linear-gradient(180deg, #fffaf0, #feebc8); border: 4px solid var(--gold); border-radius: 22px; padding: 15px; color: #3d210a; text-align: center; max-height: 90vh; overflow-y: auto; }
+    .modal-card { width: 100%; max-width: 425px; background: linear-gradient(180deg, #fffaf0, #feebc8); border: 4px solid var(--gold); border-radius: 22px; padding: 15px; color: #3d210a; text-align: center; max-height: 90vh; overflow-y: auto; }
     .modal-title { font-size: 19px; font-weight: 900; color: #7b341e; margin-bottom: 10px; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.88); border: 2px solid #fbd38d; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; font-weight: 800; font-size: 13px; gap: 8px; }
     .room-box { background: #fff; border: 2px solid #fbd38d; border-radius: 12px; padding: 10px; margin-bottom: 8px; text-align: left; }
-    .room-box input { width: 100%; padding: 8px 10px; border-radius: 9px; border: 2px solid #cbd5e0; font-size: 13px; font-weight: 800; margin-top: 5px; text-transform: uppercase; }
+    .room-box input, .room-box select { width: 100%; padding: 8px 10px; border-radius: 9px; border: 2px solid #cbd5e0; font-size: 13px; font-weight: 800; margin-top: 5px; background: #fff; color: #2d3748; }
+    .bet-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .mini-chip { padding: 5px 9px; border-radius: 9px; border: 2px solid #cbd5e0; background: #edf2f7; font-weight: 800; font-size: 12px; cursor: pointer; }
     .mini-chip.active { background: linear-gradient(180deg, #68d391, #2f855a); border-color: #22543d; color: #fff; }
     .mini-chip.wa { background: linear-gradient(180deg, #25d366, #128c7e); border-color: #075e54; color: #fff; }
+    .mini-chip.fb { background: linear-gradient(180deg, #4b9bff, #1877f2); border-color: #0e4799; color: #fff; }
+    .friend-list-box { max-height: 150px; overflow-y: auto; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .friend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #f7fafc; font-size: 12px; font-weight: 800; }
     .modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
     .action-btn { padding: 9px 14px; border-radius: 13px; border: 2.5px solid #fff; font-weight: 900; font-size: 12.5px; color: #fff; cursor: pointer; }
     .action-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
@@ -199,7 +204,7 @@
       </div>
     </div>
     <div class="hud-group">
-      <div class="currency-pill" onclick="openModal('shopModal')"><span>🪙</span><span id="coinCount">150</span><span class="plus-mini">+</span></div>
+      <div class="currency-pill" onclick="openModal('shopModal')"><span>🪙</span><span id="coinCount">200</span><span class="plus-mini">+</span></div>
       <div class="currency-pill" onclick="openModal('shopModal')"><span>💎</span><span id="gemCount">10</span><span class="plus-mini">+</span></div>
       <button class="circle-btn amber" onclick="openPlayDetails()" title="Player Info">👤</button>
       <button class="circle-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
@@ -220,32 +225,37 @@
         <div class="title-plaque">
           <div class="crown-top">👑</div>
           <div class="title-main"><span class="t-dudu">Dudu</span> <span class="t-amp">&amp;</span> <span class="t-bubu">Bubu</span> <span class="t-battle">Battle</span></div>
-          <div class="title-sub" id="loggedAccountTag">⭐ Facebook Connect • Room Play • 10s Blitz • Offline ⭐</div>
+          <div class="title-sub" id="loggedAccountTag">⭐ FB Friends Battle • Coin Bet • WhatsApp • Room Play ⭐</div>
         </div>
         <div class="menu-buttons">
-          <button class="glossy-btn fb" onclick="connectRealFacebook()">
-            <div class="btn-left"><span class="btn-icon">📘</span><div class="btn-labels"><div class="b-title" id="fbBtnTitle">Connect Facebook</div><div class="b-sub" id="fbBtnSub">Real Facebook Login / Connect</div></div></div>
-            <span class="entry-fee-tag" id="fbBtnBadge">FB</span>
+          <button class="glossy-btn fb" onclick="openFacebookFriendsModal()">
+            <div class="btn-left"><span class="btn-icon">📘</span><div class="btn-labels"><div class="b-title" id="fbBtnTitle">Facebook Friends Battle</div><div class="b-sub" id="fbBtnSub">Connect Real FB &amp; Challenge FB Friend</div></div></div>
+            <span class="entry-fee-tag" id="fbBtnBadge">FB LIVE</span>
           </button>
 
-          <button class="glossy-btn orange" onclick="openRoomModal()">
-            <div class="btn-left"><span class="btn-icon">🔑</span><div class="btn-labels"><div class="b-title">Room Code Play</div><div class="b-sub">Host = Dudu • Friend = Bubu • Clean Back</div></div></div>
-            <span class="entry-fee-tag">FREE</span>
+          <button class="glossy-btn whatsapp" onclick="openRoomModal(true)">
+            <div class="btn-left"><span class="btn-icon">💬</span><div class="btn-labels"><div class="b-title">WhatsApp &amp; Coin Bet</div><div class="b-sub">Select Bet Coin • Send Link • Easy Back</div></div></div>
+            <span class="entry-fee-tag" id="menuBetBadge">BET 20 🪙</span>
           </button>
 
-          <button class="glossy-btn rush" onclick="tryStartMatch('rush10', 0, 50)">
-            <div class="btn-left"><span class="btn-icon">⏱️</span><div class="btn-labels"><div class="b-title">10s Move Blitz</div><div class="b-sub">Move in 10s per turn or Opponent Wins! • +50 🪙</div></div></div>
-            <span class="entry-fee-tag">⏱️ 10s/turn • FREE</span>
+          <button class="glossy-btn orange" onclick="openRoomModal(false)">
+            <div class="btn-left"><span class="btn-icon">🔑</span><div class="btn-labels"><div class="b-title">Room Code &amp; Bet</div><div class="b-sub">Host = Dudu • Friend = Bubu • Custom Bet</div></div></div>
+            <span class="entry-fee-tag">ROOM</span>
           </button>
 
-          <button class="glossy-btn green" onclick="tryStartMatch('offline', 0, 10)">
-            <div class="btn-left"><span class="btn-icon">🎮</span><div class="btn-labels"><div class="b-title">Play Offline</div><div class="b-sub">2 Players (Same Phone)</div></div></div>
-            <span class="entry-fee-tag">FREE</span>
+          <button class="glossy-btn rush" onclick="openBetSetupForMode('rush10')">
+            <div class="btn-left"><span class="btn-icon">⏱️</span><div class="btn-labels"><div class="b-title">10s Move Blitz</div><div class="b-sub">Pick Bet Coin • Move in 10s/turn!</div></div></div>
+            <span class="entry-fee-tag">⏱️ 10s/turn</span>
           </button>
 
-          <button class="glossy-btn blue" onclick="tryStartMatch('ai', 0, 40)">
-            <div class="btn-left"><span class="btn-icon">🤖</span><div class="btn-labels"><div class="b-title">Play vs Computer</div><div class="b-sub">Challenge Smart AI • Win +40 🪙</div></div></div>
-            <span class="entry-fee-tag">FREE</span>
+          <button class="glossy-btn green" onclick="openBetSetupForMode('offline')">
+            <div class="btn-left"><span class="btn-icon">🎮</span><div class="btn-labels"><div class="b-title">Play Offline</div><div class="b-sub">2 Players (Same Phone) • Pick Bet Coin</div></div></div>
+            <span class="entry-fee-tag">2P</span>
+          </button>
+
+          <button class="glossy-btn blue" onclick="openBetSetupForMode('ai')">
+            <div class="btn-left"><span class="btn-icon">🤖</span><div class="btn-labels"><div class="b-title">Play vs Computer</div><div class="b-sub">Smart AI • Pick Bet Coin &amp; Win 2x!</div></div></div>
+            <span class="entry-fee-tag">AI</span>
           </button>
         </div>
       </div>
@@ -282,6 +292,7 @@
     </div>
     <div class="room-status-pill" id="roomStatusPill">
       <span id="roomStatusText">Room Sync: Waiting...</span>
+      <button class="wa-invite-chip" onclick="sendRoomInviteViaWhatsApp()">💬 WhatsApp</button>
       <button class="exit-room-chip" onclick="handleSmartBack()">⬅ Back</button>
     </div>
     <div class="arena-row">
@@ -299,20 +310,90 @@
     </div>
   </div>
 
+  <!-- Real Facebook Account + FB Friends Match Modal -->
+  <div class="modal-backdrop" id="fbModal">
+    <div class="modal-card">
+      <div class="modal-title">📘 Facebook Friends Battle</div>
+      <div class="room-box">
+        <div style="font-size:12px;font-weight:900;">Step 1: Your Facebook Profile &amp; Real FB Login</div>
+        <input id="fbNameInput" type="text" maxlength="20" placeholder="Your Facebook Name (e.g. Yothushan)" style="text-transform:none;" />
+        <input id="fbProfileUrlInput" type="text" maxlength="120" placeholder="Your FB Profile URL or ID (optional)" style="text-transform:none;margin-top:6px;" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button class="mini-chip fb" onclick="saveFacebookConnection(false)">✅ Save FB Account</button>
+          <button class="mini-chip active" onclick="openRealFacebookLoginPage()">🌐 Open Real Facebook</button>
+        </div>
+        <div id="fbModalStatusText" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:6px;">
+          Status: Not Connected
+        </div>
+      </div>
+
+      <div class="room-box">
+        <div style="font-size:12px;font-weight:900;">Step 2: Play with a Facebook Friend</div>
+        <div class="friend-list-box" id="fbFriendsList"></div>
+        <div style="margin-top:8px;font-size:11.5px;font-weight:800;">Or Invite / Join by FB Friend Name or Room:</div>
+        <input id="fbFriendSearchInput" type="text" maxlength="30" placeholder="Type FB Friend Name or Room Code" style="text-transform:none;margin-top:4px;" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button class="mini-chip fb" onclick="challengeTypedFbFriend(true)">⚔️ Host Match with Friend</button>
+          <button class="mini-chip active" onclick="challengeTypedFbFriend(false)">🔗 Join Friend Room</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bet Coin Selector Modal for Offline / AI / 10s Blitz -->
+  <div class="modal-backdrop" id="betModal">
+    <div class="modal-card">
+      <div class="modal-title" id="betModalTitle">🪙 Select Bet Coins</div>
+      <div class="room-box">
+        <div style="font-size:12px;font-weight:900;">How many coins do you want to bet?</div>
+        <div class="bet-chip-row" id="betPresetChips">
+          <button class="mini-chip" onclick="selectPresetBet(0)">0 🪙 (Free)</button>
+          <button class="mini-chip active" onclick="selectPresetBet(20)">20 🪙</button>
+          <button class="mini-chip" onclick="selectPresetBet(50)">50 🪙</button>
+          <button class="mini-chip" onclick="selectPresetBet(100)">100 🪙</button>
+        </div>
+        <input id="customBetInput" type="number" min="0" max="99999" value="20" oninput="onCustomBetChange(this.value)" placeholder="Or type custom coin bet (e.g. 35)" style="text-transform:none;" />
+        <div id="betPrizePreview" style="font-size:11.5px;font-weight:800;color:#2f855a;margin-top:6px;">
+          Bet: 20 🪙 • Win Reward: +40 🪙
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="action-btn green" onclick="confirmBetAndStartMatch()">▶ Start Battle</button>
+        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Code & WhatsApp Share Modal with Bet Selection -->
   <div class="modal-backdrop" id="roomModal">
     <div class="modal-card">
-      <div class="modal-title">🔑 Room Code Battle</div>
+      <div class="modal-title">🔑 Room Code &amp; Coin Bet</div>
       <div class="room-box">
         <div style="font-size:12px;font-weight:900;">Your Room Code (Creator = 🐻 Dudu, Joiner = 🐻‍❄️ Bubu):</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
           <span style="font-size:20px;font-weight:900;letter-spacing:1.5px;color:#c05621;" id="rtRoomCodeDisplay">ROOM-7421</span>
           <button class="mini-chip active" onclick="copyRoomCodeOnly()">📋 Copy Code</button>
         </div>
-        <input id="rtJoinCodeInput" type="text" maxlength="14" placeholder="Type Friend's Room Code to Join as Bubu" oninput="updateRoomJoinModeLabel()" />
+
+        <div style="font-size:12px;font-weight:900;margin-top:10px;">Select Room Bet Coin:</div>
+        <div class="bet-chip-row">
+          <button class="mini-chip" onclick="selectRoomBet(0)">0 🪙</button>
+          <button class="mini-chip active" onclick="selectRoomBet(20)">20 🪙</button>
+          <button class="mini-chip" onclick="selectRoomBet(50)">50 🪙</button>
+          <button class="mini-chip" onclick="selectRoomBet(100)">100 🪙</button>
+        </div>
+        <input id="roomBetInput" type="number" min="0" max="99999" value="20" oninput="onRoomBetChange(this.value)" placeholder="Custom room bet coins" style="text-transform:none;margin-top:6px;" />
+
+        <input id="rtJoinCodeInput" type="text" maxlength="14" placeholder="Or type Friend's Room Code to Join as Bubu" oninput="updateRoomJoinModeLabel()" style="margin-top:8px;text-transform:uppercase;" />
         <div id="roomActionHint" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:5px;">Create Room → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)</div>
       </div>
       <div class="modal-actions">
-        <button class="action-btn green" id="roomStartBtn" onclick="startRoomCodeMatch()">▶ Enter Room (FREE)</button>
+        <button class="action-btn whatsapp" onclick="sendRoomInviteViaWhatsApp()">💬 Send via WhatsApp</button>
+        <button class="action-btn green" id="roomStartBtn" onclick="startRoomCodeMatch()">▶ Enter Room</button>
         <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
       </div>
     </div>
@@ -326,11 +407,12 @@
         <div>📘 Facebook: <span id="detailFbStatus">Not Connected</span></div>
         <div>🎮 Mode: <span id="detailMode">Menu</span></div>
         <div>⚡ Room: <span id="detailRoom">-</span></div>
+        <div>🪙 Current Bet: <span id="detailBet">20 🪙</span></div>
         <div>⭐ Level: <span id="detailLevel">Lv.1</span> • 🏆 Wins: <span id="detailWins">0</span></div>
-        <div>🪙 Coins: <span id="detailCoins">150</span> • 💎 Gems: <span id="detailGems">10</span></div>
+        <div>🪙 Coins: <span id="detailCoins">200</span> • 💎 Gems: <span id="detailGems">10</span></div>
       </div>
       <div class="modal-actions">
-        <button class="action-btn fb" onclick="closeModal('playDetailsModal');connectRealFacebook()">📘 Connect FB</button>
+        <button class="action-btn fb" onclick="closeModal('playDetailsModal');openFacebookFriendsModal()">📘 FB Friends</button>
         <button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button>
       </div>
     </div>
@@ -372,7 +454,7 @@
         <div>1️⃣ <b>3 Dudu &amp; 3 Bubu Only:</b> Each player has 3 pieces (no X or O).</div>
         <div>2️⃣ <b>Straight 1-Box Shift (↑ ↓ ← →):</b> Tap your piece to select, then tap any adjacent empty box (Up, Down, Left, or Right).</div>
         <div>3️⃣ <b>Straight Line Win (— or |):</b> Align 3 pieces horizontally or vertically to win!</div>
-        <div>4️⃣ <b>Room Roles:</b> Room Creator plays as 🐻 Dudu (P1) and Friend joining plays as 🐻‍❄️ Bubu (P2).</div>
+        <div>4️⃣ <b>FB Friend &amp; Coin Bet:</b> Connect FB, pick a friend or room code, choose your bet coin, and use <b>⬅ Back</b> anytime.</div>
       </div>
       <div class="modal-actions"><button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button></div>
     </div>
@@ -403,7 +485,7 @@
     appId: "1:230125365928:web:19a525b52d3a3974b0309d"
   };
 
-  const SAVE_KEY = 'dudu_bubu_battle_fb_back_v15';
+  const SAVE_KEY = 'dudu_bubu_battle_v4_save';
   const AD_POLICY = { matchesPerAd: 3, minCooldownMs: 180000, completedMatchesCount: 0, lastAutoAdTimestamp: 0 };
 
   const defaultSave = {
@@ -411,11 +493,13 @@
     playerName: 'Player',
     fbConnected: false,
     fbName: '',
-    coins: 150,
+    fbProfileUrl: '',
+    selectedBet: 20,
+    coins: 200,
     gems: 10,
     xp: 0,
     wins: 0,
-    totalCoinsEarned: 150,
+    totalCoinsEarned: 200,
     unlockedWorlds: ['forest'],
     selectedWorld: 'forest',
     crownUnlocked: false,
@@ -426,12 +510,13 @@
 
   const state = {
     ...defaultSave,
+    pendingBetMode: 'ai',
     mode: 'menu',
     roomCode: '',
     rtRole: 'dudu',
     opponentLabel: 'Waiting...',
     roomConnected: false,
-    entryFee: 0,
+    entryFee: 20,
     winPrize: 40,
     lastWonAmount: 0,
     doubledLastWin: false,
@@ -446,13 +531,13 @@
     rushTimeLeft: 10,
     rushInterval: null,
     aiTimer: null,
-    pollTimer: null
+    pollTimer: null,
+    onlineFbPlayers: []
   };
 
   const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
   const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
-  const bcChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dudu_bubu_battle_fb_back_v15_channel') : null;
-
+  const bcChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dudu_bubu_battle_v4_channel') : null;
   let fbDb = null;
 
   let audioCtx = null;
@@ -530,7 +615,7 @@
       if (raw) Object.assign(state, defaultSave, JSON.parse(raw));
     } catch (e) {}
     if (state.coins < 150) {
-      state.coins = 150;
+      state.coins = 200;
     }
   }
 
@@ -538,7 +623,8 @@
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         playerId: state.playerId, playerName: state.playerName,
-        fbConnected: state.fbConnected, fbName: state.fbName,
+        fbConnected: state.fbConnected, fbName: state.fbName, fbProfileUrl: state.fbProfileUrl,
+        selectedBet: state.selectedBet,
         coins: state.coins, gems: state.gems, xp: state.xp,
         wins: state.wins, totalCoinsEarned: state.totalCoinsEarned, unlockedWorlds: state.unlockedWorlds,
         selectedWorld: state.selectedWorld, crownUnlocked: state.crownUnlocked,
@@ -547,14 +633,72 @@
     } catch (e) {}
   }
 
-  function connectRealFacebook() {
+  function registerFbPresenceInFirebase() {
+    if (!fbDb || !state.fbConnected) return;
+    try {
+      fbDb.ref(`fb_players/${state.playerId}`).set({
+        playerId: state.playerId,
+        fbName: state.fbName || state.playerName,
+        fbProfileUrl: state.fbProfileUrl || '',
+        onlineAt: Date.now()
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function refreshFbFriendsList() {
+    const box = document.getElementById('fbFriendsList');
+    if (!box) return;
+    const now = Date.now();
+    const activeRemote = (state.onlineFbPlayers || []).filter(p => p && p.playerId !== state.playerId && (now - (p.onlineAt || 0) < 3600000));
+    if (activeRemote.length === 0) {
+      box.innerHTML = `<div style="font-size:11.5px;color:#4a5568;padding:4px;">No FB friends online right now. Type a friend's name or room code below to start or join!</div>`;
+      return;
+    }
+    box.innerHTML = activeRemote.map(p => {
+      const safeName = String(p.fbName || 'FB Friend').replace(/'/g, '');
+      return `<div class="friend-row">
+        <span>📘 ${safeName}</span>
+        <button class="mini-chip fb" onclick="startMatchWithFbFriend('${safeName}', true)">⚔️ Play (${state.selectedBet} 🪙)</button>
+      </div>`;
+    }).join('');
+  }
+
+  function listenOnlineFbFriends() {
+    if (!fbDb) return;
+    try {
+      fbDb.ref('fb_players').on('value', snap => {
+        const val = snap.val() || {};
+        state.onlineFbPlayers = Object.values(val);
+        refreshFbFriendsList();
+      });
+    } catch (e) {}
+  }
+
+  function openFacebookFriendsModal() {
     playGameSound('tap');
-    const enteredFbName = prompt('Enter your Facebook Name to connect:', state.fbName || (state.playerName !== 'Player' ? state.playerName : ''));
-    if (enteredFbName === null) return;
-    const cleanName = (enteredFbName.trim() || 'FB Player').slice(0, 16);
+    const nameInp = document.getElementById('fbNameInput');
+    const urlInp = document.getElementById('fbProfileUrlInput');
+    const statusEl = document.getElementById('fbModalStatusText');
+    if (nameInp) nameInp.value = state.fbName || (state.playerName !== 'Player' ? state.playerName : '');
+    if (urlInp) urlInp.value = state.fbProfileUrl || '';
+    if (statusEl) {
+      statusEl.textContent = state.fbConnected
+        ? `✅ Connected: ${state.fbName || state.playerName}`
+        : 'Not Connected Yet';
+    }
+    refreshFbFriendsList();
+    openModal('fbModal');
+  }
+
+  function saveFacebookConnection(openFbAfter) {
+    playGameSound('tap');
+    const nameVal = (document.getElementById('fbNameInput')?.value || '').trim();
+    const urlVal = (document.getElementById('fbProfileUrlInput')?.value || '').trim();
+    const cleanName = (nameVal || state.fbName || 'FB Player').slice(0, 16);
     const firstBonus = !state.fbConnected ? 50 : 0;
     state.fbConnected = true;
     state.fbName = cleanName;
+    state.fbProfileUrl = urlVal;
     state.playerName = cleanName;
     if (firstBonus > 0) {
       state.coins += firstBonus;
@@ -562,21 +706,132 @@
     }
     playGameSound('coin');
     document.getElementById('nameInput').value = state.playerName;
+    document.getElementById('fbModalStatusText').textContent = `✅ Connected: ${state.fbName}`;
+    saveGameData();
+    registerFbPresenceInFirebase();
+    updateHUD();
+    if (openFbAfter) {
+      openRealFacebookLoginPage();
+    }
+  }
+
+  function openRealFacebookLoginPage() {
+    playGameSound('tap');
+    window.open('https://m.facebook.com/', '_blank', 'noopener,noreferrer');
+  }
+
+  function makeRoomCodeFromFriend(friendText) {
+    const cleaned = String(friendText || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    if (cleaned.startsWith('ROOM') && cleaned.length >= 5) return cleaned;
+    if (cleaned.length >= 2) return `FB-${cleaned}`;
+    return 'FB-' + Math.floor(1000 + Math.random() * 9000);
+  }
+
+  function startMatchWithFbFriend(friendName, isHost) {
+    playGameSound('tap');
+    const code = makeRoomCodeFromFriend(friendName);
+    const bet = Math.max(0, Number(state.selectedBet) || 0);
+    const prize = computeRewardForBet('realtime', bet);
+    closeModal('fbModal');
+    enterRealtimeRoom(
+      code,
+      isHost ? 'dudu' : 'bubu',
+      friendName || (isHost ? 'FB Friend (Bubu)' : 'FB Friend (Dudu)'),
+      bet,
+      prize,
+      !isHost
+    );
+  }
+
+  function challengeTypedFbFriend(isHost) {
+    const typed = (document.getElementById('fbFriendSearchInput')?.value || '').trim();
+    const friendLabel = typed || 'FB Friend';
+    startMatchWithFbFriend(friendLabel, isHost);
+  }
+
+  function computeRewardForBet(mode, betAmount) {
+    const b = Math.max(0, Number(betAmount) || 0);
+    if (b > 0) return b * 2;
+    if (mode === 'offline') return 10;
+    if (mode === 'rush10') return 50;
+    if (mode === 'realtime') return 60;
+    return 40;
+  }
+
+  function openBetSetupForMode(mode) {
+    playGameSound('tap');
+    state.pendingBetMode = mode;
+    const modeNames = {
+      offline: '🎮 Offline 2P — Select Bet Coin',
+      ai: '🤖 vs Computer — Select Bet Coin',
+      rush10: '⏱️ 10s Move Blitz — Select Bet Coin'
+    };
+    document.getElementById('betModalTitle').textContent = modeNames[mode] || '🪙 Select Bet Coin';
+    const currentBet = Math.max(0, Number(state.selectedBet) || 0);
+    document.getElementById('customBetInput').value = currentBet;
+    updateBetPreviewUI(mode, currentBet);
+    openModal('betModal');
+  }
+
+  function selectPresetBet(amount) {
+    playGameSound('tap');
+    state.selectedBet = Math.max(0, Number(amount) || 0);
+    document.getElementById('customBetInput').value = state.selectedBet;
+    updateBetPreviewUI(state.pendingBetMode, state.selectedBet);
+  }
+
+  function onCustomBetChange(val) {
+    const parsed = Math.max(0, parseInt(val, 10) || 0);
+    state.selectedBet = parsed;
+    updateBetPreviewUI(state.pendingBetMode, parsed);
+  }
+
+  function updateBetPreviewUI(mode, betAmount) {
+    const b = Math.max(0, Number(betAmount) || 0);
+    const prize = computeRewardForBet(mode, b);
+    const prev = document.getElementById('betPrizePreview');
+    if (prev) {
+      prev.textContent = `Bet: ${b} 🪙 • Win Reward: +${prize} 🪙`;
+    }
+    document.querySelectorAll('#betPresetChips .mini-chip').forEach(chip => {
+      const chipVal = parseInt(chip.textContent, 10) || 0;
+      chip.classList.toggle('active', chipVal === b);
+    });
+  }
+
+  function confirmBetAndStartMatch() {
+    playGameSound('tap');
+    const inputVal = parseInt(document.getElementById('customBetInput').value, 10);
+    const bet = Math.max(0, isNaN(inputVal) ? state.selectedBet : inputVal);
+    state.selectedBet = bet;
+    saveGameData();
+    const prize = computeRewardForBet(state.pendingBetMode, bet);
+    closeModal('betModal');
+    tryStartMatch(state.pendingBetMode, bet, prize);
+  }
+
+  function selectRoomBet(amount) {
+    playGameSound('tap');
+    const b = Math.max(0, Number(amount) || 0);
+    state.selectedBet = b;
+    document.getElementById('roomBetInput').value = b;
     saveGameData();
     updateHUD();
-    launchConfetti();
+  }
 
-    if (confirm('Open real Facebook app/website now? (Use Back button in app to return cleanly)')) {
-      window.location.href = 'https://m.facebook.com/';
-    }
+  function onRoomBetChange(val) {
+    const b = Math.max(0, parseInt(val, 10) || 0);
+    state.selectedBet = b;
+    saveGameData();
+    updateHUD();
   }
 
   function extractRoomFromUrlOrHash() {
     try {
       const fullHref = window.location.href || '';
-      const qMatch = fullHref.match(/[?&]room=([A-Za-z0-9_-]{3,20})/i);
+      const qMatch = fullHref.match(/[?&]room=([A-Za-z0-9_-]{2,20})/i);
       if (qMatch && qMatch[1]) return decodeURIComponent(qMatch[1]).trim().toUpperCase();
-      const hMatch = fullHref.match(/#room=([A-Za-z0-9_-]{3,20})/i);
+      const hMatch = fullHref.match(/#room=([A-Za-z0-9_-]{2,20})/i);
       if (hMatch && hMatch[1]) return decodeURIComponent(hMatch[1]).trim().toUpperCase();
     } catch (e) {}
     return '';
@@ -594,11 +849,17 @@
   function checkAutoJoinFromUrl() {
     const roomParam = extractRoomFromUrlOrHash();
     if (roomParam) {
-      enterRealtimeRoom(roomParam, 'bubu', 'Host (Dudu)', 0, 60, true);
+      const prize = computeRewardForBet('realtime', state.selectedBet);
+      enterRealtimeRoom(roomParam, 'bubu', 'Host (Dudu)', state.selectedBet, prize, true);
     }
   }
 
   window.addEventListener('hashchange', checkAutoJoinFromUrl);
+
+  function buildCleanRoomLink(code) {
+    const baseHref = (window.location.href || '').split('?')[0].split('#')[0];
+    return `${baseHref}?room=${encodeURIComponent(code)}`;
+  }
 
   function copyRoomCodeOnly() {
     playGameSound('tap');
@@ -607,25 +868,40 @@
     alert(`Room Code Copied: ${code}\nShare this code with your friend!`);
   }
 
-  function openRoomModal() {
+  function sendRoomInviteViaWhatsApp() {
+    playGameSound('tap');
+    const code = (state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
+    const betInput = parseInt(document.getElementById('roomBetInput')?.value, 10);
+    const bet = Math.max(0, isNaN(betInput) ? state.selectedBet : betInput);
+    state.selectedBet = bet;
+    saveGameData();
+    const link = buildCleanRoomLink(code);
+    const msg = `🐻 *Dudu & Bubu Battle!*\nRoom Code: *${code}*\nBet Coin: *${bet} 🪙*\nJoin as Bubu: ${link}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  function openRoomModal(focusWhatsApp = false) {
     playGameSound('tap');
     const generated = 'ROOM-' + Math.floor(1000 + Math.random() * 9000);
     document.getElementById('rtRoomCodeDisplay').textContent = generated;
     document.getElementById('rtJoinCodeInput').value = '';
+    document.getElementById('roomBetInput').value = Math.max(0, Number(state.selectedBet) || 0);
     updateRoomJoinModeLabel();
     openModal('roomModal');
   }
 
   function updateRoomJoinModeLabel() {
     const typed = document.getElementById('rtJoinCodeInput').value.trim();
+    const betVal = Math.max(0, parseInt(document.getElementById('roomBetInput')?.value, 10) || 0);
     const hint = document.getElementById('roomActionHint');
     const btn = document.getElementById('roomStartBtn');
     if (typed) {
-      hint.textContent = `Join "${typed.toUpperCase()}" → You play as 🐻‍❄️ Bubu (P2)`;
-      btn.textContent = '▶ Join as Bubu (FREE)';
+      hint.textContent = `Join "${typed.toUpperCase()}" (${betVal} 🪙) → You play as 🐻‍❄️ Bubu (P2)`;
+      btn.textContent = `▶ Join Bubu (${betVal} 🪙)`;
     } else {
-      hint.textContent = 'Create Room → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)';
-      btn.textContent = '▶ Create Dudu Room (FREE)';
+      hint.textContent = `Create Room (${betVal} 🪙) → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)`;
+      btn.textContent = `▶ Create Dudu (${betVal} 🪙)`;
     }
   }
 
@@ -633,11 +909,15 @@
     playGameSound('tap');
     const typed = document.getElementById('rtJoinCodeInput').value.trim().toUpperCase();
     const generated = document.getElementById('rtRoomCodeDisplay').textContent.toUpperCase();
+    const betVal = Math.max(0, parseInt(document.getElementById('roomBetInput')?.value, 10) || 0);
+    state.selectedBet = betVal;
+    saveGameData();
     const code = typed || generated;
     const isJoining = Boolean(typed);
     const role = isJoining ? 'bubu' : 'dudu';
+    const prize = computeRewardForBet('realtime', betVal);
     closeModal('roomModal');
-    enterRealtimeRoom(code, role, isJoining ? 'Host (Dudu)' : 'Waiting Friend (Bubu)...', 0, 60, isJoining);
+    enterRealtimeRoom(code, role, isJoining ? 'Host (Dudu)' : 'Waiting Friend (Bubu)...', betVal, prize, isJoining);
   }
 
   function refreshFighterLabels() {
@@ -672,17 +952,17 @@
     pill.classList.add('visible');
     if (state.roomConnected) {
       pill.classList.add('connected');
-      txt.textContent = `✅ ${state.roomCode} • You: ${myCharLabel} vs ${state.opponentLabel}`;
+      txt.textContent = `✅ ${state.roomCode} (${state.entryFee}🪙) • ${myCharLabel} vs ${state.opponentLabel}`;
     } else {
       pill.classList.remove('connected');
-      txt.textContent = `⏳ ${state.roomCode} • You: ${myCharLabel} • Waiting...`;
+      txt.textContent = `⏳ ${state.roomCode} (${state.entryFee}🪙) • ${myCharLabel} • Waiting...`;
     }
   }
 
   function enterRealtimeRoom(code, preferredRole, opponentName, entryFee, winPrize, isJoining) {
-    const fee = Number(entryFee) || 0;
+    const fee = Math.max(0, Number(entryFee) || 0);
     if (fee > 0 && state.coins < fee) {
-      state.coins = Math.max(state.coins, 150);
+      state.coins = Math.max(state.coins, fee + 100);
     }
     state.coins = Math.max(0, state.coins - fee);
     state.entryFee = fee;
@@ -712,6 +992,7 @@
       const presencePayload = {
         playerId: state.playerId,
         playerName: state.playerName,
+        fbName: state.fbName || state.playerName,
         role: assignedRole,
         joinedAt: Date.now()
       };
@@ -999,6 +1280,8 @@
   function init() {
     loadSaveData();
     initFirebaseBackend();
+    registerFbPresenceInFirebase();
+    listenOnlineFbFriends();
     document.getElementById('nameInput').value = state.playerName;
     document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊 ON' : '🔇 OFF';
     document.getElementById('soundToggleBtn').classList.toggle('active', state.soundOn);
@@ -1024,25 +1307,28 @@
     document.getElementById('topPlayerName').textContent = state.playerName;
     document.getElementById('topPlayerLevel').textContent = `⭐ Lv.${Math.floor(state.xp/100)+1}`;
 
+    const menuBetBadge = document.getElementById('menuBetBadge');
+    if (menuBetBadge) menuBetBadge.textContent = `BET ${state.selectedBet} 🪙`;
+
     const fbTitle = document.getElementById('fbBtnTitle');
     const fbSub = document.getElementById('fbBtnSub');
     const fbBadge = document.getElementById('fbBtnBadge');
     if (fbTitle && fbSub && fbBadge) {
       if (state.fbConnected) {
         fbTitle.textContent = `FB: ${state.fbName || state.playerName}`;
-        fbSub.textContent = 'Connected • Tap to Open FB / Update';
+        fbSub.textContent = 'Play with FB Friends • Open FB';
         fbBadge.textContent = '✅ FB';
       } else {
-        fbTitle.textContent = 'Connect Facebook';
-        fbSub.textContent = 'Real Facebook Login / Connect (+50 🪙)';
-        fbBadge.textContent = 'FB';
+        fbTitle.textContent = 'Facebook Friends Battle';
+        fbSub.textContent = 'Connect Real FB & Challenge FB Friend (+50 🪙)';
+        fbBadge.textContent = 'FB LIVE';
       }
     }
 
     document.getElementById('loggedAccountTag').textContent =
       state.fbConnected
-        ? `✅ FB: ${state.playerName} • Room Play • 10s Blitz • Offline`
-        : '⭐ Facebook Connect • Room Play • 10s Blitz • Offline ⭐';
+        ? `✅ FB: ${state.playerName} • Bet: ${state.selectedBet} 🪙 • FB Friends & Room Play`
+        : `⭐ Bet: ${state.selectedBet} 🪙 • FB Friends Battle • WhatsApp & Room Play ⭐`;
 
     const worldCosts = { forest: 0, mountain: 200, water: 400 };
     ['forest', 'mountain', 'water'].forEach(w => {
@@ -1060,6 +1346,7 @@
     document.getElementById('detailFbStatus').textContent = state.fbConnected ? `Connected (${state.fbName || state.playerName})` : 'Not Connected';
     document.getElementById('detailMode').textContent = state.mode === 'menu' ? 'Main Menu' : `${state.mode.toUpperCase()} vs ${state.opponentLabel}`;
     document.getElementById('detailRoom').textContent = state.roomCode || '-';
+    document.getElementById('detailBet').textContent = `${state.mode === 'menu' ? state.selectedBet : state.entryFee} 🪙`;
     document.getElementById('detailLevel').textContent = `Lv.${Math.floor(state.xp/100)+1}`;
     document.getElementById('detailWins').textContent = state.wins;
     document.getElementById('detailCoins').textContent = state.coins;
@@ -1086,8 +1373,8 @@
 
   function tryStartMatch(mode, entryFee, winPrize) {
     playGameSound('tap');
-    const fee = Number(entryFee) || 0;
-    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, 150); }
+    const fee = Math.max(0, Number(entryFee) || 0);
+    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, fee + 100); }
     state.coins = Math.max(0, state.coins - fee);
     state.entryFee = fee;
     state.winPrize = winPrize;
@@ -1111,6 +1398,7 @@
   function updatePlayerName(v) {
     state.playerName = v.trim() || 'Player';
     saveGameData();
+    registerFbPresenceInFirebase();
     if (state.mode === 'realtime') {
       refreshFighterLabels();
       updateRoomStatusPill();
@@ -1144,7 +1432,7 @@
     stopRushTimer();
     stopRealtimePolling();
     clearRoomQueryFromUrl();
-    ['winModal', 'roomModal', 'playDetailsModal', 'shopModal', 'rewardsModal', 'settingsModal', 'rulesModal'].forEach(id => {
+    ['winModal', 'fbModal', 'betModal', 'roomModal', 'playDetailsModal', 'shopModal', 'rewardsModal', 'settingsModal', 'rulesModal'].forEach(id => {
       const m = document.getElementById(id);
       if (m) m.classList.remove('open');
     });
@@ -1161,7 +1449,8 @@
   function rematch() {
     playGameSound('tap');
     closeModal('winModal');
-    const fee = Number(state.entryFee) || 0;
+    const fee = Math.max(0, Number(state.entryFee) || 0);
+    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, fee + 100); }
     state.coins = Math.max(0, state.coins - fee);
     saveGameData();
     updateHUD();
@@ -1246,7 +1535,7 @@
     if (didLocalPlayerWin) {
       playGameSound('win');
       launchConfetti();
-      const reward = state.mode === 'offline' ? 10 : state.winPrize;
+      const reward = state.winPrize;
       state.coins += reward; state.totalCoinsEarned += reward; state.xp += 35; state.wins += 1; state.lastWonAmount = reward;
       document.getElementById('winTitle').textContent = state.mode === 'rush10' ? `10s Blitz Win! 🎉` : (p === 'dudu' ? 'Dudu Wins! 🎉' : 'Bubu Wins! 🎉');
       document.getElementById('winSubtitle').textContent = `Prize Won: +${reward} 🪙`;
@@ -1254,7 +1543,7 @@
     } else {
       state.lastWonAmount = 0;
       document.getElementById('winTitle').textContent = state.mode === 'offline' ? 'Bubu Wins! 🎉' : `${state.opponentLabel} Won!`;
-      document.getElementById('winSubtitle').textContent = state.mode === 'offline' ? 'Great 2-Player Match!' : `Good Match! Try Rematch`;
+      document.getElementById('winSubtitle').textContent = `Bet: ${state.entryFee} 🪙 • Try Rematch!`;
       document.getElementById('doublePrizeBtn').style.display = 'none';
     }
     saveGameData(); updateHUD();
