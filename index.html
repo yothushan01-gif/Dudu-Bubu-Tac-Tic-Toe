@@ -9,7 +9,6 @@
   <title>Dudu Bubu Battle</title>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <style>
@@ -23,12 +22,9 @@
       --blue-2: #1872d8;
       --orange-1: #ffbe3b;
       --orange-2: #dc6d0a;
-      --purple-1: #c56bff;
-      --purple-2: #6d1fc9;
       --rush-1: #ff595e;
       --rush-2: #b5171e;
       --fb-blue: #1877f2;
-      --google-red: #ea4335;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #1b4d3e; }
@@ -44,26 +40,7 @@
     @keyframes floatCloud { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 280px)); } }
     .wooden-stage-floor { position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%); width: 92%; height: 40px; background: radial-gradient(ellipse at center, #b97538 0%, #7a4218 75%, #4a2409 100%); border-radius: 50%; border: 3px solid #542d0e; box-shadow: 0 8px 18px rgba(0,0,0,0.45); z-index: 1; pointer-events: none; }
 
-    .login-overlay { position: fixed; inset: 0; z-index: 110; background: rgba(11, 28, 52, 0.85); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .login-overlay.show { display: flex; }
-    .login-card { width: 100%; max-width: 390px; background: linear-gradient(180deg, #fffaf0, #feebc8); border: 4px solid var(--gold); border-radius: 26px; padding: 18px; text-align: center; box-shadow: 0 14px 36px rgba(0,0,0,0.55); color: #3d210a; }
-    .login-duo-preview { display: flex; justify-content: center; gap: 10px; margin-bottom: 6px; }
-    .login-duo-preview div { width: 68px; height: 80px; }
-    .login-heading { font-size: 21px; font-weight: 900; color: #7b341e; margin-bottom: 4px; }
-    .login-sub { font-size: 12px; font-weight: 700; color: #744210; margin-bottom: 12px; }
-    .oauth-btn { width: 100%; padding: 11px 14px; border-radius: 15px; border: 2.5px solid #fff; font-size: 14px; font-weight: 900; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 9px; box-shadow: 0 4px 0 rgba(0,0,0,0.28); }
-    .oauth-btn.google { background: linear-gradient(180deg, #ff6b5b, var(--google-red)); }
-    .oauth-btn.facebook { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); }
-    .oauth-btn.guest { background: linear-gradient(180deg, #718096, #4a5568); font-size: 12.5px; padding: 9px; margin-bottom: 0; }
-    .oauth-icon-badge { width: 22px; height: 22px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
-    .oauth-btn.google .oauth-icon-badge { color: var(--google-red); }
-    .oauth-btn.facebook .oauth-icon-badge { color: var(--fb-blue); }
-    .account-form-box { background: #fff; border: 2px solid #cbd5e0; border-radius: 14px; padding: 11px; margin: 8px 0; text-align: left; }
-    .account-form-box label { display: block; font-size: 11px; font-weight: 900; color: #2d3748; margin-bottom: 3px; }
-    .account-form-box input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 2px solid #cbd5e0; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
-    .auth-info-note { background: #ebf8ff; border: 1.5px solid #90cdf4; color: #2b6cb0; border-radius: 9px; padding: 6px 8px; font-size: 11px; font-weight: 800; margin-bottom: 8px; }
-
-    .top-bar { position: relative; z-index: 20; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: max(6px, env(safe-area-inset-top)) 8px 3px; gap: 4px; flex-shrink: 0; }
+    .top-bar { position: relative; z-index: 25; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: max(6px, env(safe-area-inset-top)) 8px 3px; gap: 4px; flex-shrink: 0; }
     .hud-group { display: flex; align-items: center; gap: 5px; min-width: 0; }
     .player-pill { display: flex; align-items: center; gap: 5px; background: linear-gradient(180deg, #2b6cb0, #1a365d); border: 2.5px solid var(--gold); border-radius: 14px; padding: 3px 8px 3px 4px; box-shadow: 0 3px 0 #0f2342; color: #fff; cursor: pointer; }
     .avatar-mini { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(180deg, #ffdf8e, #e59a3c); border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
@@ -71,7 +48,7 @@
     .player-meta .p-lvl { font-size: 9.5px; font-weight: 800; color: #ffe066; white-space: nowrap; }
     .currency-pill { display: flex; align-items: center; gap: 3px; background: rgba(16,36,66,0.9); border: 2px solid #63b3ed; border-radius: 999px; padding: 2px 5px 2px 6px; color: #fff; font-weight: 900; font-size: 11.5px; cursor: pointer; }
     .plus-mini { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; background: linear-gradient(180deg, #68d391, #2f855a); color: #fff; font-weight: 900; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .circle-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(180deg, #4299e1, #2b6cb0); box-shadow: 0 3px 0 #1a365d; color: #fff; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .circle-btn { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(180deg, #4299e1, #2b6cb0); box-shadow: 0 3px 0 #1a365d; color: #fff; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .circle-btn.green { background: linear-gradient(180deg, #68d391, #2f855a); box-shadow: 0 3px 0 #1c4532; }
     .circle-btn.amber { background: linear-gradient(180deg, #f6ad55, #c05621); box-shadow: 0 3px 0 #7b341e; }
 
@@ -98,9 +75,9 @@
     .glossy-btn:active { transform: translateY(2px) scale(0.98); }
     .glossy-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); box-shadow: 0 4px 0 #146317; }
     .glossy-btn.whatsapp { background: linear-gradient(180deg, var(--wa-1), var(--wa-2)); box-shadow: 0 4px 0 #075e54; }
+    .glossy-btn.fb { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); box-shadow: 0 4px 0 #0e4799; }
     .glossy-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); box-shadow: 0 4px 0 #0d458a; }
     .glossy-btn.orange { background: linear-gradient(180deg, var(--orange-1), var(--orange-2)); box-shadow: 0 4px 0 #8c4104; }
-    .glossy-btn.purple { background: linear-gradient(180deg, var(--purple-1), var(--purple-2)); box-shadow: 0 4px 0 #420f80; }
     .glossy-btn.rush { background: linear-gradient(180deg, var(--rush-1), var(--rush-2)); box-shadow: 0 4px 0 #6e0b10; }
     .btn-left { display: flex; align-items: center; gap: 9px; }
     .btn-icon { font-size: 20px; width: 26px; text-align: center; }
@@ -119,7 +96,6 @@
     .world-thumb.mountain { background: linear-gradient(180deg, #4da6ff, #e6f4ff); }
     .world-thumb.water { background: linear-gradient(180deg, #38b2ac, #2b6cb0); }
     .world-name { background: rgba(20,12,6,0.9); color: #fff; font-size: 8.5px; font-weight: 800; text-align: center; padding: 2px 0; }
-    .exit-btn { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); border: 2.5px solid #fff; border-radius: 14px; padding: 8px 11px; color: #fff; font-weight: 900; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
 
     .char-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .char-svg-wrap { width: clamp(86px, 15vw, 175px); height: clamp(102px, 18vw, 205px); animation: realIdleBreath 3.2s ease-in-out infinite; transform-origin: bottom center; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.38)); }
@@ -159,7 +135,7 @@
     .room-status-pill { display: none; align-items: center; justify-content: center; gap: 6px; margin: 2px auto 0; padding: 3px 10px; border-radius: 999px; background: rgba(16, 36, 66, 0.92); border: 2px solid #ffd43b; color: #ffe8a3; font-weight: 800; font-size: 11px; z-index: 16; flex-wrap: wrap; }
     .room-status-pill.visible { display: inline-flex; }
     .room-status-pill.connected { border-color: #68d391; color: #c6f6d5; background: rgba(20, 65, 42, 0.95); }
-    .wa-inline-share { background: #25d366; color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .exit-room-chip { background: #e53e3e; color: #fff; border: 1.5px solid #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900; cursor: pointer; }
 
     .arena-row { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(62px, 1fr) auto minmax(62px, 1fr); align-items: center; justify-items: center; gap: 4px; z-index: 10; }
     .fighter-column { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -186,15 +162,6 @@
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 410px; background: linear-gradient(180deg, #fffaf0, #feebc8); border: 4px solid var(--gold); border-radius: 22px; padding: 15px; color: #3d210a; text-align: center; max-height: 90vh; overflow-y: auto; }
     .modal-title { font-size: 19px; font-weight: 900; color: #7b341e; margin-bottom: 10px; }
-    .tab-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .tab-btn { flex: 1; padding: 7px 6px; border-radius: 11px; border: 2px solid #fbd38d; background: #fff; font-weight: 900; font-size: 12px; color: #7b341e; cursor: pointer; }
-    .tab-btn.active { background: linear-gradient(180deg, #f6ad55, #dd6b20); color: #fff; border-color: #fff; }
-    .friend-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; font-size: 12.5px; font-weight: 800; text-align: left; }
-    .provider-pill { font-size: 10px; padding: 2px 6px; border-radius: 999px; color: #fff; font-weight: 900; margin-left: 5px; }
-    .provider-pill.Google { background: var(--google-red); }
-    .provider-pill.Facebook { background: var(--fb-blue); }
-    .provider-pill.Guest { background: #718096; }
-    .online-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #38a169; margin-right: 5px; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.88); border: 2px solid #fbd38d; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; font-weight: 800; font-size: 13px; gap: 8px; }
     .room-box { background: #fff; border: 2px solid #fbd38d; border-radius: 12px; padding: 10px; margin-bottom: 8px; text-align: left; }
     .room-box input { width: 100%; padding: 8px 10px; border-radius: 9px; border: 2px solid #cbd5e0; font-size: 13px; font-weight: 800; margin-top: 5px; text-transform: uppercase; }
@@ -205,6 +172,7 @@
     .action-btn { padding: 9px 14px; border-radius: 13px; border: 2.5px solid #fff; font-weight: 900; font-size: 12.5px; color: #fff; cursor: pointer; }
     .action-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
     .action-btn.whatsapp { background: linear-gradient(180deg, var(--wa-1), var(--wa-2)); }
+    .action-btn.fb { background: linear-gradient(180deg, #4b9bff, var(--fb-blue)); }
     .action-btn.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
     .action-btn.orange { background: linear-gradient(180deg, var(--orange-1), var(--orange-2)); }
     .action-btn.red { background: linear-gradient(180deg, #fc8181, #c53030); }
@@ -219,49 +187,9 @@
   <div class="cloud c1"></div>
   <div class="wooden-stage-floor"></div>
 
-  <div class="login-overlay" id="loginOverlay">
-    <div class="login-card">
-      <div class="login-duo-preview">
-        <div id="loginDuduSvg"></div>
-        <div id="loginBubuSvg"></div>
-      </div>
-      <div class="login-heading">Dudu &amp; Bubu Battle</div>
-      <div class="login-sub">Connect Facebook &amp; WhatsApp to play with real friends!</div>
-
-      <div id="loginButtonsStep">
-        <button class="oauth-btn facebook" onclick="startLoginFlow('Facebook')">
-          <span class="oauth-icon-badge">f</span>
-          <span>Login with Facebook</span>
-        </button>
-        <button class="oauth-btn google" onclick="startLoginFlow('Google')">
-          <span class="oauth-icon-badge">G</span>
-          <span>Login with Google</span>
-        </button>
-        <button class="oauth-btn guest" onclick="continueAsGuest()">
-          <span>👤 Play as Guest</span>
-        </button>
-      </div>
-
-      <div id="providerFormStep" style="display:none;">
-        <div class="account-form-box">
-          <div style="font-size:14px;font-weight:900;margin-bottom:4px;" id="providerFormTitle">Account Sign-In</div>
-          <div class="auth-info-note" id="authInfoNote">Enter your Facebook/Google name &amp; email to save your profile and play with friends.</div>
-          <label id="providerEmailLabel">Email or Phone:</label>
-          <input id="providerEmailInput" type="text" placeholder="Enter your email or phone" />
-          <label>Your Name (Visible to Friends):</label>
-          <input id="providerNameInput" type="text" maxlength="16" placeholder="Enter your name" />
-        </div>
-        <div class="modal-actions" style="margin-top:8px;">
-          <button class="action-btn green" onclick="completeAccountLogin()">✅ Continue (+50 🪙)</button>
-          <button class="action-btn red" onclick="backToLoginButtons()">⬅ Back</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="top-bar">
     <div class="hud-group">
-      <button id="backBtn" class="circle-btn green" style="display:none;" onclick="goBack()">⬅</button>
+      <button id="backBtn" class="circle-btn green" style="display:none;" onclick="handleSmartBack()">⬅</button>
       <div class="player-pill" onclick="openPlayDetails()">
         <div class="avatar-mini" id="topAvatar"></div>
         <div class="player-meta">
@@ -273,7 +201,7 @@
     <div class="hud-group">
       <div class="currency-pill" onclick="openModal('shopModal')"><span>🪙</span><span id="coinCount">150</span><span class="plus-mini">+</span></div>
       <div class="currency-pill" onclick="openModal('shopModal')"><span>💎</span><span id="gemCount">10</span><span class="plus-mini">+</span></div>
-      <button class="circle-btn amber" onclick="openPlayDetails()" title="Account & Info">👤</button>
+      <button class="circle-btn amber" onclick="openPlayDetails()" title="Player Info">👤</button>
       <button class="circle-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
     </div>
   </div>
@@ -292,32 +220,32 @@
         <div class="title-plaque">
           <div class="crown-top">👑</div>
           <div class="title-main"><span class="t-dudu">Dudu</span> <span class="t-amp">&amp;</span> <span class="t-bubu">Bubu</span> <span class="t-battle">Battle</span></div>
-          <div class="title-sub" id="loggedAccountTag">⭐ WhatsApp Invite • FB Friends • Room Sync • 10s Blitz ⭐</div>
+          <div class="title-sub" id="loggedAccountTag">⭐ Facebook Connect • Room Play • 10s Blitz • Offline ⭐</div>
         </div>
         <div class="menu-buttons">
-          <button class="glossy-btn whatsapp" onclick="openSocialAndRoomModal('room')">
-            <div class="btn-left"><span class="btn-icon">📲</span><div class="btn-labels"><div class="b-title">WhatsApp &amp; Room Invite</div><div class="b-sub">Host = Dudu • Friend = Bubu • Live Room</div></div></div>
-            <span class="entry-fee-tag">🪙 30</span>
+          <button class="glossy-btn fb" onclick="connectRealFacebook()">
+            <div class="btn-left"><span class="btn-icon">📘</span><div class="btn-labels"><div class="b-title" id="fbBtnTitle">Connect Facebook</div><div class="b-sub" id="fbBtnSub">Real Facebook Login / Connect</div></div></div>
+            <span class="entry-fee-tag" id="fbBtnBadge">FB</span>
           </button>
 
-          <button class="glossy-btn orange" onclick="openSocialAndRoomModal('friends')">
-            <div class="btn-left"><span class="btn-icon">📘</span><div class="btn-labels"><div class="b-title">Play with FB Friends</div><div class="b-sub">FB Login + Real Friends &amp; Direct Challenge</div></div></div>
-            <span class="entry-fee-tag">🪙 30</span>
+          <button class="glossy-btn orange" onclick="openRoomModal()">
+            <div class="btn-left"><span class="btn-icon">🔑</span><div class="btn-labels"><div class="b-title">Room Code Play</div><div class="b-sub">Host = Dudu • Friend = Bubu • Clean Back</div></div></div>
+            <span class="entry-fee-tag">FREE</span>
           </button>
 
-          <button class="glossy-btn rush" onclick="tryStartMatch('rush10', 25, 50)">
+          <button class="glossy-btn rush" onclick="tryStartMatch('rush10', 0, 50)">
             <div class="btn-left"><span class="btn-icon">⏱️</span><div class="btn-labels"><div class="b-title">10s Move Blitz</div><div class="b-sub">Move in 10s per turn or Opponent Wins! • +50 🪙</div></div></div>
-            <span class="entry-fee-tag">⏱️ 10s/turn • 🪙 25</span>
+            <span class="entry-fee-tag">⏱️ 10s/turn • FREE</span>
           </button>
 
-          <button class="glossy-btn green" onclick="tryStartMatch('offline', 0, 0)">
+          <button class="glossy-btn green" onclick="tryStartMatch('offline', 0, 10)">
             <div class="btn-left"><span class="btn-icon">🎮</span><div class="btn-labels"><div class="b-title">Play Offline</div><div class="b-sub">2 Players (Same Phone)</div></div></div>
             <span class="entry-fee-tag">FREE</span>
           </button>
 
-          <button class="glossy-btn blue" onclick="tryStartMatch('ai', 20, 40)">
+          <button class="glossy-btn blue" onclick="tryStartMatch('ai', 0, 40)">
             <div class="btn-left"><span class="btn-icon">🤖</span><div class="btn-labels"><div class="b-title">Play vs Computer</div><div class="b-sub">Challenge Smart AI • Win +40 🪙</div></div></div>
-            <span class="entry-fee-tag">🪙 20</span>
+            <span class="entry-fee-tag">FREE</span>
           </button>
         </div>
       </div>
@@ -335,7 +263,6 @@
           <div class="world-card locked" id="worldCard-water" onclick="selectOrUnlockWorld('water', 400)"><div class="world-thumb water">🏝️</div><div class="world-name" id="worldLabel-water">🔒 400 🪙</div></div>
         </div>
       </div>
-      <button class="exit-btn" onclick="showLoginPopup()">📘 FB Login</button>
     </div>
   </div>
 
@@ -355,7 +282,7 @@
     </div>
     <div class="room-status-pill" id="roomStatusPill">
       <span id="roomStatusText">Room Sync: Waiting...</span>
-      <button class="wa-inline-share" id="waInGameShareBtn" onclick="shareInviteToWhatsApp()">📲 Share Link</button>
+      <button class="exit-room-chip" onclick="handleSmartBack()">⬅ Back</button>
     </div>
     <div class="arena-row">
       <div class="fighter-column"><div class="char-box left" id="gameDudu" onclick="pokeCharacter('dudu')"><div class="speech-bubble" id="gameDuduBubble">My Turn!</div><div class="char-svg-wrap" id="gameDuduSvg"></div></div><div class="piece-dock" id="duduDock"></div></div>
@@ -372,67 +299,21 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="socialRoomModal">
+  <div class="modal-backdrop" id="roomModal">
     <div class="modal-card">
-      <div class="modal-title">📲 WhatsApp &amp; Facebook Friends</div>
-
-      <div class="tab-row">
-        <button class="tab-btn active" id="tabBtn-room" onclick="switchSocialTab('room')">📲 WhatsApp &amp; Room</button>
-        <button class="tab-btn" id="tabBtn-friends" onclick="switchSocialTab('friends')">📘 FB Friends</button>
+      <div class="modal-title">🔑 Room Code Battle</div>
+      <div class="room-box">
+        <div style="font-size:12px;font-weight:900;">Your Room Code (Creator = 🐻 Dudu, Joiner = 🐻‍❄️ Bubu):</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
+          <span style="font-size:20px;font-weight:900;letter-spacing:1.5px;color:#c05621;" id="rtRoomCodeDisplay">ROOM-7421</span>
+          <button class="mini-chip active" onclick="copyRoomCodeOnly()">📋 Copy Code</button>
+        </div>
+        <input id="rtJoinCodeInput" type="text" maxlength="14" placeholder="Type Friend's Room Code to Join as Bubu" oninput="updateRoomJoinModeLabel()" />
+        <div id="roomActionHint" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:5px;">Create Room → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)</div>
       </div>
-
-      <div id="tabPanel-room">
-        <div class="room-box">
-          <div style="font-size:12px;font-weight:900;">Your Room Code (Creator = 🐻 Dudu, Joiner = 🐻‍❄️ Bubu):</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;">
-            <span style="font-size:19px;font-weight:900;letter-spacing:1.5px;color:#c05621;" id="rtRoomCodeDisplay">ROOM-7421</span>
-            <div style="display:flex;gap:5px;">
-              <button class="mini-chip wa" onclick="shareInviteToWhatsApp()">📲 WhatsApp</button>
-              <button class="mini-chip active" onclick="copyInviteLink()">🔗 Copy Link</button>
-            </div>
-          </div>
-          <input id="rtJoinCodeInput" type="text" maxlength="14" placeholder="Paste Friend's Room Code to Join as Bubu" oninput="updateRoomJoinModeLabel()" />
-          <div id="roomActionHint" style="font-size:11px;font-weight:800;color:#2b6cb0;margin-top:5px;">You create Room as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)</div>
-        </div>
-        <div class="modal-actions">
-          <button class="action-btn whatsapp" onclick="createRoomAndShareWhatsApp()">📲 Create Dudu Room &amp; Share (30 🪙)</button>
-          <button class="action-btn green" id="roomStartBtn" onclick="startRoomCodeMatch()">▶ Enter Room (30 🪙)</button>
-        </div>
-      </div>
-
-      <div id="tabPanel-friends" style="display:none;">
-        <div style="background:#e6fffa;border:2px solid #38a169;border-radius:11px;padding:7px;margin-bottom:8px;font-size:11.5px;font-weight:800;color:#22543d;" id="socialLoginStatusLine">
-          Login with Facebook to connect &amp; challenge real FB friends!
-        </div>
-
-        <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
-          <button class="mini-chip active" style="flex:1;" onclick="fetchRealFacebookFriendsNow()">🔄 Refresh FB</button>
-          <button class="mini-chip wa" style="flex:1;" onclick="shareInviteToWhatsApp()">📲 WhatsApp Invite</button>
-          <button class="mini-chip" style="flex:1;" onclick="shareInviteToFacebookFeed()">📣 Share on FB</button>
-        </div>
-
-        <div id="onlineFriendsList"></div>
-
-        <div class="modal-actions" style="margin-top:8px;">
-          <button class="action-btn blue" onclick="closeModal('socialRoomModal');showLoginPopup()">📘 FB Login</button>
-          <button class="action-btn green" onclick="startRandomOnlineRoom()">🌐 Quick Room</button>
-        </div>
-      </div>
-
-      <div class="modal-actions" style="margin-top:10px;">
-        <button class="action-btn red" onclick="closeModal('socialRoomModal')">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="incomingInviteModal">
-    <div class="modal-card">
-      <div style="font-size:40px;">⚔️</div>
-      <div class="modal-title">Friend Match Invite!</div>
-      <p style="font-size:13px;font-weight:800;margin-bottom:12px;" id="incomingInviteText">A friend invited you to battle!</p>
       <div class="modal-actions">
-        <button class="action-btn green" onclick="acceptIncomingInvite()">✅ Accept &amp; Play</button>
-        <button class="action-btn red" onclick="closeModal('incomingInviteModal')">Decline</button>
+        <button class="action-btn green" id="roomStartBtn" onclick="startRoomCodeMatch()">▶ Enter Room (FREE)</button>
+        <button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button>
       </div>
     </div>
   </div>
@@ -442,16 +323,15 @@
       <div class="modal-title">👤 Account &amp; Play Details</div>
       <div style="text-align:left;font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:6px;background:#fff;padding:10px;border-radius:14px;">
         <div>👤 Player: <span id="detailPlayerName">Player</span></div>
-        <div>🔑 Account: <span id="detailLoginProvider">Guest</span> (<span id="detailEmail">Not Linked</span>)</div>
+        <div>📘 Facebook: <span id="detailFbStatus">Not Connected</span></div>
         <div>🎮 Mode: <span id="detailMode">Menu</span></div>
         <div>⚡ Room: <span id="detailRoom">-</span></div>
         <div>⭐ Level: <span id="detailLevel">Lv.1</span> • 🏆 Wins: <span id="detailWins">0</span></div>
         <div>🪙 Coins: <span id="detailCoins">150</span> • 💎 Gems: <span id="detailGems">10</span></div>
       </div>
       <div class="modal-actions">
-        <button class="action-btn whatsapp" onclick="shareInviteToWhatsApp()">📲 Invite on WhatsApp</button>
-        <button class="action-btn blue" onclick="closeModal('playDetailsModal');showLoginPopup()">📘 FB Login</button>
-        <button class="action-btn green" onclick="closeModal('playDetailsModal')">Close</button>
+        <button class="action-btn fb" onclick="closeModal('playDetailsModal');connectRealFacebook()">📘 Connect FB</button>
+        <button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button>
       </div>
     </div>
   </div>
@@ -462,7 +342,7 @@
       <div class="setting-row"><div style="text-align:left;"><b>🎬 Optional Reward Ad</b><div style="font-size:11px;color:#744210;">Tap only when you want coins</div></div><button class="action-btn green" onclick="watchRewardedAdForCoins()">+100 🪙</button></div>
       <div class="setting-row"><div style="text-align:left;"><b>💎 Gem Exchange</b><div style="font-size:11px;color:#744210;">5 Gems → 250 Coins</div></div><button class="action-btn blue" onclick="exchangeGemsForCoins()">5 💎 → 250 🪙</button></div>
       <div class="setting-row"><div style="text-align:left;"><b>👑 Golden Crown Skin</b><div style="font-size:11px;color:#744210;">Royal Dudu &amp; Bubu Crown</div></div><button class="action-btn orange" id="crownSkinBtn" onclick="buyOrEquipCrownSkin()">300 🪙</button></div>
-      <div class="modal-actions"><button class="action-btn red" onclick="closeModal('shopModal')">Close</button></div>
+      <div class="modal-actions"><button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button></div>
     </div>
   </div>
 
@@ -470,7 +350,7 @@
     <div class="modal-card">
       <div class="modal-title">🎁 Daily Treasure</div>
       <div style="font-size:34px;margin-bottom:10px;">🪙 +75 &nbsp;&nbsp; 💎 +3</div>
-      <div class="modal-actions"><button class="action-btn green" id="claimDailyBtn" onclick="claimDailyReward()">Claim!</button><button class="action-btn red" onclick="closeModal('rewardsModal')">Close</button></div>
+      <div class="modal-actions"><button class="action-btn green" id="claimDailyBtn" onclick="claimDailyReward()">Claim!</button><button class="action-btn red" onclick="handleSmartBack()">⬅ Back</button></div>
     </div>
   </div>
 
@@ -481,7 +361,7 @@
       <div class="setting-row"><span>Sound</span><button id="soundToggleBtn" class="mini-chip active" onclick="toggleSound()">🔊 ON</button></div>
       <div class="setting-row"><span>Vibration</span><button id="vibToggleBtn" class="mini-chip active" onclick="toggleVibration()">📳 ON</button></div>
       <div class="setting-row"><span>AI Level</span><div><button class="mini-chip" id="diff-easy" onclick="setDifficulty('easy')">Easy</button> <button class="mini-chip active" id="diff-medium" onclick="setDifficulty('medium')">Med</button> <button class="mini-chip" id="diff-hard" onclick="setDifficulty('hard')">Hard</button></div></div>
-      <div class="modal-actions"><button class="action-btn blue" onclick="closeModal('settingsModal');showLoginPopup()">📘 FB Login / Switch</button><button class="action-btn green" onclick="closeModal('settingsModal')">Done</button></div>
+      <div class="modal-actions"><button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button></div>
     </div>
   </div>
 
@@ -490,11 +370,11 @@
       <div class="modal-title">📖 How to Play</div>
       <div style="text-align:left;font-size:13px;line-height:1.5;font-weight:700;display:flex;flex-direction:column;gap:8px;">
         <div>1️⃣ <b>3 Dudu &amp; 3 Bubu Only:</b> Each player has 3 pieces (no X or O).</div>
-        <div>2️⃣ <b>Straight 1-Box Shift (↑ ↓ ← →):</b> Slide 1 box Up, Down, Left, or Right into an empty square.</div>
+        <div>2️⃣ <b>Straight 1-Box Shift (↑ ↓ ← →):</b> Tap your piece to select, then tap any adjacent empty box (Up, Down, Left, or Right).</div>
         <div>3️⃣ <b>Straight Line Win (— or |):</b> Align 3 pieces horizontally or vertically to win!</div>
         <div>4️⃣ <b>Room Roles:</b> Room Creator plays as 🐻 Dudu (P1) and Friend joining plays as 🐻‍❄️ Bubu (P2).</div>
       </div>
-      <div class="modal-actions"><button class="action-btn green" onclick="closeModal('rulesModal')">Got It! 👍</button></div>
+      <div class="modal-actions"><button class="action-btn green" onclick="handleSmartBack()">⬅ Back</button></div>
     </div>
   </div>
 
@@ -506,7 +386,7 @@
       <div class="modal-actions">
         <button class="action-btn orange" id="doublePrizeBtn" onclick="doubleLastWinPrize()">🎬 2x Coins</button>
         <button class="action-btn green" onclick="rematch()">🔄 Play Again</button>
-        <button class="action-btn blue" onclick="goBack()">🏠 Menu</button>
+        <button class="action-btn blue" onclick="goBack()">⬅ Back to Menu</button>
       </div>
     </div>
   </div>
@@ -523,17 +403,14 @@
     appId: "1:230125365928:web:19a525b52d3a3974b0309d"
   };
 
-  const SAVE_KEY = 'dudu_bubu_battle_wa_fb_v10';
+  const SAVE_KEY = 'dudu_bubu_battle_fb_back_v15';
   const AD_POLICY = { matchesPerAd: 3, minCooldownMs: 180000, completedMatchesCount: 0, lastAutoAdTimestamp: 0 };
 
   const defaultSave = {
     playerId: 'plr_' + Math.random().toString(36).slice(2, 10),
     playerName: 'Player',
-    loginProvider: 'Guest',
-    accountEmail: '',
-    fbAccessToken: '',
-    fbUserId: '',
-    hasSeenLoginPrompt: false,
+    fbConnected: false,
+    fbName: '',
     coins: 150,
     gems: 10,
     xp: 0,
@@ -549,13 +426,12 @@
 
   const state = {
     ...defaultSave,
-    selectedAuthProvider: 'Facebook',
     mode: 'menu',
     roomCode: '',
     rtRole: 'dudu',
     opponentLabel: 'Waiting...',
     roomConnected: false,
-    entryFee: 20,
+    entryFee: 0,
     winPrize: 40,
     lastWonAmount: 0,
     doubledLastWin: false,
@@ -570,15 +446,12 @@
     rushTimeLeft: 10,
     rushInterval: null,
     aiTimer: null,
-    pollTimer: null,
-    pendingInvite: null,
-    liveDirectoryPlayers: [],
-    realFbFriends: []
+    pollTimer: null
   };
 
   const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
   const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
-  const bcChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dudu_bubu_wa_fb_v10_channel') : null;
+  const bcChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dudu_bubu_battle_fb_back_v15_channel') : null;
 
   let fbDb = null;
 
@@ -647,19 +520,26 @@
           });
         }
         fbDb = firebase.database();
-        listenForIncomingInvites();
-        syncOnlinePlayersDirectory();
       }
     } catch (e) {}
   }
 
-  function loadSaveData() { try { const raw = localStorage.getItem(SAVE_KEY); if (raw) Object.assign(state, defaultSave, JSON.parse(raw)); } catch (e) {} }
+  function loadSaveData() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) Object.assign(state, defaultSave, JSON.parse(raw));
+    } catch (e) {}
+    if (state.coins < 150) {
+      state.coins = 150;
+    }
+  }
+
   function saveGameData() {
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
-        playerId: state.playerId, playerName: state.playerName, loginProvider: state.loginProvider,
-        accountEmail: state.accountEmail, fbAccessToken: state.fbAccessToken, fbUserId: state.fbUserId,
-        hasSeenLoginPrompt: state.hasSeenLoginPrompt, coins: state.coins, gems: state.gems, xp: state.xp,
+        playerId: state.playerId, playerName: state.playerName,
+        fbConnected: state.fbConnected, fbName: state.fbName,
+        coins: state.coins, gems: state.gems, xp: state.xp,
         wins: state.wins, totalCoinsEarned: state.totalCoinsEarned, unlockedWorlds: state.unlockedWorlds,
         selectedWorld: state.selectedWorld, crownUnlocked: state.crownUnlocked,
         crownEquipped: state.crownEquipped, noAds: state.noAds, lastDailyClaimDate: state.lastDailyClaimDate
@@ -667,57 +547,15 @@
     } catch (e) {}
   }
 
-  function checkAutoJoinFromUrl() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const roomParam = (params.get('room') || '').trim().toUpperCase();
-      if (roomParam) {
-        if (state.coins < 30) state.coins = 60;
-        enterRealtimeRoom(roomParam, 'bubu', 'Host (Dudu)', 30, 60, true);
-      }
-    } catch (e) {}
-  }
-
-  function showLoginPopup() { playGameSound('tap'); backToLoginButtons(); document.getElementById('loginOverlay').classList.add('show'); }
-  function hideLoginPopup() { document.getElementById('loginOverlay').classList.remove('show'); }
-
-  function startLoginFlow(providerName) {
+  function connectRealFacebook() {
     playGameSound('tap');
-    state.selectedAuthProvider = providerName;
-    document.getElementById('loginButtonsStep').style.display = 'none';
-    document.getElementById('providerFormStep').style.display = 'block';
-    document.getElementById('providerFormTitle').textContent = providerName === 'Google' ? '🔴 Google Account' : '📘 Facebook Account';
-    document.getElementById('authInfoNote').textContent =
-      providerName === 'Facebook'
-        ? 'Enter your Facebook Name & Email/Phone to connect your profile and play with friends.'
-        : 'Enter your Google Name & Gmail to save your profile and play with friends.';
-    document.getElementById('providerEmailLabel').textContent = providerName === 'Google' ? 'Google Gmail Address:' : 'Facebook Email or Phone:';
-    document.getElementById('providerEmailInput').value = state.accountEmail || '';
-    document.getElementById('providerNameInput').value = state.playerName !== 'Player' ? state.playerName : '';
-  }
-
-  function backToLoginButtons() {
-    document.getElementById('loginButtonsStep').style.display = 'block';
-    document.getElementById('providerFormStep').style.display = 'none';
-  }
-
-  function completeAccountLogin() {
-    const emailVal = document.getElementById('providerEmailInput').value.trim();
-    const nameVal = document.getElementById('providerNameInput').value.trim();
-    if (!nameVal && !emailVal) { alert('Please enter your Name or Email.'); return; }
-    const displayName = (nameVal || emailVal.split('@')[0] || 'Player').slice(0, 16);
-    applyLoggedInAccount(state.selectedAuthProvider, displayName, emailVal, state.playerId, '', '');
-  }
-
-  function applyLoggedInAccount(provider, displayName, email, uid, accessToken, fbUid) {
-    const firstBonus = state.loginProvider === 'Guest' ? 50 : 0;
-    state.playerId = uid || state.playerId;
-    state.loginProvider = provider;
-    state.playerName = displayName;
-    state.accountEmail = email || `${provider.toLowerCase()}@player.com`;
-    if (accessToken) state.fbAccessToken = accessToken;
-    if (fbUid) state.fbUserId = fbUid;
-    state.hasSeenLoginPrompt = true;
+    const enteredFbName = prompt('Enter your Facebook Name to connect:', state.fbName || (state.playerName !== 'Player' ? state.playerName : ''));
+    if (enteredFbName === null) return;
+    const cleanName = (enteredFbName.trim() || 'FB Player').slice(0, 16);
+    const firstBonus = !state.fbConnected ? 50 : 0;
+    state.fbConnected = true;
+    state.fbName = cleanName;
+    state.playerName = cleanName;
     if (firstBonus > 0) {
       state.coins += firstBonus;
       state.totalCoinsEarned += firstBonus;
@@ -725,170 +563,57 @@
     playGameSound('coin');
     document.getElementById('nameInput').value = state.playerName;
     saveGameData();
-    registerPlayerInOnlineDirectory();
     updateHUD();
-    hideLoginPopup();
     launchConfetti();
+
+    if (confirm('Open real Facebook app/website now? (Use Back button in app to return cleanly)')) {
+      window.location.href = 'https://m.facebook.com/';
+    }
   }
 
-  function continueAsGuest() {
-    playGameSound('tap');
-    state.hasSeenLoginPrompt = true;
-    saveGameData();
-    registerPlayerInOnlineDirectory();
-    updateHUD();
-    hideLoginPopup();
-  }
-
-  function registerPlayerInOnlineDirectory() {
-    const profile = {
-      id: state.playerId,
-      name: state.playerName,
-      provider: state.loginProvider,
-      fbUserId: state.fbUserId || '',
-      online: true,
-      lastSeen: Date.now()
-    };
+  function extractRoomFromUrlOrHash() {
     try {
-      const dir = JSON.parse(localStorage.getItem('dudububu_local_players') || '{}');
-      dir[state.playerId] = profile;
-      localStorage.setItem('dudububu_local_players', JSON.stringify(dir));
+      const fullHref = window.location.href || '';
+      const qMatch = fullHref.match(/[?&]room=([A-Za-z0-9_-]{3,20})/i);
+      if (qMatch && qMatch[1]) return decodeURIComponent(qMatch[1]).trim().toUpperCase();
+      const hMatch = fullHref.match(/#room=([A-Za-z0-9_-]{3,20})/i);
+      if (hMatch && hMatch[1]) return decodeURIComponent(hMatch[1]).trim().toUpperCase();
     } catch (e) {}
-    if (fbDb) fbDb.ref(`players_directory/${state.playerId}`).set(profile).catch(() => {});
+    return '';
   }
 
-  function syncOnlinePlayersDirectory() {
-    if (!fbDb) return;
-    fbDb.ref('players_directory').limitToLast(30).on('value', snap => {
-      const val = snap.val() || {};
-      state.liveDirectoryPlayers = Object.values(val).filter(p => p && p.id !== state.playerId);
-      renderOnlineFriendsList();
-    });
+  function clearRoomQueryFromUrl() {
+    try {
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+    } catch (e) {}
   }
 
-  function fetchRealFacebookFriendsNow() {
-    playGameSound('tap');
-    document.getElementById('socialLoginStatusLine').textContent =
-      state.loginProvider === 'Guest'
-        ? 'Login with Facebook to connect FB friends, or invite via WhatsApp!'
-        : `✅ Connected with ${state.loginProvider} as ${state.playerName} • Ready to play!`;
-    renderOnlineFriendsList();
+  function checkAutoJoinFromUrl() {
+    const roomParam = extractRoomFromUrlOrHash();
+    if (roomParam) {
+      enterRealtimeRoom(roomParam, 'bubu', 'Host (Dudu)', 0, 60, true);
+    }
   }
 
-  function getInviteUrlForCode(code) {
-    const baseUrl = window.location.href.split('?')[0];
-    return `${baseUrl}?room=${encodeURIComponent(code)}`;
-  }
+  window.addEventListener('hashchange', checkAutoJoinFromUrl);
 
-  function copyInviteLink(customCode) {
-    playGameSound('tap');
-    const code = (customCode || state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
-    const link = getInviteUrlForCode(code);
-    if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
-    alert(`Room: ${code}\nInvite Link Copied:\n${link}`);
-  }
-
-  function shareInviteToWhatsApp(customCode) {
-    playGameSound('tap');
-    const code = (customCode || state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
-    const joinLink = getInviteUrlForCode(code);
-    if (navigator.clipboard) navigator.clipboard.writeText(joinLink).catch(() => {});
-    const text = encodeURIComponent(
-      `Dudu & Bubu Battle!\n` +
-      `I am Dudu (P1), join as Bubu (P2)!\n` +
-      `Room Code: ${code}\n` +
-      `Join Link: ${joinLink}`
-    );
-    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
-  }
-
-  function shareInviteToFacebookFeed() {
+  function copyRoomCodeOnly() {
     playGameSound('tap');
     const code = (state.roomCode || document.getElementById('rtRoomCodeDisplay')?.textContent || 'ROOM-1234').trim().toUpperCase();
-    const joinLink = encodeURIComponent(getInviteUrlForCode(code));
-    const quote = encodeURIComponent(`Join my Dudu & Bubu Battle Room Code: ${code}!`);
-    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${joinLink}&quote=${quote}`;
-    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+    alert(`Room Code Copied: ${code}\nShare this code with your friend!`);
   }
 
-  function renderOnlineFriendsList() {
-    const container = document.getElementById('onlineFriendsList');
-    if (!container) return;
-    let localPlayers = [];
-    try {
-      const dir = JSON.parse(localStorage.getItem('dudububu_local_players') || '{}');
-      localPlayers = Object.values(dir).filter(p => p && p.id !== state.playerId);
-    } catch (e) {}
-
-    const combined = [...state.realFbFriends, ...state.liveDirectoryPlayers, ...localPlayers];
-    if (combined.length === 0) {
-      container.innerHTML = `
-        <div style="background:#fff;border:2px dashed #cbd5e0;border-radius:12px;padding:12px;font-size:12px;font-weight:800;color:#4a5568;">
-          No other players online right now.<br/>
-          Tap <b>📲 WhatsApp Invite</b> above to send your Room Link directly to your friend!
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = combined.map(f => `
-      <div class="friend-row">
-        <div>
-          <span class="online-dot"></span><b>${f.name}</b>
-          <span class="provider-pill ${f.provider || 'Facebook'}">${f.provider || 'Player'}</span>
-        </div>
-        <button class="mini-chip active" onclick="challengeFriendDirect('${f.id}', '${f.name.replace(/'/g, '')}')">⚔️ Challenge</button>
-      </div>
-    `).join('');
-  }
-
-  function challengeFriendDirect(friendId, friendName) {
-    playGameSound('tap');
-    const roomCode = 'FB-' + Math.floor(1000 + Math.random() * 9000);
-    if (fbDb && !friendId.startsWith('fb_')) {
-      fbDb.ref(`invites/${friendId}`).set({
-        fromId: state.playerId, fromName: state.playerName, fromProvider: state.loginProvider, roomCode: roomCode, ts: Date.now()
-      }).catch(() => {});
-    }
-    closeModal('socialRoomModal');
-    enterRealtimeRoom(roomCode, 'dudu', friendName, 30, 60, false);
-  }
-
-  function listenForIncomingInvites() {
-    if (!fbDb) return;
-    fbDb.ref(`invites/${state.playerId}`).on('value', snap => {
-      const inv = snap.val();
-      if (inv && inv.roomCode && (Date.now() - (inv.ts || 0)) < 120000) {
-        state.pendingInvite = inv;
-        document.getElementById('incomingInviteText').textContent = `${inv.fromName} (${inv.fromProvider}) invited you to Room ${inv.roomCode}!`;
-        openModal('incomingInviteModal');
-      }
-    });
-  }
-
-  function acceptIncomingInvite() {
-    if (!state.pendingInvite) return;
-    playGameSound('tap');
-    const inv = state.pendingInvite;
-    state.pendingInvite = null;
-    if (fbDb) fbDb.ref(`invites/${state.playerId}`).remove().catch(() => {});
-    closeModal('incomingInviteModal');
-    enterRealtimeRoom(inv.roomCode, 'bubu', inv.fromName, 30, 60, true);
-  }
-
-  function openSocialAndRoomModal(defaultTab) {
+  function openRoomModal() {
     playGameSound('tap');
     const generated = 'ROOM-' + Math.floor(1000 + Math.random() * 9000);
     document.getElementById('rtRoomCodeDisplay').textContent = generated;
     document.getElementById('rtJoinCodeInput').value = '';
     updateRoomJoinModeLabel();
-    document.getElementById('socialLoginStatusLine').textContent =
-      state.loginProvider === 'Guest'
-        ? 'Login with Facebook to connect FB friends, or invite via WhatsApp!'
-        : `✅ Logged in with ${state.loginProvider} as ${state.playerName}`;
-    renderOnlineFriendsList();
-    switchSocialTab(defaultTab || 'room');
-    openModal('socialRoomModal');
+    openModal('roomModal');
   }
 
   function updateRoomJoinModeLabel() {
@@ -897,27 +622,11 @@
     const btn = document.getElementById('roomStartBtn');
     if (typed) {
       hint.textContent = `Join "${typed.toUpperCase()}" → You play as 🐻‍❄️ Bubu (P2)`;
-      btn.textContent = '▶ Join as Bubu (30 🪙)';
+      btn.textContent = '▶ Join as Bubu (FREE)';
     } else {
-      hint.textContent = 'Create Room → You play as 🐻 Dudu (P1) • Friend gets 🐻‍❄️ Bubu (P2)';
-      btn.textContent = '▶ Create Dudu Room (30 🪙)';
+      hint.textContent = 'Create Room → You play as 🐻 Dudu (P1) • Friend joins as 🐻‍❄️ Bubu (P2)';
+      btn.textContent = '▶ Create Dudu Room (FREE)';
     }
-  }
-
-  function switchSocialTab(tab) {
-    playGameSound('tap');
-    document.getElementById('tabBtn-room').classList.toggle('active', tab === 'room');
-    document.getElementById('tabBtn-friends').classList.toggle('active', tab === 'friends');
-    document.getElementById('tabPanel-room').style.display = tab === 'room' ? 'block' : 'none';
-    document.getElementById('tabPanel-friends').style.display = tab === 'friends' ? 'block' : 'none';
-  }
-
-  function createRoomAndShareWhatsApp() {
-    playGameSound('tap');
-    const generated = document.getElementById('rtRoomCodeDisplay').textContent.trim().toUpperCase();
-    closeModal('socialRoomModal');
-    enterRealtimeRoom(generated, 'dudu', 'Waiting Friend (Bubu)...', 30, 60, false);
-    shareInviteToWhatsApp(generated);
   }
 
   function startRoomCodeMatch() {
@@ -927,14 +636,8 @@
     const code = typed || generated;
     const isJoining = Boolean(typed);
     const role = isJoining ? 'bubu' : 'dudu';
-    closeModal('socialRoomModal');
-    enterRealtimeRoom(code, role, isJoining ? 'Host (Dudu)' : 'Waiting Friend (Bubu)...', 30, 60, isJoining);
-  }
-
-  function startRandomOnlineRoom() {
-    playGameSound('tap');
-    closeModal('socialRoomModal');
-    enterRealtimeRoom('GLOBAL-909', 'dudu', 'Waiting Player (Bubu)...', 30, 60, false);
+    closeModal('roomModal');
+    enterRealtimeRoom(code, role, isJoining ? 'Host (Dudu)' : 'Waiting Friend (Bubu)...', 0, 60, isJoining);
   }
 
   function refreshFighterLabels() {
@@ -959,7 +662,6 @@
   function updateRoomStatusPill() {
     const pill = document.getElementById('roomStatusPill');
     const txt = document.getElementById('roomStatusText');
-    const waBtn = document.getElementById('waInGameShareBtn');
     if (!pill || !txt) return;
     if (state.mode !== 'realtime') {
       pill.classList.remove('visible');
@@ -970,23 +672,29 @@
     pill.classList.add('visible');
     if (state.roomConnected) {
       pill.classList.add('connected');
-      txt.textContent = `✅ ${state.roomCode} • You are ${myCharLabel} vs ${state.opponentLabel}`;
-      if (waBtn) waBtn.style.display = 'none';
+      txt.textContent = `✅ ${state.roomCode} • You: ${myCharLabel} vs ${state.opponentLabel}`;
     } else {
       pill.classList.remove('connected');
-      txt.textContent = `⏳ ${state.roomCode} • You are ${myCharLabel} • Waiting...`;
-      if (waBtn) waBtn.style.display = 'inline-block';
+      txt.textContent = `⏳ ${state.roomCode} • You: ${myCharLabel} • Waiting...`;
     }
   }
 
   function enterRealtimeRoom(code, preferredRole, opponentName, entryFee, winPrize, isJoining) {
-    if (state.coins < entryFee) { openModal('shopModal'); return; }
-    state.coins -= entryFee; state.entryFee = entryFee; state.winPrize = winPrize;
-    state.mode = 'realtime'; state.roomCode = code;
+    const fee = Number(entryFee) || 0;
+    if (fee > 0 && state.coins < fee) {
+      state.coins = Math.max(state.coins, 150);
+    }
+    state.coins = Math.max(0, state.coins - fee);
+    state.entryFee = fee;
+    state.winPrize = winPrize;
+    state.mode = 'realtime';
+    state.roomCode = code;
     state.rtRole = preferredRole;
     state.opponentLabel = opponentName;
     state.roomConnected = false;
-    saveGameData(); updateHUD();
+    saveGameData();
+    updateHUD();
+
     document.getElementById('menuScreen').classList.remove('active');
     document.getElementById('gameScreen').classList.add('active');
     document.getElementById('backBtn').style.display = 'flex';
@@ -1004,7 +712,6 @@
       const presencePayload = {
         playerId: state.playerId,
         playerName: state.playerName,
-        provider: state.loginProvider,
         role: assignedRole,
         joinedAt: Date.now()
       };
@@ -1030,7 +737,6 @@
         let assignedRole = preferredRole;
 
         if (isJoining) {
-          // If dudu slot is taken by another player, joiner becomes bubu
           if (players.dudu && players.dudu.playerId && players.dudu.playerId !== state.playerId) {
             assignedRole = 'bubu';
             state.opponentLabel = players.dudu.playerName || 'Host (Dudu)';
@@ -1039,7 +745,6 @@
             assignedRole = 'bubu';
           }
         } else {
-          // Host always claims dudu unless another host already holds dudu
           if (players.dudu && players.dudu.playerId && players.dudu.playerId !== state.playerId) {
             assignedRole = 'bubu';
             state.opponentLabel = players.dudu.playerName || 'Host (Dudu)';
@@ -1050,9 +755,12 @@
         }
 
         if (roomData.game && Array.isArray(roomData.game.board) && roomData.game.board.length === 9) {
-          state.board = roomData.game.board;
-          state.turn = roomData.game.turn || 'dudu';
-          state.placed = roomData.game.placed || { dudu: 0, bubu: 0 };
+          const hasAnyPiece = roomData.game.board.some(cell => cell !== null);
+          if (hasAnyPiece) {
+            state.board = roomData.game.board;
+            state.turn = roomData.game.turn || 'dudu';
+            state.placed = roomData.game.placed || { dudu: 0, bubu: 0 };
+          }
         }
 
         registerPresenceAndStart(assignedRole);
@@ -1097,6 +805,11 @@
         turn: state.turn,
         placed: state.placed
       });
+    }
+
+    if (msg.type === 'REMATCH') {
+      resetBoardState();
+      return;
     }
 
     if (Array.isArray(msg.board) && msg.board.length === 9) {
@@ -1251,7 +964,7 @@
       playGameSound('lose');
       state.lastWonAmount = 0;
       document.getElementById('winTitle').textContent = 'Over 10s! Opponent Wins!';
-      document.getElementById('winSubtitle').textContent = `Too slow on your move • Entry Fee (${state.entryFee} 🪙) Lost`;
+      document.getElementById('winSubtitle').textContent = `Too slow on your move!`;
       document.getElementById('doublePrizeBtn').style.display = 'none';
     }
     saveGameData();
@@ -1290,16 +1003,12 @@
     document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊 ON' : '🔇 OFF';
     document.getElementById('soundToggleBtn').classList.toggle('active', state.soundOn);
     document.getElementById('topAvatar').innerHTML = getTokenSVG('dudu');
-    document.getElementById('loginDuduSvg').innerHTML = getDuduCharacterSVG('happy');
-    document.getElementById('loginBubuSvg').innerHTML = getBubuCharacterSVG('happy');
     refreshCharacters(); renderWorldBackground(state.selectedWorld);
     const grid = document.getElementById('boardGrid'); const winLine = document.getElementById('winLine');
     grid.innerHTML = ''; grid.appendChild(winLine);
     for (let i=0; i<9; i++) { const c = document.createElement('div'); c.className='cell'; c.onclick=()=>handleCellTap(i); grid.appendChild(c); }
-    registerPlayerInOnlineDirectory();
     updateHUD();
     checkAutoJoinFromUrl();
-    if (state.mode === 'menu' && !state.hasSeenLoginPrompt && state.loginProvider === 'Guest') showLoginPopup();
   }
 
   function refreshCharacters() {
@@ -1314,10 +1023,26 @@
     document.getElementById('gemCount').textContent = state.gems;
     document.getElementById('topPlayerName').textContent = state.playerName;
     document.getElementById('topPlayerLevel').textContent = `⭐ Lv.${Math.floor(state.xp/100)+1}`;
+
+    const fbTitle = document.getElementById('fbBtnTitle');
+    const fbSub = document.getElementById('fbBtnSub');
+    const fbBadge = document.getElementById('fbBtnBadge');
+    if (fbTitle && fbSub && fbBadge) {
+      if (state.fbConnected) {
+        fbTitle.textContent = `FB: ${state.fbName || state.playerName}`;
+        fbSub.textContent = 'Connected • Tap to Open FB / Update';
+        fbBadge.textContent = '✅ FB';
+      } else {
+        fbTitle.textContent = 'Connect Facebook';
+        fbSub.textContent = 'Real Facebook Login / Connect (+50 🪙)';
+        fbBadge.textContent = 'FB';
+      }
+    }
+
     document.getElementById('loggedAccountTag').textContent =
-      state.loginProvider === 'Guest'
-        ? '⭐ WhatsApp Invite • FB Friends • Room Sync • 10s Blitz ⭐'
-        : `✅ ${state.loginProvider}: ${state.playerName} • WhatsApp & FB Ready`;
+      state.fbConnected
+        ? `✅ FB: ${state.playerName} • Room Play • 10s Blitz • Offline`
+        : '⭐ Facebook Connect • Room Play • 10s Blitz • Offline ⭐';
 
     const worldCosts = { forest: 0, mountain: 200, water: 400 };
     ['forest', 'mountain', 'water'].forEach(w => {
@@ -1332,8 +1057,7 @@
   function openPlayDetails() {
     playGameSound('tap');
     document.getElementById('detailPlayerName').textContent = state.playerName;
-    document.getElementById('detailLoginProvider').textContent = state.loginProvider;
-    document.getElementById('detailEmail').textContent = state.accountEmail || 'Not Linked';
+    document.getElementById('detailFbStatus').textContent = state.fbConnected ? `Connected (${state.fbName || state.playerName})` : 'Not Connected';
     document.getElementById('detailMode').textContent = state.mode === 'menu' ? 'Main Menu' : `${state.mode.toUpperCase()} vs ${state.opponentLabel}`;
     document.getElementById('detailRoom').textContent = state.roomCode || '-';
     document.getElementById('detailLevel').textContent = `Lv.${Math.floor(state.xp/100)+1}`;
@@ -1362,8 +1086,14 @@
 
   function tryStartMatch(mode, entryFee, winPrize) {
     playGameSound('tap');
-    if (state.coins < entryFee) { openModal('shopModal'); return; }
-    state.coins -= entryFee; state.entryFee = entryFee; state.winPrize = winPrize; state.mode = mode; state.roomCode = ''; state.roomConnected = false;
+    const fee = Number(entryFee) || 0;
+    if (fee > 0 && state.coins < fee) { state.coins = Math.max(state.coins, 150); }
+    state.coins = Math.max(0, state.coins - fee);
+    state.entryFee = fee;
+    state.winPrize = winPrize;
+    state.mode = mode;
+    state.roomCode = '';
+    state.roomConnected = false;
     if (mode === 'rush10') state.opponentLabel = 'Bubu (10s/Turn)';
     else if (mode === 'ai') state.opponentLabel = `AI (${state.difficulty.toUpperCase()})`;
     else state.opponentLabel = 'Bubu (P2)';
@@ -1378,11 +1108,67 @@
   function toggleSound() { state.soundOn=!state.soundOn; const btn = document.getElementById('soundToggleBtn'); btn.textContent=state.soundOn?'🔊 ON':'🔇 OFF'; btn.classList.toggle('active', state.soundOn); if (state.soundOn) { getAudioCtx(); playGameSound('tap'); } }
   function toggleVibration() { state.vibOn=!state.vibOn; document.getElementById('vibToggleBtn').textContent=state.vibOn?'📳 ON':'📴 OFF'; }
   function setDifficulty(d) { playGameSound('tap'); state.difficulty=d; ['easy','medium','hard'].forEach(x=>document.getElementById(`diff-${x}`).classList.toggle('active', x===d)); }
-  function updatePlayerName(v) { state.playerName=v.trim()||'Player'; saveGameData(); registerPlayerInOnlineDirectory(); updateHUD(); }
+  function updatePlayerName(v) {
+    state.playerName = v.trim() || 'Player';
+    saveGameData();
+    if (state.mode === 'realtime') {
+      refreshFighterLabels();
+      updateRoomStatusPill();
+      publishRealtimeSnapshot({
+        type: 'PLAYER_PROFILE',
+        board: state.board,
+        turn: state.turn,
+        placed: state.placed
+      });
+    }
+    updateHUD();
+  }
   function openModal(id) { playGameSound('tap'); updateHUD(); document.getElementById(id).classList.add('open'); }
   function closeModal(id) { playGameSound('tap'); document.getElementById(id).classList.remove('open'); }
-  function goBack() { playGameSound('tap'); clearTimeout(state.aiTimer); stopRushTimer(); stopRealtimePolling(); closeModal('winModal'); state.mode = 'menu'; state.roomCode = ''; state.roomConnected = false; updateRoomStatusPill(); document.getElementById('gameScreen').classList.remove('active'); document.getElementById('menuScreen').classList.add('active'); document.getElementById('backBtn').style.display = 'none'; maybeShowSmartInterstitialAd(); }
-  function rematch() { playGameSound('tap'); closeModal('winModal'); if (state.coins < state.entryFee) { goBack(); openModal('shopModal'); return; } state.coins -= state.entryFee; saveGameData(); updateHUD(); resetBoardState(); if (state.mode === 'realtime') publishRealtimeSnapshot({ type: 'REMATCH', board: state.board, turn: state.turn, placed: state.placed }); maybeShowSmartInterstitialAd(); }
+
+  function handleSmartBack() {
+    playGameSound('tap');
+    const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+    if (openModals.length > 0) {
+      openModals[openModals.length - 1].classList.remove('open');
+      return;
+    }
+    if (document.getElementById('gameScreen').classList.contains('active') || state.mode !== 'menu') {
+      goBack();
+    }
+  }
+
+  function goBack() {
+    playGameSound('tap');
+    clearTimeout(state.aiTimer);
+    stopRushTimer();
+    stopRealtimePolling();
+    clearRoomQueryFromUrl();
+    ['winModal', 'roomModal', 'playDetailsModal', 'shopModal', 'rewardsModal', 'settingsModal', 'rulesModal'].forEach(id => {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    });
+    state.mode = 'menu';
+    state.roomCode = '';
+    state.roomConnected = false;
+    updateRoomStatusPill();
+    document.getElementById('gameScreen').classList.remove('active');
+    document.getElementById('menuScreen').classList.add('active');
+    document.getElementById('backBtn').style.display = 'none';
+    maybeShowSmartInterstitialAd();
+  }
+
+  function rematch() {
+    playGameSound('tap');
+    closeModal('winModal');
+    const fee = Number(state.entryFee) || 0;
+    state.coins = Math.max(0, state.coins - fee);
+    saveGameData();
+    updateHUD();
+    resetBoardState();
+    if (state.mode === 'realtime') publishRealtimeSnapshot({ type: 'REMATCH', board: state.board, turn: state.turn, placed: state.placed });
+    maybeShowSmartInterstitialAd();
+  }
 
   function resetBoardState() {
     clearTimeout(state.aiTimer);
@@ -1468,7 +1254,7 @@
     } else {
       state.lastWonAmount = 0;
       document.getElementById('winTitle').textContent = state.mode === 'offline' ? 'Bubu Wins! 🎉' : `${state.opponentLabel} Won!`;
-      document.getElementById('winSubtitle').textContent = state.mode === 'offline' ? 'Great 2-Player Match!' : `Entry Fee (${state.entryFee} 🪙) Lost`;
+      document.getElementById('winSubtitle').textContent = state.mode === 'offline' ? 'Great 2-Player Match!' : `Good Match! Try Rematch`;
       document.getElementById('doublePrizeBtn').style.display = 'none';
     }
     saveGameData(); updateHUD();
