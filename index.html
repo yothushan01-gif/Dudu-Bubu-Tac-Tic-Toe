@@ -255,9 +255,28 @@
     .scene-sun { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle, #fff3b0, #ffd166); box-shadow: 0 0 18px #ffd166; }
     .floating-hearts { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 13px; animation: pulseHeart 1.8s ease-in-out infinite; }
     @keyframes pulseHeart { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.22); } }
-    .char-actor { position: relative; z-index: 5; width: 74px; height: 88px; animation: cuteDance 2.4s ease-in-out infinite; }
-    .char-actor.bubu { animation-delay: 0.45s; }
-    @keyframes cuteDance { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-5px) rotate(-3deg); } 75% { transform: translateY(-3px) rotate(3deg); } }
+    .char-actor { position: relative; z-index: 5; width: 78px; height: 92px; animation: cuteDance 2.1s ease-in-out infinite; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.35)); }
+    .char-actor.bubu { animation: bubuHop 2.1s ease-in-out infinite; animation-delay: 0.35s; }
+    @keyframes cuteDance {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(-4deg) scale(1.03); }
+      50% { transform: translateY(-2px) rotate(0deg) scale(1); }
+      75% { transform: translateY(-6px) rotate(4deg) scale(1.03); }
+    }
+    @keyframes bubuHop {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-5px) rotate(4deg) scale(1.03); }
+      50% { transform: translateY(-2px) rotate(0deg) scale(1); }
+      75% { transform: translateY(-6px) rotate(-4deg) scale(1.03); }
+    }
+    .equip-showcase-banner {
+      display: flex; align-items: center; justify-content: space-around;
+      background: linear-gradient(180deg, rgba(255,212,59,0.22), rgba(43,18,4,0.88));
+      border: 2.5px solid #ffd43b; border-radius: 16px; padding: 8px 10px;
+    }
+    .equip-preview-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .equip-preview-svg { width: 64px; height: 74px; }
+    .equip-preview-lbl { font-size: 10.5px; font-weight: 900; color: #ffd43b; }
     .scenic-center-badge { position: relative; z-index: 6; align-self: center; background: rgba(43, 18, 4, 0.84); border: 2px solid #ffd43b; border-radius: 14px; padding: 5px 10px; text-align: center; }
     .scenic-center-badge .sc-title { font-size: 13.5px; font-weight: 900; color: #ffd43b; }
     .scenic-center-badge .sc-sub { font-size: 9.5px; font-weight: 800; color: #c6f6d5; margin-top: 2px; }
@@ -344,6 +363,124 @@
     .cell.valid-target { border-color: #68d391; box-shadow: inset 0 0 14px rgba(104,211,145,0.85); }
     .token { width: 84%; height: 84%; }
     .win-line { position: absolute; height: 8px; background: #ffd43b; border-radius: 999px; box-shadow: 0 0 14px #ffd43b; transform-origin: left center; display: none; z-index: 20; }
+    .cell.win-cell {
+      border-color: #ffd43b;
+      background: linear-gradient(180deg, #9c4221, #5c2b10);
+      box-shadow: 0 0 18px rgba(255, 212, 59, 0.95), inset 0 0 10px rgba(255, 232, 163, 0.65);
+      animation: winCellBounce 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes winCellBounce {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+    .board-celeb-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      border-radius: 16px;
+      display: none;
+    }
+    .board-celeb-overlay.active {
+      display: block;
+    }
+    .board-celeb-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffd43b, #d97706);
+      color: #2b1204;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      animation: celebBadgePop 0.55s ease-out;
+    }
+    @keyframes celebBadgePop {
+      0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+      80% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+    .celeb-particle {
+      position: absolute;
+      top: -16px;
+      font-size: 15px;
+      animation: celebFall 1.35s linear forwards;
+    }
+    @keyframes celebFall {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 1; }
+      100% { transform: translateY(250px) rotate(240deg) scale(1.15); opacity: 0; }
+    }
+    .live-chat-panel {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 6px;
+      background: rgba(34, 14, 4, 0.88);
+      border: 2px solid #ffd43b;
+      border-radius: 14px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .live-chat-messages {
+      max-height: 76px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    .live-chat-msg {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .live-chat-msg .lc-sender {
+      font-weight: 900;
+      color: #ffd43b;
+      margin-right: 4px;
+    }
+    .live-chat-quick {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .lc-quick-btn {
+      background: #4a210a;
+      border: 1px solid #d99b52;
+      color: #ffe8a3;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .live-chat-form {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .live-chat-input {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #ffd43b;
+      background: #1b0b02;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      outline: none;
+    }
 
     .wheel-ring {
       width: 112px; height: 112px; margin: 10px auto; border-radius: 50%;
@@ -416,7 +553,7 @@
       border: 3.5px solid var(--gold); border-radius: 20px; padding: 15px;
       color: #fff; text-align: center; max-height: 88dvh; overflow-y: auto;
     }
-    .modal-card input[type="text"], .modal-card input[type="url"] {
+    .modal-card input[type="text"], .modal-card input[type="url"], .modal-card input[type="number"] {
       width: 100%; padding: 9px 10px; border-radius: 10px;
       border: 2px solid #ffd43b; background: #2b1305; color: #fff;
       font-size: 13px; font-weight: 800; margin-top: 7px; text-align: center;
@@ -538,26 +675,26 @@
       <span class="bm-ico">🔑</span>
     </button>
 
-    <button class="big-mode-btn green" onclick="startMatch('offline', 10, 20)">
+    <button class="big-mode-btn green" onclick="openModeBetSelector('offline', 100, 0.5)">
       <div>
         <div class="bm-title">Play Offline 1v1</div>
-        <div class="bm-sub">Bet: 20 🪙 • Win +10 🪙 / Loss -20 🪙</div>
+        <div class="bm-sub">Custom Bet 🪙 • Select Any Bet Amount</div>
       </div>
       <span class="bm-ico">🎮</span>
     </button>
 
     <div class="two-col-modes">
-      <button class="big-mode-btn orange" onclick="startMatch('rush10', 50, 30)" style="padding:8px 10px;">
+      <button class="big-mode-btn orange" onclick="openModeBetSelector('rush10', 100, 1.65)" style="padding:8px 10px;">
         <div>
           <div class="bm-title" style="font-size:14px;">10s Blitz</div>
-          <div class="bm-sub">Bet 30 🪙 • +50 🪙</div>
+          <div class="bm-sub">Custom Bet 🪙 • Fast Win</div>
         </div>
         <span class="bm-ico" style="font-size:21px;">⏱️</span>
       </button>
-      <button class="big-mode-btn red" onclick="startMatch('ai', 40, 25)" style="padding:8px 10px;">
+      <button class="big-mode-btn red" onclick="openModeBetSelector('ai', 100, 1.6)" style="padding:8px 10px;">
         <div>
           <div class="bm-title" style="font-size:14px;">vs Computer</div>
-          <div class="bm-sub">Bet 25 🪙 • +40 🪙</div>
+          <div class="bm-sub">Custom Bet 🪙 • vs AI</div>
         </div>
         <span class="bm-ico" style="font-size:21px;">🤖</span>
       </button>
@@ -613,32 +750,83 @@
     </div>
   </div>
 
-  <!-- TAB 3: EQUIPMENT -->
+  <!-- TAB 3: EQUIPMENT (CAPS, DRESSES & SCENERY) -->
   <div id="equipTab" class="tab-screen">
-    <div class="ribbon-banner">Equipment &amp; Scenery</div>
+    <div class="ribbon-banner">Caps, Dresses &amp; Scenery</div>
+    <div class="equip-showcase-banner">
+      <div class="equip-preview-unit">
+        <div class="equip-preview-svg" id="equipPreviewDudu"></div>
+        <div class="equip-preview-lbl">Dudu Outfit</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:12px;font-weight:900;color:#fff;">Live Style Preview</div>
+        <div style="font-size:9.5px;color:#9ae6b4;font-weight:800;">Tap any item to Buy / Wear</div>
+      </div>
+      <div class="equip-preview-unit">
+        <div class="equip-preview-svg" id="equipPreviewBubu"></div>
+        <div class="equip-preview-lbl">Bubu Outfit</div>
+      </div>
+    </div>
+
     <div class="equip-grid">
       <div class="equip-card">
-        <div style="font-size:32px;">👑</div>
-        <div class="eq-title">Royal Crown</div>
-        <div class="eq-sub">Buy: 300 🪙 (Deducts Coins)</div>
+        <div style="font-size:30px;">🧢</div>
+        <div class="eq-title">Sport Cap</div>
+        <div class="eq-sub">Cool Cap • 200 🪙</div>
+        <button class="buy-pill-btn" id="btn-cap" onclick="buyOrEquip('cap', 200)">Buy 200 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">👑</div>
+        <div class="eq-title">Royal Crown Cap</div>
+        <div class="eq-sub">Golden Crown • 300 🪙</div>
         <button class="buy-pill-btn" id="btn-crown" onclick="buyOrEquip('crown', 300)">Buy 300 🪙</button>
       </div>
       <div class="equip-card">
-        <div style="font-size:32px;">🌸</div>
+        <div style="font-size:30px;">🧥</div>
+        <div class="eq-title">Royal Jacket Dress</div>
+        <div class="eq-sub">Dudu Blue/Gold • 350 🪙</div>
+        <button class="buy-pill-btn" id="btn-jacket" onclick="buyOrEquip('jacket', 350)">Buy 350 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">👗</div>
+        <div class="eq-title">Princess Frock Dress</div>
+        <div class="eq-sub">Bubu Lace Dress • 350 🪙</div>
+        <button class="buy-pill-btn" id="btn-frock" onclick="buyOrEquip('frock', 350)">Buy 350 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">🌸</div>
         <div class="eq-title">Sakura Park Scene</div>
-        <div class="eq-sub">Buy: 400 🪙 (Deducts Coins)</div>
+        <div class="eq-sub">Pink Blossom • 400 🪙</div>
         <button class="buy-pill-btn" id="btn-sakura" onclick="buyOrEquip('sakura', 400)">Buy 400 🪙</button>
       </div>
       <div class="equip-card">
-        <div style="font-size:32px;">🌙</div>
+        <div style="font-size:30px;">🌙</div>
         <div class="eq-title">Starlight Night</div>
-        <div class="eq-sub">Buy: 500 🪙 (Deducts Coins)</div>
+        <div class="eq-sub">Midnight Sky • 500 🪙</div>
         <button class="buy-pill-btn" id="btn-night" onclick="buyOrEquip('night', 500)">Buy 500 🪙</button>
       </div>
       <div class="equip-card">
-        <div style="font-size:32px;">🌿</div>
+        <div style="font-size:30px;">🧥</div>
+        <div class="eq-title">Cozy Hoodie</div>
+        <div class="eq-sub">Street Hoodie • 320 🪙</div>
+        <button class="buy-pill-btn" id="btn-hoodie" onclick="buyOrEquip('hoodie', 320)">Buy 320 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">🕶️</div>
+        <div class="eq-title">Cool Glasses</div>
+        <div class="eq-sub">Stylish Shades • 220 🪙</div>
+        <button class="buy-pill-btn" id="btn-glasses" onclick="buyOrEquip('glasses', 220)">Buy 220 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">❄️</div>
+        <div class="eq-title">Winter Coat</div>
+        <div class="eq-sub">Warm Coat • 420 🪙</div>
+        <button class="buy-pill-btn" id="btn-wintercoat" onclick="buyOrEquip('wintercoat', 420)">Buy 420 🪙</button>
+      </div>
+      <div class="equip-card">
+        <div style="font-size:30px;">🌿</div>
         <div class="eq-title">Emerald Board</div>
-        <div class="eq-sub">Buy: 350 🪙 (Deducts Coins)</div>
+        <div class="eq-sub">Lush Arena Board • 350 🪙</div>
         <button class="buy-pill-btn" id="btn-emerald" onclick="buyOrEquip('emerald', 350)">Buy 350 🪙</button>
       </div>
     </div>
@@ -654,6 +842,7 @@
       <div style="text-align:center;">
         <div style="font-size:15px;font-weight:900;color:#ffd43b;" id="roomBadgeMid">VS</div>
         <div style="font-size:10px;color:#c6f6d5;font-weight:800;" id="prizeBadgeMid">Bet: 20 🪙 • Win: +10 🪙</div>
+        <div style="margin-top:3px;"><button type="button" class="s-action-btn blue" style="min-width:auto;padding:4px 9px;font-size:10.5px;" onclick="triggerMattiSwap()">🔄 Matti</button></div>
       </div>
       <div class="arena-char-box" id="p2Card">
         <div class="arena-char-svg" id="arenaBubuSvg"></div>
@@ -666,10 +855,23 @@
       <div class="wooden-board" id="arenaBoardFrame">
         <div class="grid-3x3" id="boardGrid">
           <div class="win-line" id="winLine"></div>
+          <div class="board-celeb-overlay" id="boardCelebOverlay"></div>
         </div>
       </div>
       <div id="rushClockPill" style="display:none;background:#c53030;border:2px solid #ffd43b;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;">
         ⏱️ <span id="rushSecText">10</span>s Left!
+      </div>
+      <div class="live-chat-panel" id="arenaLiveChatPanel">
+        <div class="live-chat-messages" id="liveChatMessages"></div>
+        <div class="live-chat-quick">
+          <button type="button" class="lc-quick-btn" onclick="sendQuickChat('GG! 👏')">GG! 👏</button>
+          <button type="button" class="lc-quick-btn" onclick="sendQuickChat('Nice move! 🔥')">Nice move! 🔥</button>
+          <button type="button" class="lc-quick-btn" onclick="sendQuickChat('Good luck! 🍀')">Good luck! 🍀</button>
+        </div>
+        <div class="live-chat-form">
+          <input id="liveChatInput" class="live-chat-input" type="text" maxlength="100" placeholder="Type live chat message..." onkeydown="if(event.key==='Enter')sendLiveChatMessage()" />
+          <button type="button" class="s-action-btn green" style="min-width:auto;padding:5px 10px;font-size:11px;" onclick="sendLiveChatMessage()">Send</button>
+        </div>
       </div>
     </div>
   </div>
@@ -693,10 +895,10 @@
         <button class="buy-pill-btn" onclick="exchangeCoinsForGems()">Buy 500 🪙</button>
       </div>
       <div class="shop-card">
-        <div class="x2-badge">EQUIPMENT</div>
-        <div class="sc-name">Skins &amp; Scenes</div>
-        <div class="sc-ico">🌸</div>
-        <div class="sc-amt">Buy Items</div>
+        <div class="x2-badge">OUTFITS</div>
+        <div class="sc-name">Caps &amp; Dresses</div>
+        <div class="sc-ico">🧢👗</div>
+        <div class="sc-amt">Wear &amp; Buy</div>
         <button class="buy-pill-btn" onclick="switchTab('equipTab')">Open</button>
       </div>
     </div>
@@ -894,6 +1096,33 @@
     </div>
   </div>
 
+  <!-- BET AMOUNT SELECTOR FOR OFFLINE 1V1 / 10S BLITZ / VS COMPUTER -->
+  <div class="modal-backdrop" id="modeBetModal">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;" id="modeBetTitle">🎮 Select Bet Amount</div>
+      <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;" id="modeBetSubtitle">Choose preset or enter custom bet coins</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;">
+        <button type="button" class="s-action-btn blue" id="modeBetPreset100" onclick="selectModeBetPreset(100)">100 🪙</button>
+        <button type="button" class="s-action-btn blue" id="modeBetPreset250" onclick="selectModeBetPreset(250)">250 🪙</button>
+        <button type="button" class="s-action-btn blue" id="modeBetPreset500" onclick="selectModeBetPreset(500)">500 🪙</button>
+        <button type="button" class="s-action-btn blue" id="modeBetPreset1000" onclick="selectModeBetPreset(1000)">1,000 🪙</button>
+        <button type="button" class="s-action-btn blue" id="modeBetPreset5000" onclick="selectModeBetPreset(5000)">5,000 🪙</button>
+        <button type="button" class="s-action-btn blue" id="modeBetPreset10000" onclick="selectModeBetPreset(10000)">10,000 🪙</button>
+      </div>
+
+      <input id="customModeBetInput" type="number" min="1" max="999999" step="1" placeholder="Custom Bet Coins (e.g. 35)" oninput="onCustomModeBetChange()" style="width:100%;padding:8px 10px;border-radius:10px;border:2px solid #ffd43b;background:#2b1305;color:#fff;font-size:13px;font-weight:800;margin-top:8px;text-align:center;" />
+
+      <div style="font-size:11.5px;color:#68d391;font-weight:800;margin-top:7px;" id="modeBetPreviewLbl">Bet: 20 🪙 • Win Prize: +10 🪙</div>
+      <div id="modeBetStatusMsg" style="font-size:11px;color:#ff8787;font-weight:800;margin-top:4px;min-height:14px;"></div>
+
+      <div class="modal-btns">
+        <button type="button" class="s-action-btn green" id="confirmModeBetBtn" onclick="confirmModeBetAndStart()">▶ Start Match (Bet 20 🪙)</button>
+        <button type="button" class="s-action-btn red" onclick="closeModal('modeBetModal')">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+
   <!-- INTERSTITIAL AD MODAL (TRIGGERS AUTOMATICALLY EVERY 2 GAMES) -->
   <div class="modal-backdrop" id="interstitialAdModal">
     <div class="modal-card">
@@ -975,7 +1204,7 @@
         A Facebook friend invited you to a 1v1 match!
       </p>
       <div style="font-size:11.5px;color:#68d391;font-weight:800;margin-top:3px;" id="inviteRoomCodeLbl">
-        Room: ROOM-0000
+        Room: ROOM-0000 • Bet: 50 🪙
       </div>
       <div class="modal-btns">
         <button type="button" class="s-action-btn green" onclick="acceptIncomingInvite()">✅ Accept &amp; Play</button>
@@ -986,14 +1215,33 @@
 
   <div class="modal-backdrop" id="roomModal">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔑 Room Battle (Bet: 50 🪙)</div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔑 Room Battle &amp; Bet Select</div>
       <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;">Your Room Code (Creator = 🐻 Dudu):</p>
-      <div style="font-size:22px;font-weight:900;color:#68d391;margin:6px 0;" id="myRoomCodeText">ROOM-4821</div>
+      <div style="font-size:22px;font-weight:900;color:#68d391;margin:4px 0;" id="myRoomCodeText">ROOM-4821</div>
       <button class="s-action-btn wa" onclick="copySafeInviteMessage()">📋 Copy Code &amp; Invite Text</button>
+
+      <div style="margin-top:10px;font-size:11.5px;font-weight:900;color:#ffd43b;">Select Bet Amount (🪙):</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;">
+        <button type="button" class="s-action-btn blue" id="betPreset100" onclick="selectRoomBetPreset(100)">100 🪙</button>
+        <button type="button" class="s-action-btn blue" id="betPreset250" onclick="selectRoomBetPreset(250)">250 🪙</button>
+        <button type="button" class="s-action-btn blue" id="betPreset500" onclick="selectRoomBetPreset(500)">500 🪙</button>
+        <button type="button" class="s-action-btn blue" id="betPreset1000" onclick="selectRoomBetPreset(1000)">1,000 🪙</button>
+        <button type="button" class="s-action-btn blue" id="betPreset5000" onclick="selectRoomBetPreset(5000)">5,000 🪙</button>
+        <button type="button" class="s-action-btn blue" id="betPreset10000" onclick="selectRoomBetPreset(10000)">10,000 🪙</button>
+      </div>
+      <input id="customRoomBetInput" type="number" min="1" max="999999" step="1" placeholder="Custom Bet Coins (e.g. 75)" oninput="onCustomRoomBetChange()" style="width:100%;padding:8px 10px;border-radius:10px;border:2px solid #ffd43b;background:#2b1305;color:#fff;font-size:13px;font-weight:800;margin-top:7px;text-align:center;" />
+
+      <div style="margin-top:10px;text-align:left;background:rgba(20,8,2,0.55);border:1.5px solid #d99b52;border-radius:12px;padding:8px;">
+        <div style="font-size:11px;font-weight:900;color:#ffe8a3;margin-bottom:5px;">Invite FB Friend with Selected Bet:</div>
+        <select id="roomFbFriendSelect" style="width:100%;padding:7px 8px;border-radius:8px;border:1.5px solid #ffd43b;background:#2b1305;color:#fff;font-size:12px;font-weight:800;"></select>
+        <button type="button" class="s-action-btn fb" style="width:100%;margin-top:6px;" onclick="sendRoomInviteWithSelectedBet()">📘 Invite Selected FB Friend</button>
+      </div>
+
       <input id="joinCodeInput" type="text" maxlength="14" placeholder="Or enter Friend's Room Code (Bubu)" />
+      <div id="roomModalStatusMsg" style="font-size:11px;color:#ffd43b;font-weight:800;margin-top:5px;min-height:14px;"></div>
       <div class="modal-btns">
-        <button class="s-action-btn green" onclick="enterRoomMatch()">▶ Start Room Match (Bet 50 🪙)</button>
-        <button class="s-action-btn red" onclick="closeModal('roomModal')">⬅ Back</button>
+        <button type="button" class="s-action-btn green" id="startRoomMatchBtn" onclick="enterRoomMatch()">▶ Start Room (Bet 50 🪙)</button>
+        <button type="button" class="s-action-btn red" onclick="closeModal('roomModal')">⬅ Back</button>
       </div>
     </div>
   </div>
@@ -1116,14 +1364,15 @@
     gems: 14,
     xp: 0,
     wins: 0,
-    unlocked: { crown: false, sakura: false, night: false, emerald: false },
-    equipped: { crown: false, scene: 'day', board: 'wood' },
+    unlocked: { crown: false, cap: false, jacket: false, frock: false, hoodie: false, glasses: false, wintercoat: false, sakura: false, night: false, emerald: false },
+    equipped: { crown: false, cap: false, jacket: false, frock: false, hoodie: false, glasses: false, wintercoat: false, scene: 'day', board: 'wood' },
     soundOn: true,
     activeTab: 'homeTab',
     tabHistory: ['homeTab'],
     mode: 'offline',
-    betAmount: 20,
+    betAmount: 100,
     winPrize: 10,
+    selectedRoomBet: 100,
     roomCode: '',
     rtRole: 'dudu',
     opponentName: 'Bubu',
@@ -1370,11 +1619,23 @@
   }
 
   function getDuduSVG() {
-    const crown = state.equipped.crown ? '<polygon points="66,40 78,20 90,36 102,20 114,40" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
+    const dress = state.equipped.jacket
+      ? `<path d="M46 126 L134 126 L142 188 L38 188 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4"/>
+         <line x1="90" y1="126" x2="90" y2="188" stroke="#ffd43b" stroke-width="3"/>
+         <circle cx="90" cy="146" r="3.5" fill="#ffd43b"/><circle cx="90" cy="166" r="3.5" fill="#ffd43b"/>`
+      : `<rect x="52" y="126" width="76" height="62" rx="28" fill="#e53e3e" stroke="#7f1d1d" stroke-width="4"/>`;
+    const cap = state.equipped.cap
+      ? `<path d="M42 58 Q90 22 138 58 Z" fill="#1d4ed8" stroke="#ffd43b" stroke-width="3"/>
+         <path d="M52 58 L148 63 L134 70 L50 64 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/>`
+      : '';
+    const crown = state.equipped.crown
+      ? `<polygon points="64,42 76,18 90,35 104,18 116,42" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>
+         <circle cx="90" cy="36" r="3.5" fill="#e53e3e"/>`
+      : '';
     return `<svg viewBox="0 0 180 215" width="100%" height="100%">
       <circle cx="48" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/>
       <circle cx="132" cy="52" r="20" fill="#9c5828" stroke="#5c2d0c" stroke-width="4"/>
-      <rect x="52" y="126" width="76" height="62" rx="28" fill="#e53e3e" stroke="#7f1d1d" stroke-width="4"/>
+      ${dress}
       <ellipse cx="90" cy="88" rx="54" ry="46" fill="#b86f38" stroke="#5c2d0c" stroke-width="4"/>
       <ellipse cx="90" cy="105" rx="22" ry="16" fill="#f7dec2"/>
       <ellipse cx="90" cy="99" rx="7" ry="5" fill="#3b1d08"/>
@@ -1383,16 +1644,32 @@
       <ellipse cx="55" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.75"/>
       <ellipse cx="125" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.75"/>
       <path d="M80 108 Q90 120 100 108" stroke="#3b1d08" stroke-width="3.5" fill="none"/>
+      ${state.equipped.wintercoat ? `<path d="M40 124 L140 124 L148 190 L32 190 Z" fill="#0f766e" stroke="#134e4a" stroke-width="4"/><line x1="90" y1="124" x2="90" y2="190" stroke="#f0fdfa" stroke-width="3.5"/>` : ''}
+      ${state.equipped.hoodie ? `<path d="M44 125 L136 125 L144 188 L36 188 Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/><path d="M56 125 Q90 144 124 125" fill="none" stroke="#ddd6fe" stroke-width="3.5"/>` : ''}
+      ${state.equipped.glasses ? `<g stroke="#111827" stroke-width="3" fill="rgba(17,24,39,0.72)"><rect x="52" y="80" width="30" height="17" rx="5"/><rect x="98" y="80" width="30" height="17" rx="5"/><line x1="82" y1="87" x2="98" y2="87"/></g>` : ''}
+      ${cap}
       ${crown}
     </svg>`;
   }
 
   function getBubuSVG() {
-    const crown = state.equipped.crown ? '<polygon points="66,40 78,20 90,36 102,20 114,40" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>' : '';
+    const dress = state.equipped.frock
+      ? `<path d="M58 126 L122 126 L146 188 L34 188 Z" fill="#f472b6" stroke="#be185d" stroke-width="4"/>
+         <path d="M36 184 Q56 175 74 184 Q90 175 106 184 Q124 175 144 184" fill="none" stroke="#fff0f6" stroke-width="3"/>
+         <circle cx="90" cy="134" r="5" fill="#ffd43b"/>`
+      : `<rect x="54" y="126" width="72" height="60" rx="26" fill="#ff85b8" stroke="#97266d" stroke-width="4"/>`;
+    const cap = state.equipped.cap
+      ? `<path d="M44 58 Q90 24 136 58 Z" fill="#ec4899" stroke="#fff" stroke-width="3"/>
+         <path d="M34 60 L128 64 L124 70 L36 66 Z" fill="#f472b6" stroke="#9d174d" stroke-width="2.5"/>`
+      : '';
+    const crown = state.equipped.crown
+      ? `<polygon points="64,42 76,18 90,35 104,18 116,42" fill="#ffd43b" stroke="#b7791f" stroke-width="3"/>
+         <circle cx="90" cy="36" r="3.5" fill="#ec4899"/>`
+      : '';
     return `<svg viewBox="0 0 180 215" width="100%" height="100%">
       <circle cx="48" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
       <circle cx="132" cy="52" r="20" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
-      <rect x="54" y="126" width="72" height="60" rx="26" fill="#ff85b8" stroke="#97266d" stroke-width="4"/>
+      ${dress}
       <ellipse cx="90" cy="88" rx="54" ry="46" fill="#fff" stroke="#bfa4b8" stroke-width="4"/>
       <path d="M114 48 L138 34 L134 62 Z" fill="#ff5c9c"/>
       <path d="M156 48 L132 34 L136 62 Z" fill="#ff5c9c"/>
@@ -1402,6 +1679,10 @@
       <ellipse cx="55" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
       <ellipse cx="125" cy="102" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.8"/>
       <path d="M80 108 Q90 120 100 108" stroke="#4a2538" stroke-width="3.5" fill="none"/>
+      ${state.equipped.wintercoat ? `<path d="M40 124 L140 124 L148 190 L32 190 Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="4"/><line x1="90" y1="124" x2="90" y2="190" stroke="#e0f2fe" stroke-width="3.5"/>` : ''}
+      ${state.equipped.hoodie ? `<path d="M44 125 L136 125 L144 188 L36 188 Z" fill="#db2777" stroke="#831843" stroke-width="4"/><path d="M56 125 Q90 144 124 125" fill="none" stroke="#fce7f3" stroke-width="3.5"/>` : ''}
+      ${state.equipped.glasses ? `<g stroke="#111827" stroke-width="3" fill="rgba(255,255,255,0.25)"><circle cx="67" cy="88" r="10"/><circle cx="113" cy="88" r="10"/><line x1="77" y1="88" x2="103" y2="88"/></g>` : ''}
+      ${cap}
       ${crown}
     </svg>`;
   }
@@ -1472,10 +1753,77 @@
     `).join('');
   }
 
-  function sendLiveInviteToFriend(encodedId, encodedName) {
-    const bet = 50;
+  function getCurrentRoomBetAmount() {
+    const inp = document.getElementById('customRoomBetInput');
+    const raw = inp ? parseInt(inp.value, 10) : NaN;
+    if (!isNaN(raw) && raw > 0) return raw;
+    return Math.max(1, parseInt(state.selectedRoomBet, 10) || 100);
+  }
+
+  const BET_TIERS = [100, 250, 500, 1000, 5000, 10000];
+
+  function refreshRoomBetButtons() {
+    const activeBet = getCurrentRoomBetAmount();
+    BET_TIERS.forEach(preset => {
+      const btn = document.getElementById('betPreset' + preset);
+      if (!btn) return;
+      btn.className = (activeBet === preset) ? 's-action-btn green' : 's-action-btn blue';
+    });
+    const startBtn = document.getElementById('startRoomMatchBtn');
+    if (startBtn) startBtn.textContent = `▶ Start Room (Bet ${activeBet.toLocaleString()} 🪙)`;
+  }
+
+  function selectRoomBetPreset(amount) {
+    state.selectedRoomBet = amount;
+    const inp = document.getElementById('customRoomBetInput');
+    if (inp) inp.value = String(amount);
+    const statusEl = document.getElementById('roomModalStatusMsg');
+    if (statusEl) statusEl.textContent = '';
+    refreshRoomBetButtons();
+  }
+
+  function onCustomRoomBetChange() {
+    const inp = document.getElementById('customRoomBetInput');
+    const parsed = inp ? parseInt(inp.value, 10) : NaN;
+    if (!isNaN(parsed) && parsed > 0) {
+      state.selectedRoomBet = parsed;
+    }
+    refreshRoomBetButtons();
+  }
+
+  function populateRoomFriendSelect() {
+    const sel = document.getElementById('roomFbFriendSelect');
+    if (!sel) return;
+    if (!state.fbConnected || !Array.isArray(state.realFbFriends) || state.realFbFriends.length === 0) {
+      sel.innerHTML = '<option value="">No FB friends in game yet (Use Room Code below)</option>';
+      return;
+    }
+    sel.innerHTML = state.realFbFriends.map(fr => {
+      const fid = fr.id || fr.name;
+      return `<option value="${encodeURIComponent(fid)}" data-name="${encodeURIComponent(fr.name)}">${fr.name}</option>`;
+    }).join('');
+  }
+
+  function sendRoomInviteWithSelectedBet() {
+    const sel = document.getElementById('roomFbFriendSelect');
+    const statusEl = document.getElementById('roomModalStatusMsg');
+    if (!sel || !sel.value) {
+      if (statusEl) statusEl.textContent = 'Connect FB & select a friend or use Start Room below.';
+      return;
+    }
+    const targetId = decodeURIComponent(sel.value);
+    const opt = sel.options[sel.selectedIndex];
+    const targetName = opt && opt.dataset.name ? decodeURIComponent(opt.dataset.name) : targetId;
+    const bet = getCurrentRoomBetAmount();
+    closeModal('roomModal');
+    sendLiveInviteToFriend(encodeURIComponent(targetId), encodeURIComponent(targetName), bet);
+  }
+
+  function sendLiveInviteToFriend(encodedId, encodedName, customBet) {
+    const bet = (typeof customBet === 'number' && customBet > 0) ? customBet : getCurrentRoomBetAmount();
     if (state.coins < bet) {
-      document.getElementById('fbFriendSub').textContent = `Need ${bet} 🪙 to bet on Room Invite! Watch Ad in Shop.`;
+      const fbSub = document.getElementById('fbFriendSub');
+      if (fbSub) fbSub.textContent = `Need ${bet} 🪙 to bet on Room Invite! Watch Ad in Shop.`;
       return;
     }
     changeCoins(-bet, 'room_invite_bet');
@@ -1489,7 +1837,7 @@
     state.roomCode = roomCode;
     state.rtRole = 'dudu';
     state.opponentName = targetName;
-    state.winPrize = 60;
+    state.winPrize = Math.max(10, Math.round(bet * 1.2));
 
     if (fbDb) {
       const inviteKey = `${targetId}_${Date.now()}`;
@@ -1499,6 +1847,7 @@
         fromName: state.fbConnected ? state.fbName : state.playerName,
         fromPhoto: state.fbPhotoUrl || '',
         roomCode: roomCode,
+        betAmount: bet,
         status: 'pending',
         createdAt: Date.now()
       }).catch(() => {});
@@ -1533,23 +1882,27 @@
     myInvitesRef.on('child_added', snap => {
       const inv = snap.val();
       if (!inv || inv.status !== 'pending') return;
-      state.pendingInvite = { key: snap.key, data: inv };
+      const invBet = Math.max(1, parseInt(inv.betAmount, 10) || 100);
+      state.pendingInvite = { key: snap.key, data: { ...inv, betAmount: invBet } };
       const av = document.getElementById('inviteSenderAvatar');
       av.innerHTML = inv.fromPhoto
         ? `<img src="${inv.fromPhoto}" alt="${inv.fromName}" />`
         : getTokenSVG('dudu');
       document.getElementById('inviteSenderText').textContent = `${inv.fromName} invited you to play Dudu & Bubu!`;
-      document.getElementById('inviteRoomCodeLbl').textContent = `Room: ${inv.roomCode}`;
+      document.getElementById('inviteRoomCodeLbl').textContent = `Room: ${inv.roomCode} • Bet: ${invBet} 🪙`;
       openModal('inviteIncomingModal');
     });
   }
 
   function acceptIncomingInvite() {
     if (!state.pendingInvite) return;
-    const bet = 50;
-    if (!changeCoins(-bet, 'accept_invite_bet')) return;
-
     const { key, data } = state.pendingInvite;
+    const bet = Math.max(1, parseInt(data.betAmount, 10) || 100);
+    if (!changeCoins(-bet, 'accept_invite_bet')) {
+      document.getElementById('inviteRoomCodeLbl').textContent = `Room: ${data.roomCode} • Need ${bet} 🪙!`;
+      return;
+    }
+
     const myKey = state.fbUid || state.playerId;
     if (fbDb && myKey && key) {
       fbDb.ref(`invites/${myKey}/${key}/status`).set('accepted').catch(() => {});
@@ -1559,7 +1912,7 @@
     state.roomCode = data.roomCode;
     state.rtRole = 'bubu';
     state.opponentName = data.fromName || 'Host (Dudu)';
-    state.winPrize = 60;
+    state.winPrize = Math.max(10, Math.round(bet * 1.2));
     state.pendingInvite = null;
     closeModal('inviteIncomingModal');
     resetBoard();
@@ -1627,9 +1980,15 @@
     const boardFrame = document.getElementById('arenaBoardFrame');
     boardFrame.className = 'wooden-board' + (state.equipped.board === 'sakura' ? ' sakura-board' : (state.equipped.board === 'emerald' ? ' emerald-board' : ''));
 
-    document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Equipped ✅' : 'Equip') : 'Buy 300 🪙';
+    document.getElementById('btn-cap').textContent = state.unlocked.cap ? (state.equipped.cap ? 'Wearing ✅' : 'Wear') : 'Buy 200 🪙';
+    document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Wearing ✅' : 'Wear') : 'Buy 300 🪙';
+    document.getElementById('btn-jacket').textContent = state.unlocked.jacket ? (state.equipped.jacket ? 'Wearing ✅' : 'Wear') : 'Buy 350 🪙';
+    document.getElementById('btn-frock').textContent = state.unlocked.frock ? (state.equipped.frock ? 'Wearing ✅' : 'Wear') : 'Buy 350 🪙';
     document.getElementById('btn-sakura').textContent = state.unlocked.sakura ? (state.equipped.scene === 'sakura' ? 'Equipped ✅' : 'Equip') : 'Buy 400 🪙';
     document.getElementById('btn-night').textContent = state.unlocked.night ? (state.equipped.scene === 'night' ? 'Equipped ✅' : 'Equip') : 'Buy 500 🪙';
+    document.getElementById('btn-hoodie').textContent = state.unlocked.hoodie ? (state.equipped.hoodie ? 'Wearing ✅' : 'Wear') : 'Buy 320 🪙';
+    document.getElementById('btn-glasses').textContent = state.unlocked.glasses ? (state.equipped.glasses ? 'Wearing ✅' : 'Wear') : 'Buy 220 🪙';
+    document.getElementById('btn-wintercoat').textContent = state.unlocked.wintercoat ? (state.equipped.wintercoat ? 'Wearing ✅' : 'Wear') : 'Buy 420 🪙';
     document.getElementById('btn-emerald').textContent = state.unlocked.emerald ? (state.equipped.board === 'emerald' ? 'Equipped ✅' : 'Equip') : 'Buy 350 🪙';
 
     document.getElementById('soundBtn').textContent = state.soundOn ? 'ON' : 'OFF';
@@ -1637,6 +1996,10 @@
     document.getElementById('homeBubuSvg').innerHTML = getBubuSVG();
     document.getElementById('arenaDuduSvg').innerHTML = getDuduSVG();
     document.getElementById('arenaBubuSvg').innerHTML = getBubuSVG();
+    const eqDudu = document.getElementById('equipPreviewDudu');
+    const eqBubu = document.getElementById('equipPreviewBubu');
+    if (eqDudu) eqDudu.innerHTML = getDuduSVG();
+    if (eqBubu) eqBubu.innerHTML = getBubuSVG();
   }
 
   function buyOrEquip(item, cost) {
@@ -1645,6 +2008,12 @@
       state.unlocked[item] = true;
     }
     if (item === 'crown') state.equipped.crown = !state.equipped.crown;
+    if (item === 'cap') state.equipped.cap = !state.equipped.cap;
+    if (item === 'jacket') state.equipped.jacket = !state.equipped.jacket;
+    if (item === 'frock') state.equipped.frock = !state.equipped.frock;
+    if (item === 'hoodie') state.equipped.hoodie = !state.equipped.hoodie;
+    if (item === 'glasses') state.equipped.glasses = !state.equipped.glasses;
+    if (item === 'wintercoat') state.equipped.wintercoat = !state.equipped.wintercoat;
     if (item === 'sakura') { state.equipped.scene = 'sakura'; state.equipped.board = 'sakura'; }
     if (item === 'night') { state.equipped.scene = 'night'; }
     if (item === 'emerald') { state.equipped.board = 'emerald'; }
@@ -1665,6 +2034,7 @@
     document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
     const navBtn = document.getElementById('nav-' + tabId);
     if (navBtn) navBtn.classList.add('active');
+    if (tabId === 'playTab') bindLiveChatListener();
     updateUI();
   }
 
@@ -1809,27 +2179,36 @@
     state.roomCode = code;
     document.getElementById('myRoomCodeText').textContent = code;
     document.getElementById('joinCodeInput').value = '';
+    const customInp = document.getElementById('customRoomBetInput');
+    if (customInp) customInp.value = String(state.selectedRoomBet || 100);
+    const statusEl = document.getElementById('roomModalStatusMsg');
+    if (statusEl) statusEl.textContent = '';
+    populateRoomFriendSelect();
+    refreshRoomBetButtons();
     openModal('roomModal');
   }
 
   function copySafeInviteMessage() {
     const code = state.roomCode || document.getElementById('myRoomCodeText').textContent || 'ROOM-4821';
-    const msg = `Let's play Dudu & Bubu Battle! Room Code: ${code}`;
+    const bet = getCurrentRoomBetAmount();
+    const msg = `Let's play Dudu & Bubu Battle! Room Code: ${code} (Bet: ${bet} Coins)`;
     if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
   }
 
   function enterRoomMatch() {
-    const bet = 50;
+    const bet = getCurrentRoomBetAmount();
+    const statusEl = document.getElementById('roomModalStatusMsg');
     if (!changeCoins(-bet, 'room_bet')) {
-      document.getElementById('myRoomCodeText').textContent = 'Need 50 🪙!';
+      if (statusEl) statusEl.textContent = `Need ${bet} 🪙 to start!`;
       return;
     }
+    state.selectedRoomBet = bet;
     const typed = document.getElementById('joinCodeInput').value.trim().toUpperCase();
     const code = typed || state.roomCode || document.getElementById('myRoomCodeText').textContent;
     const isJoining = Boolean(typed);
     state.mode = 'room';
     state.betAmount = bet;
-    state.winPrize = 60;
+    state.winPrize = Math.max(10, Math.round(bet * 1.2));
     state.roomCode = code;
     state.rtRole = isJoining ? 'bubu' : 'dudu';
     state.opponentName = isJoining ? 'Host (Dudu)' : 'Friend (Bubu)';
@@ -1865,7 +2244,95 @@
     });
   }
 
-  function startMatch(mode, prize, bet = 20) {
+  const modeBetDraft = {
+    mode: 'offline',
+    defaultBet: 100,
+    selectedBet: 100,
+    prizeRatio: 0.5
+  };
+
+  function computePrizeFromBet(bet, ratio) {
+    const cleanBet = Math.max(1, parseInt(bet, 10) || 1);
+    return Math.max(5, Math.round(cleanBet * (ratio || 1)));
+  }
+
+  function openModeBetSelector(mode, defaultBet, prizeRatio) {
+    modeBetDraft.mode = mode;
+    modeBetDraft.defaultBet = defaultBet;
+    modeBetDraft.selectedBet = defaultBet;
+    modeBetDraft.prizeRatio = prizeRatio;
+
+    const labelMap = {
+      offline: '🎮 Offline 1v1 • Select Bet',
+      rush10: '⏱️ 10s Blitz • Select Bet',
+      ai: '🤖 vs Computer • Select Bet'
+    };
+    const titleEl = document.getElementById('modeBetTitle');
+    if (titleEl) titleEl.textContent = labelMap[mode] || '🎮 Select Bet Amount';
+
+    const inp = document.getElementById('customModeBetInput');
+    if (inp) inp.value = String(defaultBet);
+
+    const statusEl = document.getElementById('modeBetStatusMsg');
+    if (statusEl) statusEl.textContent = '';
+
+    refreshModeBetUI();
+    openModal('modeBetModal');
+  }
+
+  function getCurrentModeBetAmount() {
+    const inp = document.getElementById('customModeBetInput');
+    const raw = inp ? parseInt(inp.value, 10) : NaN;
+    if (!isNaN(raw) && raw > 0) return raw;
+    return Math.max(1, parseInt(modeBetDraft.selectedBet, 10) || modeBetDraft.defaultBet || 20);
+  }
+
+  function selectModeBetPreset(amount) {
+    modeBetDraft.selectedBet = amount;
+    const inp = document.getElementById('customModeBetInput');
+    if (inp) inp.value = String(amount);
+    const statusEl = document.getElementById('modeBetStatusMsg');
+    if (statusEl) statusEl.textContent = '';
+    refreshModeBetUI();
+  }
+
+  function onCustomModeBetChange() {
+    const inp = document.getElementById('customModeBetInput');
+    const parsed = inp ? parseInt(inp.value, 10) : NaN;
+    if (!isNaN(parsed) && parsed > 0) {
+      modeBetDraft.selectedBet = parsed;
+    }
+    refreshModeBetUI();
+  }
+
+  function refreshModeBetUI() {
+    const bet = getCurrentModeBetAmount();
+    const prize = computePrizeFromBet(bet, modeBetDraft.prizeRatio);
+    BET_TIERS.forEach(preset => {
+      const btn = document.getElementById('modeBetPreset' + preset);
+      if (!btn) return;
+      btn.className = (bet === preset) ? 's-action-btn green' : 's-action-btn blue';
+    });
+    const totalPot = bet * 2;
+    const prevLbl = document.getElementById('modeBetPreviewLbl');
+    if (prevLbl) prevLbl.textContent = `Bet: ${bet.toLocaleString()} 🪙 • Total Win: +${totalPot.toLocaleString()} 🪙`;
+    const confirmBtn = document.getElementById('confirmModeBetBtn');
+    if (confirmBtn) confirmBtn.textContent = `▶ Start Match (Bet ${bet.toLocaleString()} 🪙)`;
+  }
+
+  function confirmModeBetAndStart() {
+    const bet = getCurrentModeBetAmount();
+    const prize = computePrizeFromBet(bet, modeBetDraft.prizeRatio);
+    if (state.coins < bet) {
+      const statusEl = document.getElementById('modeBetStatusMsg');
+      if (statusEl) statusEl.textContent = `Need ${bet} 🪙! Watch Ad in Shop or pick a lower bet.`;
+      return;
+    }
+    closeModal('modeBetModal');
+    startMatch(modeBetDraft.mode, prize, bet);
+  }
+
+  function startMatch(mode, prize, bet = 100) {
     if (!changeCoins(-bet, 'match_bet_' + mode)) {
       switchTab('shopTab');
       return;
@@ -1889,8 +2356,10 @@
     state.selectedIndex = null;
     state.gameOver = false;
     document.getElementById('winLine').style.display = 'none';
+    clearBoardCelebration();
     renderBoard();
     if (state.mode === 'rush10') startRushClock();
+    bindLiveChatListener();
   }
 
   function startRushClock() {
@@ -2024,19 +2493,23 @@
       wl.style.top = `${y1 - 4}px`;
       wl.style.transform = `rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI}deg)`;
       wl.style.display = 'block';
+      playBoardWinCelebration(line, title);
+    } else {
+      playBoardWinCelebration(null, title);
     }
 
     const localWon = (state.mode === 'room') ? (winner === state.rtRole) : (winner === 'dudu');
     const bet = state.betAmount || 0;
+    const totalPot = bet * 2;
     if (localWon) {
-      changeCoins(bet + state.winPrize, 'match_win');
+      changeCoins(totalPot, 'match_win');
       state.xp += 45;
       state.wins += 1;
       document.getElementById('winTitle').textContent = `${title} 🎉`;
-      document.getElementById('winSub').textContent = `Won! +${state.winPrize} 🪙 (Bet ${bet} 🪙 Returned)`;
+      document.getElementById('winSub').textContent = `Won! +${totalPot.toLocaleString()} 🪙 Total Pot (2× ${bet.toLocaleString()} 🪙)`;
     } else {
       document.getElementById('winTitle').textContent = title;
-      document.getElementById('winSub').textContent = `Loss! Bet -${bet} 🪙 Deducted`;
+      document.getElementById('winSub').textContent = `Loss! Bet -${bet.toLocaleString()} 🪙 Deducted`;
     }
 
     state.gamesCompletedSinceAd = (state.gamesCompletedSinceAd || 0) + 1;
@@ -2060,12 +2533,176 @@
 
   function rematchGame() {
     closeModal('winModal');
-    const bet = state.betAmount || 20;
+    const bet = state.betAmount || 100;
     if (!changeCoins(-bet, 'rematch_bet')) {
       switchTab('shopTab');
       return;
     }
     resetBoard();
+  }
+
+  let boardCelebTimeout = null;
+
+  function clearBoardCelebration() {
+    clearTimeout(boardCelebTimeout);
+    document.querySelectorAll('#boardGrid .cell.win-cell').forEach(c => c.classList.remove('win-cell'));
+    const overlay = document.getElementById('boardCelebOverlay');
+    if (overlay) {
+      overlay.innerHTML = '';
+      overlay.classList.remove('active');
+    }
+  }
+
+  function playBoardWinCelebration(line, title) {
+    clearBoardCelebration();
+    const cells = document.querySelectorAll('#boardGrid .cell');
+    if (Array.isArray(line)) {
+      line.forEach(idx => {
+        if (cells[idx]) cells[idx].classList.add('win-cell');
+      });
+    }
+    const overlay = document.getElementById('boardCelebOverlay');
+    if (!overlay) return;
+
+    overlay.classList.add('active');
+    const badge = document.createElement('div');
+    badge.className = 'board-celeb-badge';
+    badge.textContent = `🎉 ${title || 'Victory!'}`;
+    overlay.appendChild(badge);
+
+    const icons = ['✨', '🎉', '⭐', '🪙', '💖', '🎊'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('span');
+      p.className = 'celeb-particle';
+      p.textContent = icons[i % icons.length];
+      p.style.left = `${8 + Math.random() * 84}%`;
+      p.style.animationDelay = `${(i * 0.06).toFixed(2)}s`;
+      p.style.animationDuration = `${(1.05 + Math.random() * 0.55).toFixed(2)}s`;
+      overlay.appendChild(p);
+    }
+
+    boardCelebTimeout = setTimeout(() => {
+      const ov = document.getElementById('boardCelebOverlay');
+      if (ov) {
+        ov.innerHTML = '';
+        ov.classList.remove('active');
+      }
+    }, 2200);
+  }
+
+  let chatListenerRef = null;
+  const localChatCache = {};
+
+  function getActiveChatChannelKey() {
+    if (state.mode === 'room' && state.roomCode) {
+      return `room_${state.roomCode}`;
+    }
+    return `local_${state.mode || 'arena'}`;
+  }
+
+  function renderLiveChatMessages(list) {
+    const container = document.getElementById('liveChatMessages');
+    if (!container) return;
+    if (!Array.isArray(list) || list.length === 0) {
+      container.innerHTML = `<div class="live-chat-msg" style="color:#fbd38d;text-align:center;">Live Chat ready • Say hi! 👋</div>`;
+      return;
+    }
+    container.innerHTML = list.slice(-25).map(m => {
+      const safeSender = String(m.sender || 'Player').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeText = String(m.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<div class="live-chat-msg"><span class="lc-sender">${safeSender}:</span><span>${safeText}</span></div>`;
+    }).join('');
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function bindLiveChatListener() {
+    const channelKey = getActiveChatChannelKey();
+    if (chatListenerRef) {
+      try { chatListenerRef.off(); } catch (e) {}
+      chatListenerRef = null;
+    }
+
+    if (!localChatCache[channelKey]) {
+      localChatCache[channelKey] = [];
+    }
+    renderLiveChatMessages(localChatCache[channelKey]);
+
+    if (fbDb && state.mode === 'room' && state.roomCode) {
+      const ref = fbDb.ref(`chats/${state.roomCode}`).limitToLast(25);
+      chatListenerRef = ref;
+      ref.on('value', snap => {
+        const val = snap.val();
+        if (!val) {
+          renderLiveChatMessages([]);
+          return;
+        }
+        const arr = Object.values(val).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        localChatCache[channelKey] = arr;
+        renderLiveChatMessages(arr);
+      });
+    }
+  }
+
+  function sendQuickChat(text) {
+    const inp = document.getElementById('liveChatInput');
+    if (inp) inp.value = text;
+    sendLiveChatMessage();
+  }
+
+  function sendLiveChatMessage() {
+    const inp = document.getElementById('liveChatInput');
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text) return;
+
+    const sender = state.fbConnected && state.fbName ? state.fbName : (state.playerName || 'Player');
+    const msgObj = {
+      sender,
+      text,
+      ts: Date.now()
+    };
+
+    const channelKey = getActiveChatChannelKey();
+    if (!localChatCache[channelKey]) localChatCache[channelKey] = [];
+    localChatCache[channelKey].push(msgObj);
+    renderLiveChatMessages(localChatCache[channelKey]);
+
+    if (fbDb && state.mode === 'room' && state.roomCode) {
+      fbDb.ref(`chats/${state.roomCode}`).push(msgObj).catch(() => {});
+    }
+
+    inp.value = '';
+  }
+
+  
+  function triggerMattiSwap() {
+    if (state.gameOver) return;
+    const occupied = [];
+    state.board.forEach((val, idx) => {
+      if (val !== null) occupied.push(idx);
+    });
+    if (occupied.length >= 2) {
+      const i1 = occupied[Math.floor(Math.random() * occupied.length)];
+      let i2 = occupied[Math.floor(Math.random() * occupied.length)];
+      if (i2 === i1) {
+        i2 = occupied[(occupied.indexOf(i1) + 1) % occupied.length];
+      }
+      const tmp = state.board[i1];
+      state.board[i1] = state.board[i2];
+      state.board[i2] = tmp;
+      state.selectedIndex = null;
+      renderBoard();
+      if (state.mode === 'room' && fbDb && state.roomCode) {
+        fbDb.ref(`rooms/${state.roomCode}`).update({
+          board: state.board,
+          updatedAt: Date.now()
+        }).catch(() => {});
+      }
+      if (checkWinner()) return;
+      document.getElementById('turnBanner').textContent = `🔄 Matti! Swapped cell ${i1 + 1} ↔ ${i2 + 1}`;
+    } else {
+      document.getElementById('turnBanner').textContent = '🔄 Matti! Place at least 2 pieces to swap';
+    }
   }
 
   function renderBoard() {
@@ -2077,6 +2714,7 @@
     cells.forEach((c, i) => {
       c.innerHTML = '';
       c.classList.remove('selected-piece', 'valid-target');
+      if (!state.gameOver) c.classList.remove('win-cell');
       if (state.board[i]) {
         const t = document.createElement('div');
         t.className = 'token';
@@ -2092,7 +2730,7 @@
     document.getElementById('p1NameLbl').textContent = state.rtRole === 'dudu' ? state.playerName : state.opponentName;
     document.getElementById('p2NameLbl').textContent = state.rtRole === 'bubu' ? state.playerName : state.opponentName;
     document.getElementById('roomBadgeMid').textContent = state.roomCode ? state.roomCode : 'VS';
-    document.getElementById('prizeBadgeMid').textContent = `Bet: ${state.betAmount} 🪙 • Win: +${state.winPrize} 🪙`;
+    document.getElementById('prizeBadgeMid').textContent = `Bet: ${(state.betAmount || 0).toLocaleString()} 🪙 • Win: +${((state.betAmount || 0) * 2).toLocaleString()} 🪙`;
 
     const who = state.turn === 'dudu' ? 'Dudu' : 'Bubu';
     document.getElementById('turnBanner').textContent = state.placed[state.turn] < 3
