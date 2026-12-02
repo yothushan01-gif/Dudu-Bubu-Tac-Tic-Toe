@@ -354,7 +354,6 @@
     }
     .wheel-center { width: 38px; height: 38px; border-radius: 50%; background: #2b1305; border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
 
-    /* AdMob Banner Bar above Bottom Navigation */
     .admob-banner-strip {
       position: relative;
       z-index: 34;
@@ -430,7 +429,6 @@
     }
     .fb-preview-ring img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Launch Facebook Gate Overlay */
     #launchFbGate {
       position: fixed; inset: 0; z-index: 120;
       display: none; flex-direction: column; align-items: center; justify-content: center;
@@ -449,7 +447,6 @@
     .gate-duo-mini { display: flex; justify-content: center; gap: 14px; margin: 8px 0 6px; }
     .gate-duo-mini div { width: 62px; height: 74px; }
 
-    /* Interstitial Ad Overlay (Every 2 Games) */
     #interstitialAdModal { z-index: 140; }
     .ad-sponsor-box {
       margin: 10px 0;
@@ -459,7 +456,6 @@
       border: 2px solid #93c5fd;
     }
 
-    /* Live Incoming Invite Pop-up */
     #inviteIncomingModal { z-index: 130; }
   </style>
 </head>
@@ -484,7 +480,7 @@
         <span>💎</span><span id="gemCount">14</span><span class="res-plus">+</span>
       </div>
       <div class="res-pill" onclick="switchTab('shopTab')">
-        <span>🪙</span><span id="coinCount">5991</span><span class="res-plus">+</span>
+        <span>🪙</span><span id="coinCount">1000</span><span class="res-plus">+</span>
       </div>
     </div>
   </div>
@@ -529,7 +525,7 @@
       <div class="char-actor dudu" id="homeDuduSvg"></div>
       <div class="scenic-center-badge">
         <div class="sc-title">Dudu &amp; Bubu</div>
-        <div class="sc-sub" id="fbStatusBanner">Connect Real Facebook</div>
+        <div class="sc-sub" id="fbStatusBanner">First Login: 1000 🪙</div>
       </div>
       <div class="char-actor bubu" id="homeBubuSvg"></div>
     </div>
@@ -537,31 +533,31 @@
     <button class="big-mode-btn blue" onclick="openRoomModal()">
       <div>
         <div class="bm-title">Play Room Battle</div>
-        <div class="bm-sub">Create Room (Dudu) or Join Code (Bubu)</div>
+        <div class="bm-sub">Bet: 50 🪙 • Create Room or Join Code</div>
       </div>
       <span class="bm-ico">🔑</span>
     </button>
 
-    <button class="big-mode-btn green" onclick="startMatch('offline', 10)">
+    <button class="big-mode-btn green" onclick="startMatch('offline', 10, 20)">
       <div>
         <div class="bm-title">Play Offline 1v1</div>
-        <div class="bm-sub">2 Players Same Phone • Straight 1-Box Shift</div>
+        <div class="bm-sub">Bet: 20 🪙 • Win +10 🪙 / Loss -20 🪙</div>
       </div>
       <span class="bm-ico">🎮</span>
     </button>
 
     <div class="two-col-modes">
-      <button class="big-mode-btn orange" onclick="startMatch('rush10', 50)" style="padding:8px 10px;">
+      <button class="big-mode-btn orange" onclick="startMatch('rush10', 50, 30)" style="padding:8px 10px;">
         <div>
           <div class="bm-title" style="font-size:14px;">10s Blitz</div>
-          <div class="bm-sub">10s / Move!</div>
+          <div class="bm-sub">Bet 30 🪙 • +50 🪙</div>
         </div>
         <span class="bm-ico" style="font-size:21px;">⏱️</span>
       </button>
-      <button class="big-mode-btn red" onclick="startMatch('ai', 40)" style="padding:8px 10px;">
+      <button class="big-mode-btn red" onclick="startMatch('ai', 40, 25)" style="padding:8px 10px;">
         <div>
           <div class="bm-title" style="font-size:14px;">vs Computer</div>
-          <div class="bm-sub">Smart AI</div>
+          <div class="bm-sub">Bet 25 🪙 • +40 🪙</div>
         </div>
         <span class="bm-ico" style="font-size:21px;">🤖</span>
       </button>
@@ -624,26 +620,26 @@
       <div class="equip-card">
         <div style="font-size:32px;">👑</div>
         <div class="eq-title">Royal Crown</div>
-        <div class="eq-sub">Dudu &amp; Bubu Golden Crown</div>
-        <button class="buy-pill-btn" id="btn-crown" onclick="buyOrEquip('crown', 300)">300 🪙</button>
+        <div class="eq-sub">Buy: 300 🪙 (Deducts Coins)</div>
+        <button class="buy-pill-btn" id="btn-crown" onclick="buyOrEquip('crown', 300)">Buy 300 🪙</button>
       </div>
       <div class="equip-card">
         <div style="font-size:32px;">🌸</div>
         <div class="eq-title">Sakura Park Scene</div>
-        <div class="eq-sub">Pink Blossom Scenery &amp; Board</div>
-        <button class="buy-pill-btn" id="btn-sakura" onclick="buyOrEquip('sakura', 400)">400 🪙</button>
+        <div class="eq-sub">Buy: 400 🪙 (Deducts Coins)</div>
+        <button class="buy-pill-btn" id="btn-sakura" onclick="buyOrEquip('sakura', 400)">Buy 400 🪙</button>
       </div>
       <div class="equip-card">
         <div style="font-size:32px;">🌙</div>
         <div class="eq-title">Starlight Night</div>
-        <div class="eq-sub">Romantic Night Sky Scenery</div>
-        <button class="buy-pill-btn" id="btn-night" onclick="buyOrEquip('night', 500)">500 🪙</button>
+        <div class="eq-sub">Buy: 500 🪙 (Deducts Coins)</div>
+        <button class="buy-pill-btn" id="btn-night" onclick="buyOrEquip('night', 500)">Buy 500 🪙</button>
       </div>
       <div class="equip-card">
         <div style="font-size:32px;">🌿</div>
         <div class="eq-title">Emerald Board</div>
-        <div class="eq-sub">Royal Green Arena Theme</div>
-        <button class="buy-pill-btn" id="btn-emerald" onclick="buyOrEquip('emerald', 350)">350 🪙</button>
+        <div class="eq-sub">Buy: 350 🪙 (Deducts Coins)</div>
+        <button class="buy-pill-btn" id="btn-emerald" onclick="buyOrEquip('emerald', 350)">Buy 350 🪙</button>
       </div>
     </div>
   </div>
@@ -657,7 +653,7 @@
       </div>
       <div style="text-align:center;">
         <div style="font-size:15px;font-weight:900;color:#ffd43b;" id="roomBadgeMid">VS</div>
-        <div style="font-size:10px;color:#c6f6d5;font-weight:800;" id="prizeBadgeMid">Prize: +10 🪙</div>
+        <div style="font-size:10px;color:#c6f6d5;font-weight:800;" id="prizeBadgeMid">Bet: 20 🪙 • Win: +10 🪙</div>
       </div>
       <div class="arena-char-box" id="p2Card">
         <div class="arena-char-svg" id="arenaBubuSvg"></div>
@@ -683,24 +679,24 @@
     <div class="ribbon-banner">Gems &amp; Coins Shop</div>
     <div class="shop-grid">
       <div class="shop-card">
-        <div class="x2-badge">FREE BONUS</div>
+        <div class="x2-badge">WATCH AD</div>
         <div class="sc-name">Handful of Gems</div>
         <div class="sc-ico">💎</div>
         <div class="sc-amt">+15 Gems</div>
         <button class="buy-pill-btn" onclick="triggerRewardedAd('gems', 15)">Watch Ad +15</button>
       </div>
       <div class="shop-card">
-        <div class="x2-badge">x2 VALUE</div>
+        <div class="x2-badge">BUY (-500 🪙)</div>
         <div class="sc-name">Bag of Gems</div>
         <div class="sc-ico">💠</div>
         <div class="sc-amt">50 Gems</div>
-        <button class="buy-pill-btn" onclick="exchangeCoinsForGems()">500 🪙</button>
+        <button class="buy-pill-btn" onclick="exchangeCoinsForGems()">Buy 500 🪙</button>
       </div>
       <div class="shop-card">
         <div class="x2-badge">EQUIPMENT</div>
         <div class="sc-name">Skins &amp; Scenes</div>
         <div class="sc-ico">🌸</div>
-        <div class="sc-amt">Customize</div>
+        <div class="sc-amt">Buy Items</div>
         <button class="buy-pill-btn" onclick="switchTab('equipTab')">Open</button>
       </div>
     </div>
@@ -708,25 +704,25 @@
     <div class="ribbon-banner">Coins</div>
     <div class="shop-grid">
       <div class="shop-card">
-        <div class="x2-badge">REWARDED AD</div>
-        <div class="sc-name">Handful of Coins</div>
+        <div class="x2-badge">WATCH AD (+🪙)</div>
+        <div class="sc-name">Ad Coin Reward</div>
         <div class="sc-ico">🪙</div>
         <div class="sc-amt">+250 Coins</div>
         <button class="buy-pill-btn" onclick="triggerRewardedAd('coins', 250)">Watch Ad +250</button>
       </div>
       <div class="shop-card">
-        <div class="x2-badge">POPULAR</div>
+        <div class="x2-badge">BUY (-5 💎)</div>
         <div class="sc-name">Bunch of Coins</div>
         <div class="sc-ico">💰</div>
         <div class="sc-amt">+500 Coins</div>
-        <button class="buy-pill-btn" onclick="exchangeGemsForCoins()">5 💎</button>
+        <button class="buy-pill-btn" onclick="exchangeGemsForCoins()">Buy 5 💎</button>
       </div>
       <div class="shop-card">
-        <div class="x2-badge">MEGA</div>
+        <div class="x2-badge">BUY (-10 💎)</div>
         <div class="sc-name">Vault of Coins</div>
         <div class="sc-ico">🏆</div>
         <div class="sc-amt">+1,500 Coins</div>
-        <button class="buy-pill-btn" onclick="addFreeShopReward('coins', 1500)">Claim</button>
+        <button class="buy-pill-btn" onclick="buyCoinsWithGems(10, 1500)">Buy 10 💎</button>
       </div>
     </div>
   </div>
@@ -748,10 +744,10 @@
 
     <div class="setting-item-row">
       <div>
-        <div class="s-title">Total Winnings</div>
+        <div class="s-title">Current Coins</div>
         <div class="s-sub" id="statFb">Facebook: Not Connected</div>
       </div>
-      <div style="font-size:14px;font-weight:900;color:#ffd43b;" id="statCoins">5,991 🪙</div>
+      <div style="font-size:14px;font-weight:900;color:#ffd43b;" id="statCoins">1,000 🪙</div>
     </div>
 
     <div class="setting-item-row">
@@ -829,14 +825,14 @@
         <div class="s-ico-box">🗑️</div>
         <div>
           <div class="s-title">Delete Account Data</div>
-          <div class="s-sub">Clear local save</div>
+          <div class="s-sub">Clear local save (Resets to 1000 🪙 on next login)</div>
         </div>
       </div>
       <button class="s-action-btn red" onclick="resetAllData()">Delete</button>
     </div>
 
     <div style="text-align:center;font-size:10px;color:#fbd38d;padding:2px 0;">
-      Version 7.2.0 (AdMob Ready) • User ID: <span id="settingsUserId">USR-001</span>
+      Version 7.2.0 (Coin Rules Fixed) • User ID: <span id="settingsUserId">USR-001</span>
     </div>
   </div>
 
@@ -846,7 +842,7 @@
   <!-- ADMOB BANNER BAR (ABOVE BOTTOM NAVIGATION) -->
   <div class="admob-banner-strip" id="admobBannerBar">
     <span class="ad-badge-pill">AD</span>
-    <div class="ad-banner-copy" id="adBannerText">Dudu &amp; Bubu 1v1 • Win Coins &amp; Unlock Royal Skins!</div>
+    <div class="ad-banner-copy" id="adBannerText">Watch Ad to Earn +100 Coins!</div>
     <button class="s-action-btn green" style="min-width:auto;padding:3px 8px;font-size:10px;" onclick="triggerRewardedAd('coins', 100)">+100 🪙</button>
   </div>
 
@@ -883,7 +879,7 @@
         <div id="gateBubuSvg"></div>
       </div>
       <p style="font-size:12px;color:#ffe8a3;line-height:1.4;margin-top:4px;">
-        Sign in with Facebook to sync your real profile photo, find real Facebook friends in-game &amp; accept live invites!
+        First-time login gives <b>1000 Coins 🪙</b>! Sign in with Facebook or continue as Guest.
       </p>
       <button type="button" class="s-action-btn fb" style="width:100%;padding:10px;font-size:13px;margin-top:12px;" onclick="triggerRealFacebookOAuth(true)">
         f Continue with Facebook
@@ -892,7 +888,7 @@
         ⚙️ Profile / Photo / App ID Options
       </button>
       <button type="button" style="background:none;border:none;color:#fbd38d;font-size:11px;font-weight:800;margin-top:10px;cursor:pointer;text-decoration:underline;" onclick="skipLaunchGate()">
-        Continue as Guest
+        Continue as Guest (1000 🪙)
       </button>
       <div id="gateStatusMsg" style="font-size:10.5px;color:#ffd43b;margin-top:7px;line-height:1.35;"></div>
     </div>
@@ -990,13 +986,13 @@
 
   <div class="modal-backdrop" id="roomModal">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔑 Room Battle</div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔑 Room Battle (Bet: 50 🪙)</div>
       <p style="font-size:11.5px;color:#ffe8a3;margin-top:4px;">Your Room Code (Creator = 🐻 Dudu):</p>
       <div style="font-size:22px;font-weight:900;color:#68d391;margin:6px 0;" id="myRoomCodeText">ROOM-4821</div>
       <button class="s-action-btn wa" onclick="copySafeInviteMessage()">📋 Copy Code &amp; Invite Text</button>
       <input id="joinCodeInput" type="text" maxlength="14" placeholder="Or enter Friend's Room Code (Bubu)" />
       <div class="modal-btns">
-        <button class="s-action-btn green" onclick="enterRoomMatch()">▶ Start Room Match</button>
+        <button class="s-action-btn green" onclick="enterRoomMatch()">▶ Start Room Match (Bet 50 🪙)</button>
         <button class="s-action-btn red" onclick="closeModal('roomModal')">⬅ Back</button>
       </div>
     </div>
@@ -1030,11 +1026,11 @@
 
   <div class="modal-backdrop" id="rulesModal">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:900;color:#ffd43b;">📖 How to Play</div>
+      <div style="font-size:18px;font-weight:900;color:#ffd43b;">📖 How to Play &amp; Coin Rules</div>
       <div style="text-align:left;font-size:12.5px;line-height:1.5;margin-top:8px;">
-        <div>1️⃣ Each player has <b>3 pieces</b> (🐻 Dudu &amp; 🐻‍❄️ Bubu).</div>
-        <div>2️⃣ After placing 3 pieces, tap your piece and shift <b>1 box Straight (↑ ↓ ← →)</b>.</div>
-        <div>3️⃣ Make a <b>straight horizontal or vertical line of 3</b> to win!</div>
+        <div>1️⃣ <b>First Login:</b> Starts with <b>1000 Coins 🪙</b>.</div>
+        <div>2️⃣ <b>Bet &amp; Result:</b> Bet is placed on start. <b>Win</b> increases coins; <b>Loss</b> decreases coins (never below 0).</div>
+        <div>3️⃣ <b>Watch Ad:</b> Increases coins/gems; <b>Buy</b> items/packs decreases coins.</div>
       </div>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="closeModal('rulesModal')">Got It!</button>
@@ -1070,7 +1066,7 @@
     <div class="modal-card">
       <div style="font-size:44px;">🏆</div>
       <div style="font-size:20px;font-weight:900;color:#ffd43b;" id="winTitle">Dudu Wins!</div>
-      <div style="font-size:13px;margin-top:4px;" id="winSub">Prize: +40 🪙</div>
+      <div style="font-size:13px;margin-top:4px;" id="winSub">Prize: +10 🪙</div>
       <div style="font-size:10.5px;color:#ffe8a3;margin-top:5px;" id="nextAdCounterHint"></div>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="rematchGame()">🔄 Play Again</button>
@@ -1094,14 +1090,16 @@
     rewardedId: "ca-app-pub-3940256099942544/5224354917"
   };
 
+  const INITIAL_LOGIN_COINS = 1000;
   const DEFAULT_FB_APP_ID = "1614721507077475";
-  const SAVE_KEY = 'dudu_bubu_v7_2_admob';
+  const SAVE_KEY = 'dudu_bubu_v7_2_coin_fixed';
   const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
   const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
 
   const state = {
     playerId: 'PLR-' + Math.floor(1000 + Math.random() * 9000),
     playerName: 'Player',
+    firstLoginBonusGiven: true,
     fbConnected: false,
     fbAppId: DEFAULT_FB_APP_ID,
     fbUid: '',
@@ -1114,9 +1112,9 @@
     admob: { ...DEFAULT_ADMOB_CONFIG },
     gamesCompletedSinceAd: 0,
     pendingReward: null,
-    coins: 5991,
+    coins: INITIAL_LOGIN_COINS,
     gems: 14,
-    xp: 436,
+    xp: 0,
     wins: 0,
     unlocked: { crown: false, sakura: false, night: false, emerald: false },
     equipped: { crown: false, scene: 'day', board: 'wood' },
@@ -1124,6 +1122,7 @@
     activeTab: 'homeTab',
     tabHistory: ['homeTab'],
     mode: 'offline',
+    betAmount: 20,
     winPrize: 10,
     roomCode: '',
     rtRole: 'dudu',
@@ -1160,15 +1159,24 @@
         Object.assign(state, parsed);
         if (!state.fbAppId) state.fbAppId = DEFAULT_FB_APP_ID;
         if (!state.admob) state.admob = { ...DEFAULT_ADMOB_CONFIG };
+      } else {
+        state.coins = INITIAL_LOGIN_COINS;
+        state.firstLoginBonusGiven = true;
       }
-    } catch (e) {}
+      state.coins = Math.max(0, Number(state.coins) || 0);
+    } catch (e) {
+      state.coins = INITIAL_LOGIN_COINS;
+    }
   }
 
   function saveGame() {
+    state.coins = Math.max(0, Math.floor(Number(state.coins) || 0));
+    state.gems = Math.max(0, Math.floor(Number(state.gems) || 0));
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         playerId: state.playerId,
         playerName: state.playerName,
+        firstLoginBonusGiven: state.firstLoginBonusGiven,
         fbConnected: state.fbConnected,
         fbAppId: state.fbAppId || DEFAULT_FB_APP_ID,
         fbUid: state.fbUid,
@@ -1189,9 +1197,29 @@
     } catch (e) {}
   }
 
-  // AdMob Native Bridge (Works with Android WebView / Capacitor / Cordova / WebIntoApp JS Bridge + Web Overlay Fallback)
+  function changeCoins(delta, reason = '') {
+    const amt = Math.floor(Number(delta) || 0);
+    if (amt < 0 && state.coins + amt < 0) {
+      return false;
+    }
+    state.coins = Math.max(0, state.coins + amt);
+    saveGame();
+    updateUI();
+    return true;
+  }
+
+  function changeGems(delta, reason = '') {
+    const amt = Math.floor(Number(delta) || 0);
+    if (amt < 0 && state.gems + amt < 0) {
+      return false;
+    }
+    state.gems = Math.max(0, state.gems + amt);
+    saveGame();
+    updateUI();
+    return true;
+  }
+
   function showInterstitialAdEveryTwoGames() {
-    // Call native Android AdMob bridge if packaged inside an APK with AdMob bridge
     try {
       if (window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitial === 'function') {
         window.AndroidAdMob.showInterstitial(state.admob.interstitialId);
@@ -1218,8 +1246,8 @@
 
     state.pendingReward = { type, amount };
     document.getElementById('interstitialUnitLabel').textContent = 'Rewarded Video Ad';
-    document.getElementById('interstitialTitleText').textContent = `Earn +${amount} ${type === 'coins' ? 'Coins 🪙' : 'Gems 💎'}!`;
-    document.getElementById('interstitialDescText').textContent = 'Watch this short sponsor card to claim your bonus reward.';
+    document.getElementById('interstitialTitleText').textContent = `Watch Ad & Get +${amount} ${type === 'coins' ? 'Coins 🪙' : 'Gems 💎'}!`;
+    document.getElementById('interstitialDescText').textContent = 'Coins increase once this reward finishes.';
     openAdOverlayWithTimer(3);
   }
 
@@ -1238,18 +1266,16 @@
       } else {
         clearInterval(adCountdownTimer);
         btn.disabled = false;
-        btn.textContent = state.pendingReward ? '✅ Claim Reward & Close' : '✖ Close Ad';
+        btn.textContent = state.pendingReward ? '✅ Claim Ad Reward' : '✖ Close Ad';
       }
     }, 1000);
   }
 
   function closeInterstitialAd() {
     if (state.pendingReward) {
-      if (state.pendingReward.type === 'coins') state.coins += state.pendingReward.amount;
-      else state.gems += state.pendingReward.amount;
+      if (state.pendingReward.type === 'coins') changeCoins(state.pendingReward.amount, 'ad_reward');
+      else changeGems(state.pendingReward.amount, 'ad_reward');
       state.pendingReward = null;
-      saveGame();
-      updateUI();
     }
     closeModal('interstitialAdModal');
   }
@@ -1274,7 +1300,6 @@
     closeModal('admobSettingsModal');
   }
 
-  // Handle full-page Facebook OAuth redirect callback (#access_token=... or ?access_token=...)
   async function handleFacebookOAuthRedirectReturn() {
     try {
       const hashStr = window.location.hash ? window.location.hash.substring(1) : '';
@@ -1294,7 +1319,6 @@
 
       if (!accessToken) return false;
 
-      if (!state.fbConnected) state.coins += 50;
       state.fbConnected = true;
       state.fbAccessToken = accessToken;
       if (!state.fbName || state.fbName === 'Player') {
@@ -1449,11 +1473,19 @@
   }
 
   function sendLiveInviteToFriend(encodedId, encodedName) {
+    const bet = 50;
+    if (state.coins < bet) {
+      document.getElementById('fbFriendSub').textContent = `Need ${bet} 🪙 to bet on Room Invite! Watch Ad in Shop.`;
+      return;
+    }
+    changeCoins(-bet, 'room_invite_bet');
+
     const targetId = decodeURIComponent(encodedId);
     const targetName = decodeURIComponent(encodedName);
     const roomCode = 'INV-' + Math.floor(1000 + Math.random() * 9000);
 
     state.mode = 'room';
+    state.betAmount = bet;
     state.roomCode = roomCode;
     state.rtRole = 'dudu';
     state.opponentName = targetName;
@@ -1487,7 +1519,7 @@
     }
 
     resetBoard();
-    document.getElementById('turnBanner').textContent = `Invite sent to ${targetName} (${roomCode})...`;
+    document.getElementById('turnBanner').textContent = `Bet ${bet} 🪙 • Invite sent to ${targetName}...`;
     switchTab('playTab');
     syncRoomRealtime();
   }
@@ -1514,12 +1546,16 @@
 
   function acceptIncomingInvite() {
     if (!state.pendingInvite) return;
+    const bet = 50;
+    if (!changeCoins(-bet, 'accept_invite_bet')) return;
+
     const { key, data } = state.pendingInvite;
     const myKey = state.fbUid || state.playerId;
     if (fbDb && myKey && key) {
       fbDb.ref(`invites/${myKey}/${key}/status`).set('accepted').catch(() => {});
     }
     state.mode = 'room';
+    state.betAmount = bet;
     state.roomCode = data.roomCode;
     state.rtRole = 'bubu';
     state.opponentName = data.fromName || 'Host (Dudu)';
@@ -1577,7 +1613,7 @@
       document.getElementById('setFbSub').textContent = 'Real FB Profile & Photo Synced';
       document.getElementById('setFbBtn').textContent = 'Edit FB';
     } else {
-      document.getElementById('fbStatusBanner').textContent = 'Connect Real Facebook';
+      document.getElementById('fbStatusBanner').textContent = 'Start: 1000 🪙';
       document.getElementById('fbFriendTitle').textContent = 'Real Facebook Account';
       document.getElementById('fbFriendSub').textContent = `App ID: ${state.fbAppId || DEFAULT_FB_APP_ID}`;
       document.getElementById('fbConnectActionBtn').textContent = 'Connect FB';
@@ -1591,10 +1627,10 @@
     const boardFrame = document.getElementById('arenaBoardFrame');
     boardFrame.className = 'wooden-board' + (state.equipped.board === 'sakura' ? ' sakura-board' : (state.equipped.board === 'emerald' ? ' emerald-board' : ''));
 
-    document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Equipped ✅' : 'Equip') : '300 🪙';
-    document.getElementById('btn-sakura').textContent = state.unlocked.sakura ? (state.equipped.scene === 'sakura' ? 'Equipped ✅' : 'Equip') : '400 🪙';
-    document.getElementById('btn-night').textContent = state.unlocked.night ? (state.equipped.scene === 'night' ? 'Equipped ✅' : 'Equip') : '500 🪙';
-    document.getElementById('btn-emerald').textContent = state.unlocked.emerald ? (state.equipped.board === 'emerald' ? 'Equipped ✅' : 'Equip') : '350 🪙';
+    document.getElementById('btn-crown').textContent = state.unlocked.crown ? (state.equipped.crown ? 'Equipped ✅' : 'Equip') : 'Buy 300 🪙';
+    document.getElementById('btn-sakura').textContent = state.unlocked.sakura ? (state.equipped.scene === 'sakura' ? 'Equipped ✅' : 'Equip') : 'Buy 400 🪙';
+    document.getElementById('btn-night').textContent = state.unlocked.night ? (state.equipped.scene === 'night' ? 'Equipped ✅' : 'Equip') : 'Buy 500 🪙';
+    document.getElementById('btn-emerald').textContent = state.unlocked.emerald ? (state.equipped.board === 'emerald' ? 'Equipped ✅' : 'Equip') : 'Buy 350 🪙';
 
     document.getElementById('soundBtn').textContent = state.soundOn ? 'ON' : 'OFF';
     document.getElementById('homeDuduSvg').innerHTML = getDuduSVG();
@@ -1605,8 +1641,7 @@
 
   function buyOrEquip(item, cost) {
     if (!state.unlocked[item]) {
-      if (state.coins < cost) return;
-      state.coins -= cost;
+      if (!changeCoins(-cost, 'buy_equip_' + item)) return;
       state.unlocked[item] = true;
     }
     if (item === 'crown') state.equipped.crown = !state.equipped.crown;
@@ -1739,7 +1774,6 @@
       return;
     }
 
-    if (!state.fbConnected) state.coins += 50;
     state.fbConnected = true;
     state.fbAppId = appIdVal;
     state.fbUid = uidVal;
@@ -1785,14 +1819,20 @@
   }
 
   function enterRoomMatch() {
+    const bet = 50;
+    if (!changeCoins(-bet, 'room_bet')) {
+      document.getElementById('myRoomCodeText').textContent = 'Need 50 🪙!';
+      return;
+    }
     const typed = document.getElementById('joinCodeInput').value.trim().toUpperCase();
     const code = typed || state.roomCode || document.getElementById('myRoomCodeText').textContent;
     const isJoining = Boolean(typed);
     state.mode = 'room';
+    state.betAmount = bet;
+    state.winPrize = 60;
     state.roomCode = code;
     state.rtRole = isJoining ? 'bubu' : 'dudu';
     state.opponentName = isJoining ? 'Host (Dudu)' : 'Friend (Bubu)';
-    state.winPrize = 60;
     closeModal('roomModal');
     resetBoard();
     switchTab('playTab');
@@ -1825,8 +1865,13 @@
     });
   }
 
-  function startMatch(mode, prize) {
+  function startMatch(mode, prize, bet = 20) {
+    if (!changeCoins(-bet, 'match_bet_' + mode)) {
+      switchTab('shopTab');
+      return;
+    }
     state.mode = mode;
+    state.betAmount = bet;
     state.winPrize = prize;
     state.roomCode = '';
     state.rtRole = 'dudu';
@@ -1982,18 +2027,18 @@
     }
 
     const localWon = (state.mode === 'room') ? (winner === state.rtRole) : (winner === 'dudu');
+    const bet = state.betAmount || 0;
     if (localWon) {
-      state.coins += state.winPrize;
+      changeCoins(bet + state.winPrize, 'match_win');
       state.xp += 45;
       state.wins += 1;
       document.getElementById('winTitle').textContent = `${title} 🎉`;
-      document.getElementById('winSub').textContent = `Prize Won: +${state.winPrize} 🪙`;
+      document.getElementById('winSub').textContent = `Won! +${state.winPrize} 🪙 (Bet ${bet} 🪙 Returned)`;
     } else {
       document.getElementById('winTitle').textContent = title;
-      document.getElementById('winSub').textContent = 'Try Again!';
+      document.getElementById('winSub').textContent = `Loss! Bet -${bet} 🪙 Deducted`;
     }
 
-    // Track completed games and trigger Interstitial Ad once every 2 games
     state.gamesCompletedSinceAd = (state.gamesCompletedSinceAd || 0) + 1;
     const shouldShowInterstitial = (state.gamesCompletedSinceAd >= 2);
     if (shouldShowInterstitial) {
@@ -2015,6 +2060,11 @@
 
   function rematchGame() {
     closeModal('winModal');
+    const bet = state.betAmount || 20;
+    if (!changeCoins(-bet, 'rematch_bet')) {
+      switchTab('shopTab');
+      return;
+    }
     resetBoard();
   }
 
@@ -2042,7 +2092,7 @@
     document.getElementById('p1NameLbl').textContent = state.rtRole === 'dudu' ? state.playerName : state.opponentName;
     document.getElementById('p2NameLbl').textContent = state.rtRole === 'bubu' ? state.playerName : state.opponentName;
     document.getElementById('roomBadgeMid').textContent = state.roomCode ? state.roomCode : 'VS';
-    document.getElementById('prizeBadgeMid').textContent = `Prize: +${state.winPrize} 🪙`;
+    document.getElementById('prizeBadgeMid').textContent = `Bet: ${state.betAmount} 🪙 • Win: +${state.winPrize} 🪙`;
 
     const who = state.turn === 'dudu' ? 'Dudu' : 'Bubu';
     document.getElementById('turnBanner').textContent = state.placed[state.turn] < 3
@@ -2051,18 +2101,14 @@
   }
 
   function claimFreeReward() {
-    state.coins += 100;
-    state.gems += 2;
+    changeCoins(100, 'daily_reward');
+    changeGems(2, 'daily_reward');
     document.getElementById('freeGiftDot').style.display = 'none';
-    saveGame();
-    updateUI();
   }
 
   function triggerLuckyRing(ring) {
-    if (ring === 1) state.coins += 150;
-    else state.gems += 5;
-    saveGame();
-    updateUI();
+    if (ring === 1) changeCoins(150, 'lucky_shot');
+    else changeGems(5, 'lucky_shot');
     closeModal('luckyShotModal');
   }
 
@@ -2085,47 +2131,33 @@
     document.getElementById('spinWheelVisual').style.transform = `rotate(${state.wheelAngle}deg)`;
 
     setTimeout(() => {
-      state.coins += picked.coins;
-      state.gems += picked.gems;
+      if (picked.coins > 0) changeCoins(picked.coins, 'spin_win');
+      if (picked.gems > 0) changeGems(picked.gems, 'spin_win');
       resEl.textContent = `Won ${picked.label}!`;
       btn.disabled = false;
       state.spinning = false;
-      saveGame();
-      updateUI();
     }, 1250);
   }
 
   function openChest(idx) {
-    state.coins += 75;
+    changeCoins(75, 'chest_' + idx);
     document.getElementById(`chestTag${idx}`).textContent = 'Opened';
     document.getElementById(`chestTime${idx}`).textContent = '+75 🪙';
-    saveGame();
-    updateUI();
   }
 
-  function addFreeShopReward(type, amt) {
-    if (type === 'coins') state.coins += amt;
-    else state.gems += amt;
-    saveGame();
-    updateUI();
+  function buyCoinsWithGems(gemCost, coinGain) {
+    if (!changeGems(-gemCost, 'buy_coins_gems')) return;
+    changeCoins(coinGain, 'buy_coins_gems');
   }
 
   function exchangeCoinsForGems() {
-    if (state.coins >= 500) {
-      state.coins -= 500;
-      state.gems += 50;
-      saveGame();
-      updateUI();
-    }
+    if (!changeCoins(-500, 'buy_gems_coins')) return;
+    changeGems(50, 'buy_gems_coins');
   }
 
   function exchangeGemsForCoins() {
-    if (state.gems >= 5) {
-      state.gems -= 5;
-      state.coins += 500;
-      saveGame();
-      updateUI();
-    }
+    if (!changeGems(-5, 'buy_coins_5gems')) return;
+    changeCoins(500, 'buy_coins_5gems');
   }
 
   function toggleSound() {
