@@ -10,7 +10,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
 
   <style>
     :root {
@@ -246,7 +245,7 @@
     }
 
     .scenic-duo-card {
-      position: relative; height: 118px; border-radius: 18px;
+      position: relative; height: 112px; border-radius: 18px;
       border: 3px solid #ffd43b; overflow: hidden; box-shadow: 0 5px 0 #2b1204;
       background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 42%, #ffecd2 65%, #7ae582 66%, #2b9348 100%);
       display: flex; align-items: flex-end; justify-content: space-between; padding: 6px 10px; flex-shrink: 0;
@@ -256,7 +255,7 @@
     .scene-sun { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle, #fff3b0, #ffd166); box-shadow: 0 0 18px #ffd166; }
     .floating-hearts { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 13px; animation: pulseHeart 1.8s ease-in-out infinite; }
     @keyframes pulseHeart { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.22); } }
-    .char-actor { position: relative; z-index: 5; width: 78px; height: 94px; animation: cuteDance 2.4s ease-in-out infinite; }
+    .char-actor { position: relative; z-index: 5; width: 74px; height: 88px; animation: cuteDance 2.4s ease-in-out infinite; }
     .char-actor.bubu { animation-delay: 0.45s; }
     @keyframes cuteDance { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-5px) rotate(-3deg); } 75% { transform: translateY(-3px) rotate(3deg); } }
     .scenic-center-badge { position: relative; z-index: 6; align-self: center; background: rgba(43, 18, 4, 0.84); border: 2px solid #ffd43b; border-radius: 14px; padding: 5px 10px; text-align: center; }
@@ -265,7 +264,7 @@
 
     .big-mode-btn {
       display: flex; align-items: center; justify-content: space-between; width: 100%;
-      padding: 10px 14px; border-radius: 15px; border: 3px solid #ffd43b;
+      padding: 9px 14px; border-radius: 15px; border: 3px solid #ffd43b;
       color: #fff; cursor: pointer; text-align: left; box-shadow: 0 4px 0 #2b1204;
     }
     .big-mode-btn:active { transform: translateY(2px); }
@@ -273,16 +272,16 @@
     .big-mode-btn.green { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
     .big-mode-btn.orange { background: linear-gradient(180deg, var(--ribbon-1), var(--ribbon-2)); }
     .big-mode-btn.red { background: linear-gradient(180deg, var(--red-1), var(--red-2)); }
-    .big-mode-btn .bm-title { font-size: 15.5px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+    .big-mode-btn .bm-title { font-size: 15px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,0.45); }
     .big-mode-btn .bm-sub { font-size: 10px; font-weight: 800; opacity: 0.95; }
-    .big-mode-btn .bm-ico { font-size: 25px; }
+    .big-mode-btn .bm-ico { font-size: 24px; }
     .two-col-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
     .chest-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: auto; }
     .chest-slot { background: linear-gradient(180deg, #5c2b10, #381807); border: 2px solid #b87338; border-radius: 12px; overflow: hidden; text-align: center; cursor: pointer; }
     .chest-top-tag { background: linear-gradient(180deg, #3182ce, #1e4e8c); font-size: 8.5px; font-weight: 900; padding: 3px 2px; color: #fff; }
     .chest-top-tag.ready { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
-    .chest-body { padding: 4px 2px; font-size: 20px; }
+    .chest-body { padding: 4px 2px; font-size: 19px; }
     .chest-time { font-size: 9px; font-weight: 900; color: #ffe8a3; padding-bottom: 4px; }
 
     .friend-card {
@@ -339,7 +338,7 @@
     .wooden-board.sakura-board { background: linear-gradient(145deg, #ff8fa3, #a4133c); border-color: #fff0f3; }
     .wooden-board.emerald-board { background: linear-gradient(145deg, #40916c, #1b4332); border-color: #ffd43b; }
 
-    .grid-3x3 { position: relative; display: grid; grid-template-columns: repeat(3, clamp(70px, 21vw, 90px)); grid-template-rows: repeat(3, clamp(70px, 21vw, 90px)); gap: 8px; }
+    .grid-3x3 { position: relative; display: grid; grid-template-columns: repeat(3, clamp(68px, 20vw, 86px)); grid-template-rows: repeat(3, clamp(68px, 20vw, 86px)); gap: 8px; }
     .cell { border-radius: 14px; background: linear-gradient(180deg, #5c2b10, #3a1906); border: 2.5px solid #d99b52; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .cell.selected-piece { border-color: #ffd43b; box-shadow: 0 0 14px #ffd43b; }
     .cell.valid-target { border-color: #68d391; box-shadow: inset 0 0 14px rgba(104,211,145,0.85); }
@@ -355,9 +354,44 @@
     }
     .wheel-center { width: 38px; height: 38px; border-radius: 50%; background: #2b1305; border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
 
+    /* AdMob Banner Bar above Bottom Navigation */
+    .admob-banner-strip {
+      position: relative;
+      z-index: 34;
+      width: 100%;
+      height: 46px;
+      background: linear-gradient(180deg, #241004, #140802);
+      border-top: 2px solid #b87338;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      flex-shrink: 0;
+    }
+    .ad-badge-pill {
+      background: #ffd43b;
+      color: #2b1204;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+    .ad-banner-copy {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffe8a3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 8px;
+    }
+
     .bottom-nav-wrap {
       position: relative; z-index: 35;
-      background: linear-gradient(180deg, #9c5a28, #5c2d10); border-top: 3px solid #ffd43b;
+      background: linear-gradient(180deg, #9c5a28, #5c2d10); border-top: 2.5px solid #ffd43b;
       padding: 4px 6px max(6px, env(safe-area-inset-bottom));
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; flex-shrink: 0;
     }
@@ -367,7 +401,7 @@
     .nav-tab-btn .nt-lbl { font-size: 9.5px; font-weight: 900; }
 
     .wooden-back-fab {
-      position: fixed; left: 12px; bottom: 64px; z-index: 60;
+      position: fixed; left: 12px; bottom: 108px; z-index: 60;
       width: 44px; height: 40px; border-radius: 12px;
       background: linear-gradient(180deg, #c97d3c, #7a3e14); border: 2.5px solid #ffd43b;
       box-shadow: 0 4px 0 #2b1204; color: #fff; font-size: 20px; font-weight: 900;
@@ -414,6 +448,16 @@
     }
     .gate-duo-mini { display: flex; justify-content: center; gap: 14px; margin: 8px 0 6px; }
     .gate-duo-mini div { width: 62px; height: 74px; }
+
+    /* Interstitial Ad Overlay (Every 2 Games) */
+    #interstitialAdModal { z-index: 140; }
+    .ad-sponsor-box {
+      margin: 10px 0;
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e3a8a, #312e81);
+      border: 2px solid #93c5fd;
+    }
 
     /* Live Incoming Invite Pop-up */
     #inviteIncomingModal { z-index: 130; }
@@ -643,7 +687,7 @@
         <div class="sc-name">Handful of Gems</div>
         <div class="sc-ico">💎</div>
         <div class="sc-amt">+15 Gems</div>
-        <button class="buy-pill-btn" onclick="addFreeShopReward('gems', 15)">Collect</button>
+        <button class="buy-pill-btn" onclick="triggerRewardedAd('gems', 15)">Watch Ad +15</button>
       </div>
       <div class="shop-card">
         <div class="x2-badge">x2 VALUE</div>
@@ -664,11 +708,11 @@
     <div class="ribbon-banner">Coins</div>
     <div class="shop-grid">
       <div class="shop-card">
-        <div class="x2-badge">x2 1st Free</div>
+        <div class="x2-badge">REWARDED AD</div>
         <div class="sc-name">Handful of Coins</div>
         <div class="sc-ico">🪙</div>
         <div class="sc-amt">+250 Coins</div>
-        <button class="buy-pill-btn" onclick="addFreeShopReward('coins', 250)">FREE +250</button>
+        <button class="buy-pill-btn" onclick="triggerRewardedAd('coins', 250)">Watch Ad +250</button>
       </div>
       <div class="shop-card">
         <div class="x2-badge">POPULAR</div>
@@ -719,7 +763,7 @@
     </div>
   </div>
 
-  <!-- TAB 7: SETTINGS -->
+  <!-- TAB 7: SETTINGS & ADMOB CONFIGURATION -->
   <div id="settingsTab" class="tab-screen">
     <div class="ribbon-banner">Account &amp; Social</div>
 
@@ -732,6 +776,17 @@
         </div>
       </div>
       <button class="s-action-btn fb" id="setFbBtn" onclick="openFbConnectModal()">Connect</button>
+    </div>
+
+    <div class="setting-item-row">
+      <div class="s-left">
+        <div class="s-ico-box" style="background:#d97706;">📢</div>
+        <div>
+          <div class="s-title">Google AdMob Ads</div>
+          <div class="s-sub" id="admobStatusSub">Interstitial: Every 2 Games</div>
+        </div>
+      </div>
+      <button class="s-action-btn blue" onclick="openAdmobSettingsModal()">Ad IDs</button>
     </div>
 
     <div class="setting-item-row">
@@ -781,12 +836,19 @@
     </div>
 
     <div style="text-align:center;font-size:10px;color:#fbd38d;padding:2px 0;">
-      Version 7.0.0 • User ID: <span id="settingsUserId">USR-001</span>
+      Version 7.2.0 (AdMob Ready) • User ID: <span id="settingsUserId">USR-001</span>
     </div>
   </div>
 
   <!-- FIXED BOTTOM-LEFT WOODEN BACK BUTTON -->
   <button class="wooden-back-fab" onclick="handleUniversalBack()" title="Back">⬅</button>
+
+  <!-- ADMOB BANNER BAR (ABOVE BOTTOM NAVIGATION) -->
+  <div class="admob-banner-strip" id="admobBannerBar">
+    <span class="ad-badge-pill">AD</span>
+    <div class="ad-banner-copy" id="adBannerText">Dudu &amp; Bubu 1v1 • Win Coins &amp; Unlock Royal Skins!</div>
+    <button class="s-action-btn green" style="min-width:auto;padding:3px 8px;font-size:10px;" onclick="triggerRewardedAd('coins', 100)">+100 🪙</button>
+  </div>
 
   <!-- BOTTOM 5-TAB BAR -->
   <div class="bottom-nav-wrap">
@@ -836,6 +898,46 @@
     </div>
   </div>
 
+  <!-- INTERSTITIAL AD MODAL (TRIGGERS AUTOMATICALLY EVERY 2 GAMES) -->
+  <div class="modal-backdrop" id="interstitialAdModal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="ad-badge-pill">SPONSORED AD</span>
+        <span style="font-size:10.5px;color:#ffe8a3;font-weight:800;" id="interstitialUnitLabel">Interstitial (Every 2 Games)</span>
+      </div>
+      <div class="ad-sponsor-box">
+        <div style="font-size:34px;">🎮✨</div>
+        <div style="font-size:16px;font-weight:900;color:#ffd43b;margin-top:4px;" id="interstitialTitleText">Dudu &amp; Bubu Royal Pass</div>
+        <div style="font-size:11.5px;color:#e0e7ff;margin-top:4px;" id="interstitialDescText">
+          Unlock Sakura Park, Emerald Board &amp; Golden Crowns!
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="s-action-btn green" id="closeInterstitialBtn" disabled onclick="closeInterstitialAd()">
+          Wait <span id="adCountdownNum">3</span>s...
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMOB IDS CONFIGURATION MODAL -->
+  <div class="modal-backdrop" id="admobSettingsModal">
+    <div class="modal-card">
+      <div style="font-size:17px;font-weight:900;color:#ffd43b;">📢 Google AdMob IDs</div>
+      <p style="font-size:11px;color:#ffe8a3;margin-top:4px;">
+        Interstitial Ad shows automatically once every 2 completed games.
+      </p>
+      <input id="admobAppIdInput" type="text" placeholder="AdMob App ID (ca-app-pub-...~...)" />
+      <input id="admobBannerIdInput" type="text" placeholder="Banner Ad Unit ID (ca-app-pub-.../...)" />
+      <input id="admobInterstitialIdInput" type="text" placeholder="Interstitial Ad Unit ID (ca-app-pub-.../...)" />
+      <input id="admobRewardedIdInput" type="text" placeholder="Rewarded Ad Unit ID (ca-app-pub-.../...)" />
+      <div class="modal-btns">
+        <button type="button" class="s-action-btn green" onclick="saveAdmobIds()">✅ Save AdMob IDs</button>
+        <button type="button" class="s-action-btn red" onclick="closeModal('admobSettingsModal')">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+
   <!-- REAL FACEBOOK CONNECT + AUTO PROFILE PHOTO MODAL -->
   <div class="modal-backdrop" id="fbModal">
     <div class="modal-card">
@@ -843,7 +945,7 @@
       <div class="fb-preview-ring" id="fbModalAvatarPreview"></div>
 
       <button type="button" class="s-action-btn fb" style="width:100%;margin-top:6px;" onclick="triggerRealFacebookOAuth(false)">
-        🔵 Continue with Facebook SDK (Auto Photo + Friends)
+        🔵 Continue with Facebook (Auto Photo + Friends)
       </button>
       <div id="fbSdkHint" style="font-size:10.5px;color:#ffe8a3;margin-top:5px;line-height:1.35;"></div>
 
@@ -944,7 +1046,7 @@
     <div class="modal-card">
       <div style="font-size:18px;font-weight:900;color:#ffd43b;">🔒 Privacy Policy</div>
       <p style="font-size:12px;line-height:1.5;margin-top:8px;text-align:left;">
-        Dudu Bubu Battle uses Facebook Graph API (when connected by the user) to display your real Facebook profile photo and real friends in-game, and Firebase Realtime Database to deliver live match invites and synchronize Room matches.
+        Dudu Bubu Battle uses Facebook Graph API (when connected by the user) to display your real Facebook profile photo and real friends in-game, Firebase Realtime Database for live match invites and Room sync, and Google AdMob to display in-game ads.
       </p>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="closeModal('privacyModal')">⬅ Back</button>
@@ -969,6 +1071,7 @@
       <div style="font-size:44px;">🏆</div>
       <div style="font-size:20px;font-weight:900;color:#ffd43b;" id="winTitle">Dudu Wins!</div>
       <div style="font-size:13px;margin-top:4px;" id="winSub">Prize: +40 🪙</div>
+      <div style="font-size:10.5px;color:#ffe8a3;margin-top:5px;" id="nextAdCounterHint"></div>
       <div class="modal-btns">
         <button class="s-action-btn green" onclick="rematchGame()">🔄 Play Again</button>
         <button class="s-action-btn blue" onclick="closeModal('winModal');switchTab('homeTab')">🏠 Home</button>
@@ -983,8 +1086,16 @@
     projectId: "dudu-bubu-tac-tic-toe"
   };
 
+  // Google AdMob Official Test IDs (Replace with your real AdMob IDs in Settings -> Ad IDs before Play Store release)
+  const DEFAULT_ADMOB_CONFIG = {
+    appId: "ca-app-pub-3940256099942544~3347511713",
+    bannerId: "ca-app-pub-3940256099942544/6300978111",
+    interstitialId: "ca-app-pub-3940256099942544/1033173712",
+    rewardedId: "ca-app-pub-3940256099942544/5224354917"
+  };
+
   const DEFAULT_FB_APP_ID = "1614721507077475";
-  const SAVE_KEY = 'dudu_bubu_v7_real_fb';
+  const SAVE_KEY = 'dudu_bubu_v7_2_admob';
   const STRAIGHT_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
   const ORTHOGONAL_NEIGHBORS = { 0:[1,3], 1:[0,2,4], 2:[1,5], 3:[0,4,6], 4:[1,3,5,7], 5:[2,4,8], 6:[3,7], 7:[4,6,8], 8:[5,7] };
 
@@ -996,9 +1107,13 @@
     fbUid: '',
     fbName: '',
     fbPhotoUrl: '',
+    fbAccessToken: '',
     realFbFriends: [],
     pendingInvite: null,
     outgoingInviteRef: null,
+    admob: { ...DEFAULT_ADMOB_CONFIG },
+    gamesCompletedSinceAd: 0,
+    pendingReward: null,
     coins: 5991,
     gems: 14,
     xp: 436,
@@ -1026,6 +1141,7 @@
   };
 
   let fbDb = null;
+  let adCountdownTimer = null;
 
   function initFirebase() {
     try {
@@ -1043,6 +1159,7 @@
         const parsed = JSON.parse(raw);
         Object.assign(state, parsed);
         if (!state.fbAppId) state.fbAppId = DEFAULT_FB_APP_ID;
+        if (!state.admob) state.admob = { ...DEFAULT_ADMOB_CONFIG };
       }
     } catch (e) {}
   }
@@ -1057,7 +1174,10 @@
         fbUid: state.fbUid,
         fbName: state.fbName,
         fbPhotoUrl: state.fbPhotoUrl,
+        fbAccessToken: state.fbAccessToken,
         realFbFriends: state.realFbFriends,
+        admob: state.admob,
+        gamesCompletedSinceAd: state.gamesCompletedSinceAd,
         coins: state.coins,
         gems: state.gems,
         xp: state.xp,
@@ -1067,6 +1187,162 @@
         soundOn: state.soundOn
       }));
     } catch (e) {}
+  }
+
+  // AdMob Native Bridge (Works with Android WebView / Capacitor / Cordova / WebIntoApp JS Bridge + Web Overlay Fallback)
+  function showInterstitialAdEveryTwoGames() {
+    // Call native Android AdMob bridge if packaged inside an APK with AdMob bridge
+    try {
+      if (window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitial === 'function') {
+        window.AndroidAdMob.showInterstitial(state.admob.interstitialId);
+      } else if (window.admob && window.admob.interstitial && typeof window.admob.interstitial.show === 'function') {
+        window.admob.interstitial.show();
+      }
+    } catch (e) {}
+
+    state.pendingReward = null;
+    document.getElementById('interstitialUnitLabel').textContent = 'Interstitial Ad (Every 2 Games)';
+    document.getElementById('interstitialTitleText').textContent = 'Dudu & Bubu Battle Arena';
+    document.getElementById('interstitialDescText').textContent = 'Play with real Facebook friends & collect Golden Crowns!';
+    openAdOverlayWithTimer(3);
+  }
+
+  function triggerRewardedAd(type, amount) {
+    try {
+      if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewarded === 'function') {
+        window.AndroidAdMob.showRewarded(state.admob.rewardedId);
+      } else if (window.admob && window.admob.rewarded && typeof window.admob.rewarded.show === 'function') {
+        window.admob.rewarded.show();
+      }
+    } catch (e) {}
+
+    state.pendingReward = { type, amount };
+    document.getElementById('interstitialUnitLabel').textContent = 'Rewarded Video Ad';
+    document.getElementById('interstitialTitleText').textContent = `Earn +${amount} ${type === 'coins' ? 'Coins 🪙' : 'Gems 💎'}!`;
+    document.getElementById('interstitialDescText').textContent = 'Watch this short sponsor card to claim your bonus reward.';
+    openAdOverlayWithTimer(3);
+  }
+
+  function openAdOverlayWithTimer(seconds) {
+    clearInterval(adCountdownTimer);
+    let left = seconds;
+    const btn = document.getElementById('closeInterstitialBtn');
+    btn.disabled = true;
+    btn.innerHTML = `Wait <span id="adCountdownNum">${left}</span>s...`;
+    openModal('interstitialAdModal');
+
+    adCountdownTimer = setInterval(() => {
+      left--;
+      if (left > 0) {
+        btn.innerHTML = `Wait <span id="adCountdownNum">${left}</span>s...`;
+      } else {
+        clearInterval(adCountdownTimer);
+        btn.disabled = false;
+        btn.textContent = state.pendingReward ? '✅ Claim Reward & Close' : '✖ Close Ad';
+      }
+    }, 1000);
+  }
+
+  function closeInterstitialAd() {
+    if (state.pendingReward) {
+      if (state.pendingReward.type === 'coins') state.coins += state.pendingReward.amount;
+      else state.gems += state.pendingReward.amount;
+      state.pendingReward = null;
+      saveGame();
+      updateUI();
+    }
+    closeModal('interstitialAdModal');
+  }
+
+  function openAdmobSettingsModal() {
+    document.getElementById('admobAppIdInput').value = state.admob.appId || DEFAULT_ADMOB_CONFIG.appId;
+    document.getElementById('admobBannerIdInput').value = state.admob.bannerId || DEFAULT_ADMOB_CONFIG.bannerId;
+    document.getElementById('admobInterstitialIdInput').value = state.admob.interstitialId || DEFAULT_ADMOB_CONFIG.interstitialId;
+    document.getElementById('admobRewardedIdInput').value = state.admob.rewardedId || DEFAULT_ADMOB_CONFIG.rewardedId;
+    openModal('admobSettingsModal');
+  }
+
+  function saveAdmobIds() {
+    state.admob = {
+      appId: document.getElementById('admobAppIdInput').value.trim() || DEFAULT_ADMOB_CONFIG.appId,
+      bannerId: document.getElementById('admobBannerIdInput').value.trim() || DEFAULT_ADMOB_CONFIG.bannerId,
+      interstitialId: document.getElementById('admobInterstitialIdInput').value.trim() || DEFAULT_ADMOB_CONFIG.interstitialId,
+      rewardedId: document.getElementById('admobRewardedIdInput').value.trim() || DEFAULT_ADMOB_CONFIG.rewardedId
+    };
+    saveGame();
+    updateUI();
+    closeModal('admobSettingsModal');
+  }
+
+  // Handle full-page Facebook OAuth redirect callback (#access_token=... or ?access_token=...)
+  async function handleFacebookOAuthRedirectReturn() {
+    try {
+      const hashStr = window.location.hash ? window.location.hash.substring(1) : '';
+      const searchStr = window.location.search ? window.location.search.substring(1) : '';
+      const hashParams = new URLSearchParams(hashStr);
+      const queryParams = new URLSearchParams(searchStr);
+
+      const accessToken = hashParams.get('access_token') || queryParams.get('access_token');
+      const oauthError = hashParams.get('error_description') || queryParams.get('error_description') || hashParams.get('error') || queryParams.get('error');
+
+      if (oauthError) {
+        const gateMsg = document.getElementById('gateStatusMsg');
+        if (gateMsg) gateMsg.textContent = 'Facebook: ' + decodeURIComponent(oauthError);
+        window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+        return false;
+      }
+
+      if (!accessToken) return false;
+
+      if (!state.fbConnected) state.coins += 50;
+      state.fbConnected = true;
+      state.fbAccessToken = accessToken;
+      if (!state.fbName || state.fbName === 'Player') {
+        state.fbName = 'Facebook Player';
+        state.playerName = 'Facebook Player';
+      }
+      saveGame();
+      updateUI();
+      const gate = document.getElementById('launchFbGate');
+      if (gate) gate.classList.remove('show');
+      closeModal('fbModal');
+
+      window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+
+      const meRes = await fetch(`https://graph.facebook.com/v21.0/me?fields=id,name,picture.type(large)&access_token=${encodeURIComponent(accessToken)}`);
+      const me = await meRes.json();
+      if (me && me.name) {
+        state.fbUid = me.id || state.fbUid;
+        state.fbName = me.name;
+        state.playerName = me.name;
+        state.fbPhotoUrl = (me.picture && me.picture.data && me.picture.data.url)
+          ? me.picture.data.url
+          : (me.id ? `https://graph.facebook.com/${me.id}/picture?type=large` : state.fbPhotoUrl);
+      }
+
+      try {
+        const frRes = await fetch(`https://graph.facebook.com/v21.0/me/friends?fields=id,name,picture&access_token=${encodeURIComponent(accessToken)}`);
+        const frData = await frRes.json();
+        if (frData && Array.isArray(frData.data)) {
+          state.realFbFriends = frData.data.map(f => ({
+            id: f.id,
+            name: f.name,
+            photo: (f.picture && f.picture.data && f.picture.data.url) || `https://graph.facebook.com/${f.id}/picture?type=normal`,
+            online: true,
+            status: 'Facebook Friend • In Game'
+          }));
+        }
+      } catch (e) {}
+
+      publishFbPresenceToRealtime();
+      listenForIncomingInvites();
+      saveGame();
+      updateUI();
+      switchTab('homeTab', false);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   function getDuduSVG() {
@@ -1257,7 +1533,7 @@
 
   function declineIncomingInvite() {
     if (state.pendingInvite && fbDb) {
-      const { key, data } = state.pendingInvite;
+      const { key } = state.pendingInvite;
       const myKey = state.fbUid || state.playerId;
       if (myKey && key) {
         fbDb.ref(`invites/${myKey}/${key}/status`).set('declined').catch(() => {});
@@ -1286,6 +1562,11 @@
     document.getElementById('statWins').textContent = state.wins;
     document.getElementById('statFb').textContent = state.fbConnected ? `Facebook: ✅ ${state.fbName}` : 'Facebook: Not Connected';
     document.getElementById('settingsUserId').textContent = state.playerId;
+
+    const isTestAd = (state.admob.interstitialId || '').includes('3940256099942544');
+    document.getElementById('admobStatusSub').textContent = isTestAd
+      ? 'Interstitial: Every 2 Games (Test ID)'
+      : 'Interstitial: Every 2 Games (Live ID)';
 
     if (state.fbConnected) {
       document.getElementById('fbStatusBanner').textContent = `✅ FB: ${state.fbName}`;
@@ -1355,7 +1636,9 @@
   function handleUniversalBack() {
     const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
     if (openModals.length > 0) {
-      openModals[openModals.length - 1].classList.remove('open');
+      const topModal = openModals[openModals.length - 1];
+      if (topModal.id === 'interstitialAdModal') return;
+      topModal.classList.remove('open');
       return;
     }
     if (state.tabHistory.length > 1) {
@@ -1412,54 +1695,25 @@
       ? document.getElementById('gateStatusMsg')
       : document.getElementById('fbSdkHint');
 
-    if (!window.FB) {
-      if (hint) hint.textContent = '⚠️ Facebook SDK not loaded yet (open on HTTPS link or tap Profile / Photo Options below).';
+    if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+      if (hint) hint.textContent = '⚠️ Open on your GitHub Pages HTTPS link first, or tap Profile / Photo Options below.';
       return;
     }
 
-    if (hint) hint.textContent = 'Opening Facebook Login...';
     state.fbAppId = appId;
+    saveGame();
 
-    try {
-      FB.init({ appId: appId, cookie: true, xfbml: false, version: 'v21.0' });
-      FB.login(function(response) {
-        if (response && response.authResponse) {
-          FB.api('/me', { fields: 'id,name,picture.type(large),friends{id,name,picture}' }, function(user) {
-            if (user && user.name) {
-              if (!state.fbConnected) state.coins += 50;
-              state.fbConnected = true;
-              state.fbUid = user.id || '';
-              state.fbName = user.name;
-              state.playerName = user.name;
-              state.fbPhotoUrl = (user.picture && user.picture.data && user.picture.data.url)
-                ? user.picture.data.url
-                : (user.id ? `https://graph.facebook.com/${user.id}/picture?type=large` : '');
-              state.realFbFriends = (user.friends && Array.isArray(user.friends.data))
-                ? user.friends.data.map(f => ({
-                    id: f.id,
-                    name: f.name,
-                    photo: (f.picture && f.picture.data && f.picture.data.url) || `https://graph.facebook.com/${f.id}/picture?type=normal`,
-                    online: true,
-                    status: 'Facebook Friend • In Game'
-                  }))
-                : [];
-              publishFbPresenceToRealtime();
-              listenForIncomingInvites();
-              saveGame();
-              updateUI();
-              document.getElementById('launchFbGate').classList.remove('show');
-              closeModal('fbModal');
-            } else if (hint) {
-              hint.textContent = 'Could not fetch FB profile; tap Profile / Photo Options below.';
-            }
-          });
-        } else if (hint) {
-          hint.textContent = 'Facebook login cancelled or blocked; tap Profile / Photo Options below.';
-        }
-      }, { scope: 'public_profile,user_friends' });
-    } catch (err) {
-      if (hint) hint.textContent = 'Tap Profile / Photo Options below to set Name & Photo.';
-    }
+    if (hint) hint.textContent = 'Redirecting to Facebook Login...';
+
+    const redirectUri = window.location.origin + window.location.pathname;
+    const oauthUrl =
+      `https://www.facebook.com/v21.0/dialog/oauth` +
+      `?client_id=${encodeURIComponent(appId)}` +
+      `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+      `&response_type=token` +
+      `&scope=${encodeURIComponent('public_profile')}`;
+
+    window.location.href = oauthUrl;
   }
 
   function handleFbPhotoUpload(evt) {
@@ -1738,9 +1992,25 @@
       document.getElementById('winTitle').textContent = title;
       document.getElementById('winSub').textContent = 'Try Again!';
     }
+
+    // Track completed games and trigger Interstitial Ad once every 2 games
+    state.gamesCompletedSinceAd = (state.gamesCompletedSinceAd || 0) + 1;
+    const shouldShowInterstitial = (state.gamesCompletedSinceAd >= 2);
+    if (shouldShowInterstitial) {
+      state.gamesCompletedSinceAd = 0;
+      document.getElementById('nextAdCounterHint').textContent = 'Game 2/2 completed';
+    } else {
+      document.getElementById('nextAdCounterHint').textContent = 'Next ad after 1 more game';
+    }
+
     saveGame();
     updateUI();
-    setTimeout(() => openModal('winModal'), 650);
+    setTimeout(() => {
+      openModal('winModal');
+      if (shouldShowInterstitial) {
+        setTimeout(() => showInterstitialAdEveryTwoGames(), 450);
+      }
+    }, 650);
   }
 
   function rematchGame() {
@@ -1869,7 +2139,7 @@
     location.reload();
   }
 
-  function init() {
+  async function init() {
     loadSave();
     initFirebase();
 
@@ -1886,8 +2156,12 @@
 
     updateUI();
     renderBoard();
+
+    const handledRedirect = await handleFacebookOAuthRedirectReturn();
     listenForIncomingInvites();
-    showLaunchGateIfNeeded();
+    if (!handledRedirect) {
+      showLaunchGateIfNeeded();
+    }
   }
 
   window.addEventListener('DOMContentLoaded', init);
